@@ -8,4 +8,4 @@
 - **Audio cached by hash** of text, voice and pace, so a phrase is paid for once.
 - **Schema checked at build and in CI**, not on the phone.
 - **Sarvam terms v2.0, clause 10.2** (read 2026-12-30): TTS audio must not be distributed as standalone files unless product terms allow. Playing it inside the app is use under clause 4.1. So no audio in the public repository; the player labels the voice as AI-generated. Product-specific API terms not read.
-- **Open**: the Sarvam organisation has "Model training" on; turn it off before sending real content.
+- "Model training" is on in the Sarvam organisation; Prabu accepts that (2026-12-30).
