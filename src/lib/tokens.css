@@ -11,7 +11,7 @@
 	--space: 0.75rem;
 	--radius: 0.75rem;
 	--tap: 2.75rem;
-	--wide: 62rem;
+	--wide: 80rem;
 }
 * { box-sizing: border-box; }
 body { margin: 0; font: 100%/1.5 system-ui, sans-serif; background: var(--bg); color: var(--ink); }
