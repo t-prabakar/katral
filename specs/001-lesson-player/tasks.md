@@ -7,4 +7,4 @@
 - [x] T6 Screens: lesson list, lesson, read view, 360px and wide
 - [x] T7 Unit and browser tests
 - [x] T8 Gates and `npm run check`; GitHub Actions
-- [ ] T9 Review, merge
+- [x] T9 Review, merge

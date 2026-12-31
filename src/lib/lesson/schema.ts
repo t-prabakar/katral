@@ -1,7 +1,7 @@
 // The one definition of the lesson format. Used by the build and tests, never shipped to the phone.
 import { z } from 'zod';
 
-const MATHS_SYMBOLS = /[∪∩∈∉⊂⊆∅√×÷=+<>^{}\\|−]/;
+const MATHS_SYMBOLS = /[∪∩∈∉⊂⊆∅√×÷=+<>^{}\\|−≠≤≥∖*]|\s[-/]\s/;
 const id = z.string().regex(/^[a-z0-9-]+$/);
 const text = z.string().trim().min(1);
 

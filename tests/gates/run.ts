@@ -35,9 +35,16 @@ for (const [name, version] of Object.entries<string>({ ...pkg.dependencies, ...p
 }
 
 // Published lessons never change once they are on main.
-const base = existsSync('.git') && git('branch', '-a', '--list', 'origin/main').trim() ? 'origin/main' : 'main';
+let base = git('branch', '-a', '--list', 'origin/main').trim() ? 'origin/main' : 'main';
+// On main itself, compare with the previous commit.
+if (git('rev-parse', base) === git('rev-parse', 'HEAD')) base = 'HEAD^';
 for (const line of git('diff', '--name-status', base, '--', 'static/lessons').split('\n'))
 	if (/^[MDR].*\/v\d+\/lesson\.json$/.test(line)) fail(`published lesson changed: ${line}`);
+
+for (const f of files('static/lessons').filter((f) => f.endsWith('lesson.json')))
+	for (const card of JSON.parse(readFileSync(f, 'utf8')).cards)
+		for (const p of card.phrases)
+			if (!existsSync(join(f, '..', p.audio))) fail(`audio: ${p.id} has no file (${p.audio})`);
 
 for (const f of git('ls-files', '-co', '--exclude-standard').split('\n').filter(Boolean)) {
 	if (/(^|\/)\.env($|\.)/.test(f)) fail(`secret file: ${f}`);

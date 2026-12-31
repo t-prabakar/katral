@@ -35,7 +35,7 @@ export class Player {
 	// Every user action bumps this, so late loads and events are ignored.
 	#turn = 0;
 	// What "play" should do after being paused between phrases.
-	#resume: 'phrase' | 'audio' = 'phrase';
+	#resume: 'phrase' | 'audio' | 'next' = 'phrase';
 
 	constructor(lesson: Lesson, options: Options, start = 0) {
 		this.lesson = lesson;
@@ -52,6 +52,7 @@ export class Player {
 
 	play() {
 		if (this.status === 'paused' && this.#resume === 'audio') return this.#start(this.#turn);
+		if (this.status === 'paused' && this.#resume === 'next') return this.#advance();
 		if (this.status === 'ended') this.phrase = 0;
 		return this.#playPhrase();
 	}
@@ -61,7 +62,8 @@ export class Player {
 		if (this.status === 'playing') {
 			this.#resume = 'audio';
 		} else {
-			this.#resume = 'phrase';
+			// In a gap, the current phrase is already finished.
+			this.#resume = this.status === 'pausing' ? 'next' : 'phrase';
 			this.#turn++;
 		}
 		clearTimeout(this.#timer);
@@ -155,27 +157,36 @@ export class Player {
 
 	#fail() {
 		this.status = 'error';
+		// A file that will not play is fetched again on retry.
+		this.#cache.delete(this.cards[this.card].phrases[this.phrase].audio);
 		this.#resume = 'phrase';
 		this.#o.onError?.(this.cards[this.card].phrases[this.phrase].id);
 	}
 
 	#ended(turn: number) {
 		const phrases = this.cards[this.card].phrases;
-		const wait = PAUSE_MS[phrases[this.phrase].pause] / this.rate;
-		if (this.phrase < phrases.length - 1) {
-			this.status = 'pausing';
-			this.#timer = setTimeout(() => {
-				if (turn !== this.#turn) return;
-				this.phrase++;
-				this.#playPhrase();
-			}, wait);
-		} else if (this.autoplay && this.card < this.cards.length - 1) {
-			this.status = 'pausing';
-			this.#timer = setTimeout(() => {
-				if (turn !== this.#turn) return;
-				this.go(this.card + 1);
-				this.#playPhrase();
-			}, NEXT_CARD_MS);
-		} else this.status = 'ended';
+		const last = this.phrase === phrases.length - 1;
+		if (last && !(this.autoplay && this.card < this.cards.length - 1)) {
+			this.status = 'ended';
+			return;
+		}
+		this.status = 'pausing';
+		const wait = last ? NEXT_CARD_MS : PAUSE_MS[phrases[this.phrase].pause] / this.rate;
+		this.#timer = setTimeout(() => {
+			if (turn !== this.#turn) return;
+			// Autoplay may have been switched off during the wait.
+			if (last && !this.autoplay) this.status = 'ended';
+			else this.#advance();
+		}, wait);
+	}
+
+	#advance() {
+		if (this.phrase < this.cards[this.card].phrases.length - 1) this.phrase++;
+		else if (this.card < this.cards.length - 1) this.go(this.card + 1);
+		else {
+			this.status = 'ended';
+			return;
+		}
+		return this.#playPhrase();
 	}
 }

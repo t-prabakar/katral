@@ -18,8 +18,9 @@
 			{
 				audio: new Audio(),
 				load: async (path) => {
-					const res = await fetch(fileUrl(`${base}/${path}`));
-					if (!res.ok) throw new Error(String(res.status));
+					const res = await fetch(fileUrl(`${base}/${path}`), { signal: AbortSignal.timeout(15000) });
+					// A captive portal answers 200 with a web page.
+					if (!res.ok || res.headers.get('content-type')?.includes('text/html')) throw new Error(String(res.status));
 					return URL.createObjectURL(await res.blob());
 				},
 				onCard: (i) => saveResume(localStorage, lesson.id, lesson.version, ids[i]),
@@ -72,6 +73,8 @@
 			</label>
 		</div>
 
+		<p class="note">The voice is AI-generated.</p>
+
 		<div class="row between">
 			<button disabled={!player || index === 0} onclick={() => player?.go(index - 1)}>Back</button>
 			<span aria-live="polite">Card {index + 1} of {lesson.cards.length}</span>
@@ -97,6 +100,7 @@
 <style>
 	.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space); margin-block: var(--space); }
 	.between { justify-content: space-between; }
+	.note { color: var(--muted); }
 	label { display: flex; align-items: center; gap: 0.5rem; min-height: var(--tap); }
 	.read { display: none; background: var(--surface); border-radius: var(--radius); padding: var(--space); }
 	.read.open { display: block; }

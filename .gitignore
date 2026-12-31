@@ -11,3 +11,6 @@ test-results/
 # generated narration stays local until the voice provider's terms allow publishing
 static/lessons/*/*/audio/
 .cache/
+# contain generated audio: keep local
+prototype/clip.m4a
+prototype/katral-prototype.html

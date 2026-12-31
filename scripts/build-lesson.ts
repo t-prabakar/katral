@@ -1,4 +1,5 @@
 // npm run lesson:build -- <lessonId> [--fake]
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { problems, sourceLesson } from '../src/lib/lesson/schema.ts';
@@ -25,13 +26,23 @@ for (const [i, card] of lesson.cards.entries()) {
 	for (const [j, p] of card.phrases.entries()) {
 		const file = `audio/${audioName(p.id, p.spoken, lesson.voice)}`;
 		published.cards[i].phrases[j].audio = file;
-		if (!fake || !existsSync(join(dir, file))) await speak(p.id, p.spoken, lesson.voice, join(dir, file), fake);
+		// Real narration is never regenerated; only missing or silent placeholder files are written.
+		const have = existsSync(join(dir, file)) && readFileSync(join(dir, file));
+		if (!have || (!fake && have.equals(readFileSync('tests/fixtures/silence.m4a')))) await speak(p.id, p.spoken, lesson.voice, join(dir, file), fake);
 	}
 }
 
 const json = JSON.stringify(published, null, '\t') + '\n';
 const target = join(dir, 'lesson.json');
-if (existsSync(target) && readFileSync(target, 'utf8') !== json && !flags.includes('--draft'))
+const released = () => {
+	try {
+		execFileSync('git', ['cat-file', '-e', `main:${target}`], { stdio: 'ignore' });
+		return true;
+	} catch {
+		return false;
+	}
+};
+if (existsSync(target) && readFileSync(target, 'utf8') !== json && (!flags.includes('--draft') || released()))
 	throw new Error(`${target} is already published; raise "version" (or pass --draft before first release)`);
 writeFileSync(target, json);
 

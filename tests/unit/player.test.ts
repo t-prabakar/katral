@@ -42,6 +42,23 @@ test('pausing between phrases holds, and play continues with the next one', asyn
 	await p.play();
 	expect(p.status).toBe('playing');
 });
+test('pausing in a gap does not repeat the phrase just heard', async () => {
+	const p = make();
+	await p.play();
+	end();
+	p.pause();
+	await p.play();
+	expect(audio.src).toBe('b');
+});
+test('switching autoplay off during the wait stays on the card', async () => {
+	const p = make();
+	p.autoplay = true;
+	await p.replay(1);
+	end();
+	p.autoplay = false;
+	await vi.advanceTimersByTimeAsync(5000);
+	expect([p.card, p.status]).toEqual([0, 'ended']);
+});
 test('autoplay off stays on the card; on moves to the next and stops at the last', async () => {
 	const off = make();
 	await off.replay(1);
