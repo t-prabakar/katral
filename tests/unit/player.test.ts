@@ -59,6 +59,15 @@ test('switching autoplay off during the wait stays on the card', async () => {
 	await vi.advanceTimersByTimeAsync(5000);
 	expect([p.card, p.status]).toEqual([0, 'ended']);
 });
+test('autoplay past the last card asks for the next lesson', async () => {
+	const onFinish = vi.fn();
+	const p = new Player(lesson, { audio, load: async (path) => path, hasNext: true, onFinish }, 1);
+	p.autoplay = true;
+	await p.play();
+	end();
+	await vi.advanceTimersByTimeAsync(1500);
+	expect(onFinish).toHaveBeenCalledOnce();
+});
 test('autoplay off stays on the card; on moves to the next and stops at the last', async () => {
 	const off = make();
 	await off.replay(1);

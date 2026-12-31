@@ -11,7 +11,7 @@ def V(alt, sets=2, shade=(), values=None, names=None):
     if names: b['names'] = names
     return b
 # A phrase is (spoken Tamil, English on screen[, pause])
-def C(title, blocks, *phrases, why=()): return (title, blocks, phrases, why)
+def C(title, blocks, *phrases, because=()): return (title, blocks, phrases, because)
 
 S = set
 def subsets(s): return [set(c) for n in range(len(s) + 1) for c in combinations(sorted(s), n)]
@@ -99,26 +99,26 @@ lesson('ch01-03-subsets', '1.3 Subsets and power sets',
     ('அதுல அந்த set-ஐயே விட்டுட்டா, proper subsets கிடைக்கும்.', 'Leave out the set itself to count proper subsets.', 'long'),
     ('மூணு elements இருந்தா, எட்டு subsets, ஏழு proper subsets.', 'For 3 elements: 8 subsets, 7 proper subsets.', 'long')))
 
-# ---- second version of 1.3: everyday picture first, and an optional "Why?" on each card ----
+# ---- second version of 1.3: everyday picture first, with the reasons explained as part of the lesson ----
 base = {c[0]: c for c in LESSONS[2][2]}
-def again(title, *why):
+def again(title, *because):
     c = base[title]
-    return C(title, c[1], *c[2], why=why)
+    return C(title, c[1], *c[2], because=because)
 
 assert len(subsets({'pen', 'book'})) == 4
-lesson('ch01-03-subsets-why', '1.3 Subsets and power sets (with Why?)',
+lesson('ch01-03-subsets-why', '1.3 Subsets and power sets (explained)',
   C('Start with a pen and a book', [E(r'\{\text{pen}, \text{book}\}', 'A set with a pen and a book.')],
     ('உங்ககிட்ட ஒரு pen-உம் ஒரு book-உம் இருக்குன்னு வெச்சுக்கோங்க.', 'Suppose you have a pen and a book.'),
     ('இதுல இருந்து சிலதை எடுத்து ஒரு புது set பண்ணலாம்.', 'You can pick some of them to make a new set.', 'short'),
     ('அந்த புது set-க்கு பேரு தான் subset.', 'That new set is called a subset.'),
-    why=[
+    because=[
     ('Sub அப்படின்னா, உள்ள இருக்கிற ஒரு பகுதின்னு அர்த்தம்.', '"Sub" means a part that sits inside something.'),
     ('அதனால subset-ல இருக்கிற எல்லாமே பெரிய set-ல இருந்து தான் வந்திருக்கணும்.', 'So everything in a subset must come from the bigger set.')]),
   C('Four choices', [E(r'\begin{gathered} \{\text{pen}\},\ \{\text{book}\} \\ \{\text{pen}, \text{book}\},\ \varnothing \end{gathered}', 'The subsets are: pen, book, both pen and book, and the empty set.')],
     ('Pen மட்டும் எடுக்கலாம். Book மட்டும் எடுக்கலாம்.', 'Take only the pen, or only the book.'),
     ('ரெண்டையும் எடுக்கலாம். எதுவுமே எடுக்காமலும் இருக்கலாம்.', 'Take both, or take nothing.'),
     ('ஆக மொத்தம் நாலு subsets.', 'That gives four subsets.'),
-    why=[
+    because=[
     ('ஏன் ரெண்டையும் எடுத்தா அதுவும் subset? அதுல இருக்கிற எல்லாமே நம்ம set-ல இருக்கு.', 'Why is taking both a subset? Everything in it is in our set.'),
     ('அதனால, ஒவ்வொரு set-ம் தனக்கே subset.', 'So every set is a subset of itself.'),
     ('ஏன் எதுவுமே எடுக்காததும் subset? எடுத்ததுல, set-ல இல்லாத பொருள் ஒண்ணு கூட இல்ல.', 'Why is taking nothing a subset? Nothing you took is from outside the set.'),
@@ -238,7 +238,7 @@ for lid, title, cards, variant_of in LESSONS:
             card['phrases'].append({'id': f'p{n}', 'spoken': p[0], 'read': p[1], 'pause': p[2] if len(p) > 2 else 'long'})
         for p in why:
             w += 1
-            card.setdefault('why', []).append({'id': f'w{w}', 'spoken': p[0], 'read': p[1], 'pause': p[2] if len(p) > 2 else 'long'})
+            card['phrases'].append({'id': f'w{w}', 'spoken': p[0], 'read': p[1], 'pause': p[2] if len(p) > 2 else 'long'})
         out['cards'].append(card)
     (root / lid).mkdir(exist_ok=True)
     (root / lid / 'lesson.source.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n')

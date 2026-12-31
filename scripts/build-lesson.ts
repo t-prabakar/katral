@@ -23,10 +23,9 @@ const published = structuredClone(lesson) as unknown as { cards: { blocks: Recor
 for (const [i, card] of lesson.cards.entries()) {
 	for (const [j, b] of card.blocks.entries())
 		if (b.type === 'equation') published.cards[i].blocks[j].mathml = toMathML(b.latex as string);
-	for (const list of ['phrases', 'why'] as const)
-		for (const [j, p] of (card[list] ?? []).entries()) {
+	for (const [j, p] of card.phrases.entries()) {
 		const file = `audio/${audioName(p.id, p.spoken, lesson.voice)}`;
-		(published.cards[i] as unknown as Record<string, Record<string, unknown>[]>)[list][j].audio = file;
+		published.cards[i].phrases[j].audio = file;
 		// Real narration is never regenerated; only missing or silent placeholder files are written.
 		const have = existsSync(join(dir, file)) && readFileSync(join(dir, file));
 		if (!have || (!fake && have.equals(readFileSync('tests/fixtures/silence.m4a')))) await speak(p.id, p.spoken, lesson.voice, join(dir, file), fake);

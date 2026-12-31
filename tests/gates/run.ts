@@ -41,9 +41,15 @@ if (git('rev-parse', base) === git('rev-parse', 'HEAD')) base = 'HEAD^';
 for (const line of git('diff', '--name-status', base, '--', 'static/lessons').split('\n'))
 	if (/^[MDR].*\/v\d+\/lesson\.json$/.test(line)) fail(`published lesson changed: ${line}`);
 
+// Tool and lesson content change separately, so it is always clear which one improved.
+const changed = git('diff', '--name-only', base).split('\n');
+const content = changed.find((f) => /^(content|static\/lessons)\//.test(f));
+const tool = changed.find((f) => /^(src|scripts)\//.test(f));
+if (content && tool) fail(`separation: one change touches lessons (${content}) and the tool (${tool})`);
+
 for (const f of files('static/lessons').filter((f) => f.endsWith('lesson.json')))
 	for (const card of JSON.parse(readFileSync(f, 'utf8')).cards)
-		for (const p of [...card.phrases, ...(card.why ?? [])])
+		for (const p of card.phrases)
 			if (!existsSync(join(f, '..', p.audio))) fail(`audio: ${p.id} has no file (${p.audio})`);
 
 for (const f of git('ls-files', '-co', '--exclude-standard').split('\n').filter(Boolean)) {

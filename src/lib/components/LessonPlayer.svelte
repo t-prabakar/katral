@@ -55,7 +55,6 @@
 
 	const index = $derived(player?.card ?? 0);
 	const card = $derived(lesson.cards[index]);
-	const phrases = $derived(player?.why && card.why ? card.why : card.phrases);
 	const last = $derived(index === lesson.cards.length - 1);
 </script>
 
@@ -71,19 +70,6 @@
 				{player?.active ? 'Pause' : 'Play'}
 			</button>
 			<button disabled={!player} onclick={() => player?.replay()}>Replay phrase</button>
-			{#if card.why}
-				<button
-					aria-pressed={player?.why ?? false}
-					disabled={!player}
-					onclick={() => {
-						if (!player) return;
-						reading = !player.why;
-						player.explain(!player.why);
-					}}
-				>
-					Why?
-				</button>
-			{/if}
 		</div>
 		{#if player?.status === 'error'}
 			<p role="alert">The sound did not load. Check your connection. <button onclick={() => player?.play()}>Try again</button></p>
@@ -124,7 +110,7 @@
 			Read this card
 		</button>
 		<section id="read" class={['read', { open: reading }]} aria-label="Text of this card">
-			{#each phrases as phrase, i (phrase.id)}
+			{#each card.phrases as phrase, i (phrase.id)}
 				{const current = $derived(player?.phrase === i && player.status !== 'idle' && player.status !== 'ended')}
 				<button class={['phrase', { current }]} aria-current={current ? 'true' : undefined} onclick={() => player?.replay(i)}>
 					{phrase.read}
