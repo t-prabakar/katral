@@ -19,6 +19,8 @@ const lesson = sourceLesson.parse(source);
 const dir = `static/lessons/${lesson.id}/v${lesson.version}`;
 mkdirSync(join(dir, 'audio'), { recursive: true });
 const published = structuredClone(lesson) as unknown as { cards: { blocks: Record<string, unknown>[]; phrases: Record<string, unknown>[] }[] };
+// Listing hints live in the index, not in the published lesson.
+delete (published as { sample?: boolean }).sample;
 
 for (const [i, card] of lesson.cards.entries()) {
 	for (const [j, b] of card.blocks.entries())
@@ -48,7 +50,7 @@ writeFileSync(target, json);
 
 const indexPath = 'static/lessons/index.json';
 const index: { id: string; title: string; version: number }[] = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, 'utf8')) : [];
-const entry = { id: lesson.id, title: lesson.title, version: lesson.version, ...(lesson.variantOf && { variantOf: lesson.variantOf }) };
+const entry = { id: lesson.id, title: lesson.title, version: lesson.version, ...(lesson.variantOf && { variantOf: lesson.variantOf }), ...(lesson.sample && { sample: true }) };
 const at = index.findIndex((e) => e.id === lesson.id);
 if (at < 0) index.push(entry);
 else index[at] = entry;

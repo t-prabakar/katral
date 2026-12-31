@@ -30,6 +30,8 @@ export const sourceLesson = z.object({
 	id,
 	// Set on an alternative version of another lesson; autoplay never leads into it.
 	variantOf: id.optional(),
+	// A test or demo lesson: reachable by address, not listed.
+	sample: z.boolean().optional(),
 	version: z.number().int().positive(),
 	title: text,
 	voice: z.object({ provider: text, speaker: text, pace: z.number().positive() }),
