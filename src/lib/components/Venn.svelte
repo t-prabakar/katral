@@ -6,13 +6,17 @@
 	const circles = $derived(
 		block.sets === 3
 			? [ { k: 'a', x: 115, y: 85 }, { k: 'b', x: 185, y: 85 }, { k: 'c', x: 150, y: 140 } ]
-			: [ { k: 'a', x: 115, y: 110 }, { k: 'b', x: 185, y: 110 } ]
+			: block.sets === 1
+				? [ { k: 'a', x: 150, y: 110 } ]
+				: [ { k: 'a', x: 115, y: 110 }, { k: 'b', x: 185, y: 110 } ]
 	);
 	// Where to write the contents of each region.
 	const spots = $derived<Record<string, [number, number]>>(
 		block.sets === 3
 			? { a: [85, 70], b: [215, 70], c: [150, 175], ab: [150, 62], ac: [112, 128], bc: [188, 128], abc: [150, 106], u: [268, 192] }
-			: { a: [90, 114], b: [210, 114], ab: [150, 114], u: [268, 192] }
+			: block.sets === 1
+				? { a: [150, 114], u: [268, 192] }
+				: { a: [90, 114], b: [210, 114], ab: [150, 114], u: [268, 192] }
 	);
 	const R = 60;
 	const inside = (region: string) => circles.filter((c) => region.includes(c.k));
@@ -52,7 +56,12 @@
 		<text x={c.k === 'b' ? c.x + 52 : c.k === 'a' ? c.x - 52 : c.x + 62} y={c.k === 'c' ? c.y + 46 : c.y - 46} text-anchor="middle">{block.names?.[c.k] ?? c.k.toUpperCase()}</text>
 	{/each}
 	{#each Object.entries(block.values ?? {}) as [region, value] (region)}
-		<text x={spots[region][0]} y={spots[region][1]} text-anchor="middle">{value}</text>
+		<!-- a new line in a value starts a new row, centred on the spot -->
+		<text x={spots[region][0]} y={spots[region][1]} text-anchor="middle">
+			{#each value.split('\n') as line, i (i)}
+				<tspan x={spots[region][0]} dy={i ? '1.1em' : `${(1 - value.split('\n').length) * 0.55}em`}>{line}</tspan>
+			{/each}
+		</text>
 	{/each}
 </svg>
 
