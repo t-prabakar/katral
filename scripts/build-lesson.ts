@@ -48,6 +48,9 @@ writeFileSync(target, json);
 
 const indexPath = 'static/lessons/index.json';
 const index: { id: string; title: string; version: number }[] = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, 'utf8')) : [];
-const entry = { id: lesson.id, title: lesson.title, version: lesson.version };
-writeFileSync(indexPath, JSON.stringify([...index.filter((e) => e.id !== lesson.id), entry], null, '\t') + '\n');
+const entry = { id: lesson.id, title: lesson.title, version: lesson.version, ...(lesson.variantOf && { variantOf: lesson.variantOf }) };
+const at = index.findIndex((e) => e.id === lesson.id);
+if (at < 0) index.push(entry);
+else index[at] = entry;
+writeFileSync(indexPath, JSON.stringify(index, null, '\t') + '\n');
 out(`built ${target}${fake ? ' (silent audio)' : ''}`);

@@ -1,4 +1,13 @@
+<script module lang="ts">
+	// One audio element for the whole visit, so phones keep allowing playback across lessons.
+	let shared: HTMLAudioElement | undefined;
+	// Set when autoplay moves to the next lesson.
+	let continuing = false;
+</script>
+
 <script lang="ts">
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
 	import Block from '#lib/components/Block.svelte';
 	import { fileUrl } from '#lib/files.ts';
@@ -7,7 +16,8 @@
 	import { Player } from '#lib/player/player.svelte.ts';
 	import { loadAutoplay, resumeIndex, saveAutoplay, saveResume } from '#lib/player/resume.ts';
 
-	let { lesson, base }: { lesson: Lesson; base: string } = $props();
+	let { lesson, base, next }: { lesson: Lesson; base: string; next?: { id: string; title: string } } = $props();
+	const openNext = () => next && goto(resolve('/lessons/[id]', { id: next.id }));
 	let player = $state<Player>();
 	let reading = $state(false);
 
@@ -16,7 +26,12 @@
 		const p = new Player(
 			lesson,
 			{
-				audio: new Audio(),
+				audio: (shared ??= new Audio()),
+				hasNext: !!next,
+				onFinish: () => {
+					continuing = true;
+					openNext();
+				},
 				load: async (path) => {
 					const res = await fetch(fileUrl(`${base}/${path}`), { signal: AbortSignal.timeout(15000) });
 					// A captive portal answers 200 with a web page.
@@ -26,16 +41,21 @@
 				onCard: (i) => saveResume(localStorage, lesson.id, lesson.version, ids[i]),
 				onError: (phraseId) => log({ event: 'audio-failed', lessonId: lesson.id, phraseId })
 			},
-			resumeIndex(localStorage, lesson.id, ids)
+			continuing ? 0 : resumeIndex(localStorage, lesson.id, ids)
 		);
 		p.autoplay = loadAutoplay(localStorage);
 		p.preload();
 		player = p;
+		if (continuing) {
+			continuing = false;
+			p.play();
+		}
 		return () => p.destroy();
 	});
 
 	const index = $derived(player?.card ?? 0);
 	const card = $derived(lesson.cards[index]);
+	const last = $derived(index === lesson.cards.length - 1);
 </script>
 
 <div class="lesson">
@@ -78,8 +98,11 @@
 		<div class="row between">
 			<button disabled={!player || index === 0} onclick={() => player?.go(index - 1)}>Back</button>
 			<span aria-live="polite">Card {index + 1} of {lesson.cards.length}</span>
-			<button disabled={!player || index === lesson.cards.length - 1} onclick={() => player?.go(index + 1)}>Next</button>
+			<button disabled={!player || last} onclick={() => player?.go(index + 1)}>Next</button>
 		</div>
+		{#if last && next}
+			<button class="main" onclick={openNext}>Next lesson: {next.title}</button>
+		{/if}
 	</section>
 
 	<div>

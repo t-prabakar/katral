@@ -8,5 +8,9 @@ export const load = async ({ params, fetch }) => {
 	if (!entry) error(404, 'Lesson not found');
 	const base = `lessons/${entry.id}/v${entry.version}`;
 	const lesson = (await (await fetch(fileUrl(`${base}/lesson.json`))).json()) as Lesson;
-	return { lesson, base };
+	// The next lesson of the same chapter, skipping alternative versions.
+	const chapter = (id: string) => id.split('-')[0];
+	const main = index.filter((l) => !l.variantOf && chapter(l.id) === chapter(entry.id));
+	const next = main[main.findIndex((l) => l.id === (entry.variantOf ?? entry.id)) + 1];
+	return { lesson, base, next };
 };
