@@ -7,4 +7,5 @@
 - **AAC (.m4a, mono, ~48 kbps)**: plays on Android and iOS; 10 min is under 4 MB. Encode with `afconvert` on the Mac; ffmpeg is not installed. CI never regenerates audio.
 - **Audio cached by hash** of text, voice and pace, so a phrase is paid for once.
 - **Schema checked at build and in CI**, not on the phone.
-- **Unchecked**: whether Sarvam's terms allow publishing generated audio in a public repository. Check before committing audio; otherwise keep it out of git.
+- **Sarvam terms v2.0, clause 10.2** (read 2026-12-30): TTS audio must not be distributed as standalone files unless product terms allow. Playing it inside the app is use under clause 4.1. So no audio in the public repository; the player labels the voice as AI-generated. Product-specific API terms not read.
+- **Open**: the Sarvam organisation has "Model training" on; turn it off before sending real content.
