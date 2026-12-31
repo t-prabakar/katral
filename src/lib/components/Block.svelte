@@ -33,6 +33,7 @@
 	table { width: 100%; border-collapse: collapse; margin-block: var(--space); }
 	th, td { text-align: left; vertical-align: top; padding: calc(var(--space) / 2); border-bottom: thin solid var(--tone); }
 	.equation {
+		margin-block: var(--space);
 		background: var(--tone);
 		border-radius: var(--radius);
 		padding: var(--space);
