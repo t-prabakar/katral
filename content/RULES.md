@@ -14,3 +14,9 @@ Check by listening with the screen covered, then by asking a student to explain 
 **Order of work:** example and narrative first, Prabu approves, only then generate voice audio (use `--fake` until then).
 
 **Teaching order (1.9 review):** state the goal, then one set, then two, then three. Define a word like "intersection" with the example before using it.
+
+**The pattern that worked in 1.9**
+- Open with a goal the student cares about, and keep one story across the chapter (our class and its matches).
+- Show a wrong answer first when it explains why a rule is needed.
+- Formula on top, the same formula with numbers directly under it, on the same card. A busier card beats splitting one idea.
+- Show data as a table or diagram next to it.
