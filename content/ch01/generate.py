@@ -44,102 +44,84 @@ parts = {'a': 9, 'b': 5, 'c': 3, 'ab': 6, 'ac': 3, 'bc': 2, 'abc': 2}
 assert sum(v for k, v in parts.items() if 'a' in k) == 20 and sum(v for k, v in parts.items() if 'b' in k) == 15
 assert sum(v for k, v in parts.items() if 'c' in k) == 10 and sum(parts.values()) == 30
 
+# 1.1 to 1.3, scripts approved by Prabu on 2026-12-30: one class and its matches
+cricket = {'Anu', 'Bala', 'Chitra', 'Esha'}
+football = {'Bala', 'Chitra', 'Deepa'}
+hockey = {'Chitra', 'Deepa', 'Esha', 'Farid', 'Gita'}
+assert cricket & football & hockey == {'Chitra'} and 'Farid' not in cricket
+pair = {'Anu', 'Bala'}
+assert len(subsets(pair)) == 4 == 2 ** 2 and len([s for s in subsets(pair) if s != pair]) == 3 and 2 ** 3 == 8
+assert {'Anu', 'Esha'} <= cricket and {'Farid', 'Gita'} <= hockey and not {'Anu', 'Esha'} & {'Farid', 'Gita'}
+assert cricket & football == {'Bala', 'Chitra'} and set('BANANA') == set('BAN') and len('BANANA') == 6
+def TB(head, *rows): return {'type': 'table', 'head': head, 'rows': [list(r) for r in rows]}
+NAMES4 = 'Anu, Bala\nChitra, Esha'
+
 lesson('ch01-01-sets', '1.1 What is a set?',
-  C('A well-defined collection', [T('A set is a well-defined collection of objects.')],
-    ('Set அப்படின்னா, well-defined ஆன ஒரு collection.', 'A set is a well-defined collection of objects.', 'long'),
-    ('Well-defined அப்படின்னா, ஒரு object உள்ள இருக்கா, இல்லையான்னு சந்தேகம் இல்லாம சொல்ல முடியணும்.', 'Well-defined means we can say without doubt whether an object belongs.', 'long')),
-  C('Set or not?', [T('Set: days of the week\nNot a set: good singers')],
-    ('வாரத்துல இருக்கிற நாட்கள் ஒரு set. எல்லாருக்கும் ஒரே பதில் தான்.', 'The days of the week form a set: everyone gets the same answer.', 'long'),
-    ('ஆனா, நல்ல பாடகர்கள் அப்படிங்கிறது set இல்ல.', 'But "good singers" is not a set.', 'short'),
-    ('ஏன்னா, யார் நல்லா பாடுறாங்கன்னு ஒவ்வொருத்தரும் வேற மாதிரி சொல்லுவாங்க.', 'People disagree about who sings well.', 'long')),
-  C('Elements', [E(r'\begin{gathered} A = \{2, 3, 5, 7\} \\ 3 \in A,\quad 6 \notin A \end{gathered}', 'A is the set 2, 3, 5, 7. 3 belongs to A. 6 does not belong to A.')],
-    ('Set-ல இருக்கிற ஒவ்வொரு object-ஐயும் element-ன்னு சொல்லுவோம்.', 'Each object in a set is called an element.', 'long'),
-    ('Three, A-ல இருக்கு. அதனால three belongs to A.', '3 is in A, so 3 belongs to A.', 'long'),
-    ('Six, A-ல இல்ல. அதனால six does not belong to A.', '6 is not in A, so 6 does not belong to A.', 'long')),
-  C('Three ways to write a set', [T('Descriptive: even numbers below 10'), E(r'\begin{gathered} \{x : x \text{ is even}, x < 10, x \in \mathbb{N}\} \\ \{2, 4, 6, 8\} \end{gathered}', 'Set builder form: x such that x is an even natural number less than 10. Roster form: 2, 4, 6, 8.')],
-    ('ஒரு set-ஐ மூணு விதமா எழுதலாம்.', 'A set can be written in three ways.', 'long'),
-    ('வார்த்தைகள்ல சொன்னா, அது descriptive form.', 'In words: descriptive form.', 'short'),
-    ('ஒரு rule வெச்சு எழுதினா, அது set builder form.', 'With a rule: set builder form.', 'short'),
-    ('எல்லா elements-ஐயும் list பண்ணினா, அது roster form.', 'Listing every element: roster form.', 'long')),
-  C('Write each element once', [E(r'\text{BANANA} \rightarrow \{B, A, N\}', 'The letters of BANANA give the set B, A, N.')],
-    ('BANANA-ல இருக்கிற letters-ஐ set-ஆ எழுதலாம்.', 'Write the letters of BANANA as a set.', 'short'),
-    ('ஒரு element-ஐ ஒரு தடவை தான் எழுதணும். அதனால B, A, N.', 'Each element is written once: B, A, N.', 'long'),
-    ('Order மாறினாலும் set மாறாது.', 'Changing the order does not change the set.', 'long')))
+  C('Which list can we trust?', [TB(['List', 'Do we all agree?'], ['Who played cricket?', 'Yes: a set'], ['Who plays well?', 'No: not a set'])],
+    ('நம்ம class-ஓட sports teacher-க்கு சில list வேணும்.', 'Our sports teacher wants some lists.'),
+    ('Cricket யார் விளையாடினாங்க? எல்லாரும் அதே நாலு பேரைத் தான் சொல்லுவாங்க.', 'Who played cricket? Everyone names the same four.'),
+    ('யார் நல்லா விளையாடுறாங்க? ஒவ்வொருத்தரும் வேற வேற பேர் சொல்லுவாங்க.', 'Who plays well? Everyone says something different.'),
+    ('ஒரு collection-ல என்ன இருக்குன்னு எல்லாரும் ஒத்துக்கிட்டா, அது well-defined. அது தான் set.', 'When we all agree what is inside, it is well-defined, and that is a set.')),
+  C('Elements', [E(r'\begin{array}{c} A = \{\text{Anu, Bala, Chitra, Esha}\} \\ \text{Anu} \in A \\ \text{Farid} \notin A \end{array}', 'A is Anu, Bala, Chitra, Esha. Anu belongs to A. Farid does not belong to A.')],
+    ('A அப்படிங்கிற set-ல cricket விளையாடின நாலு பேர்: Anu, Bala, Chitra, Esha.', 'Set A holds the four cricket players: Anu, Bala, Chitra, Esha.'),
+    ('Set-க்குள்ள இருக்கிற ஒவ்வொருத்தரையும் element-ன்னு சொல்லுவோம்.', 'Each one inside is called an element.'),
+    ('Anu உள்ள இருக்காங்க. அதனால Anu belongs to A.', 'Anu is inside, so Anu belongs to A.'),
+    ('Farid cricket விளையாடல. அதனால Farid does not belong to A.', 'Farid did not play cricket, so Farid does not belong to A.')),
+  C('Three ways to write it', [TB(['Way', 'Set A'], ['Words', 'Students who played cricket'], ['Rule', '{x : x played cricket}'], ['List', '{Anu, Bala, Chitra, Esha}'])],
+    ('ஒரே set-ஐ மூணு விதமா எழுதலாம்.', 'The same set can be written in three ways.'),
+    ('வார்த்தைகள்ல: cricket விளையாடின students. இது descriptive form.', 'In words: the students who played cricket. This is descriptive form.'),
+    ('Rule-ஆ: set of x, such that x cricket விளையாடினவங்க. இது set builder form.', 'As a rule: all x such that x played cricket. This is set builder form.'),
+    ('பேர்களை list பண்ணினா: Anu, Bala, Chitra, Esha. இது roster form. மூணும் ஒரே set தான்.', 'List the names: roster form. All three are the same set.')),
+  C('Once is enough', [E(r'\{\text{Anu, Bala}\} = \{\text{Bala, Anu}\}', 'The set Anu, Bala equals the set Bala, Anu.'), E(r'\text{BANANA} \rightarrow \{B, A, N\}', 'The letters of BANANA give the set B, A, N.')],
+    ('Set ஒரே ஒரு கேள்விக்கு தான் பதில் சொல்லும்: உள்ள இருக்கா, இல்லையா?', 'A set answers only one question: is it inside?'),
+    ('அதனால ஒரு பேரை ஒரு தடவை தான் எழுதணும். Order மாறினாலும் அதே set. Anu, Bala-வும், Bala, Anu-வும் ஒண்ணு தான்.', 'So we write a name once, and order does not matter.'),
+    ('BANANA-ல ஆறு letters. ஆனா வித்தியாசமானது மூணு தான்: B, A, N.', 'BANANA has six letters but only three different ones: B, A, N.')))
 
 lesson('ch01-02-types', '1.2 Types of sets',
-  C('Empty and singleton', [E(r'\begin{gathered} \varnothing = \{\ \} \\ \{x : 3 < x < 5, x \in \mathbb{N}\} = \{4\} \end{gathered}', 'The empty set is a pair of empty brackets. Natural numbers between 3 and 5 give the set containing only 4.')],
-    ('Element எதுவுமே இல்லாத set-க்கு empty set-ன்னு பேரு.', 'A set with no elements is the empty set.', 'long'),
-    ('ஒரே ஒரு element மட்டும் இருந்தா, அது singleton set.', 'A set with exactly one element is a singleton set.', 'long')),
-  C('Finite and infinite', [E(r'\begin{gathered} \{1, 2, 3, 4\} \text{ is finite} \\ \{5, 10, 15, \ldots\} \text{ is infinite} \end{gathered}', '1, 2, 3, 4 is a finite set. 5, 10, 15 and so on is an infinite set.')],
-    ('Elements-ஐ எண்ணி முடிக்க முடிஞ்சா, அது finite set.', 'If we can finish counting the elements, the set is finite.', 'long'),
-    ('எண்ணி முடிக்கவே முடியலன்னா, அது infinite set.', 'If the counting never ends, it is infinite.', 'long')),
-  C('Cardinal number', [E(r'A = \{1, 2, 3, 4, 5\},\quad n(A) = 5', 'A has 1 to 5, so n of A equals 5.')],
-    ('ஒரு finite set-ல எத்தனை elements இருக்கோ, அது தான் அதோட cardinal number.', 'The number of elements in a finite set is its cardinal number.', 'long'),
-    ('அதை n of A-ன்னு எழுதுவோம். இங்க n of A, five.', 'We write it n(A). Here n(A) is 5.', 'long')),
-  C('Equal and equivalent', [E(r'\begin{gathered} \{1, 2, 3\} = \{3, 2, 1\} \\ \{p, q\} \approx \{4, 5\} \end{gathered}', '1, 2, 3 equals 3, 2, 1. The set p, q is equivalent to the set 4, 5.')],
-    ('ரெண்டு set-லயும் அதே elements இருந்தா, அவை equal sets.', 'Sets with exactly the same elements are equal.', 'long'),
-    ('Elements-ஓட எண்ணிக்கை மட்டும் சமமா இருந்தா, அவை equivalent sets.', 'Sets with the same number of elements are equivalent.', 'long'),
-    ('Equal sets எல்லாம் equivalent தான். ஆனா equivalent sets equal-ஆ இருக்கணும்னு அவசியம் இல்ல.', 'Equal sets are equivalent, but equivalent sets need not be equal.', 'long')))
+  C('Empty and singleton', [E(r'\text{Played chess} = \{\ \}', 'The set of students who played chess is empty.'), E(r'\text{Played all three} = \{\text{Chitra}\}', 'The set of students who played all three is Chitra.')],
+    ('நம்ம class-ல chess யாருமே விளையாடல. அந்த set-ல ஒண்ணுமே இல்ல.', 'Nobody in our class played chess, so that set has nothing inside.'),
+    ('காலியா இருக்கிற பெட்டி மாதிரி. அதனால அது empty set.', 'Like an empty box: it is the empty set.'),
+    ('Cricket, football, hockey மூணும் விளையாடினது Chitra மட்டும்.', 'Only Chitra played cricket, football and hockey.'),
+    ('Single அப்படின்னா ஒண்ணே ஒண்ணு. ஒரு element மட்டும் இருக்கிற set, singleton set.', 'Single means just one. A set with one element is a singleton set.')),
+  C('Finite and infinite', [TB(['Set', 'Can we finish counting?'], ['Students in our class', 'Yes: finite'], ['{1, 2, 3, ...}', 'No: infinite'])],
+    ('நம்ம class-ல எத்தனை பேர்னு எண்ணி முடிக்கலாம். அதுக்கு ஒரு முடிவு இருக்கு. அது finite set.', 'We can finish counting our class. It has an end: a finite set.'),
+    ('ஒண்ணு, ரெண்டு, மூணுன்னு numbers எண்ணிக்கிட்டே போனா, முடியவே முடியாது. அது infinite set.', 'Counting numbers never end: an infinite set.')),
+  C('How many', [E(r'A = \{\text{Anu, Bala, Chitra, Esha}\}', 'A is Anu, Bala, Chitra, Esha.'), E(r'n(A) = 4', 'n of A equals 4.')],
+    ('Cardinal number அப்படின்னா, set-ல எத்தனை elements இருக்கு, அவ்வளவு தான்.', 'Cardinal number just means how many elements.'),
+    ('Cricket set A-ல Anu, Bala, Chitra, Esha, நாலு பேர். அதனால n of A, equal to, நாலு.', 'Cricket set A has four students, so n of A equals 4.')),
+  C('Equal or equivalent?', [E(r'\{\text{Anu, Bala}\} = \{\text{Bala, Anu}\}', 'The set Anu, Bala equals the set Bala, Anu.'), E(r'\{\text{Anu, Bala}\} \approx \{\text{Farid, Gita}\}', 'The set Anu, Bala is equivalent to the set Farid, Gita.')],
+    ('ரெண்டு set-லயும் அதே students இருந்தா, equal sets. Anu, Bala-வும், Bala, Anu-வும் equal.', 'The same students make equal sets.'),
+    ('Students வேற, ஆனா எண்ணிக்கை மட்டும் ஒண்ணுன்னா, equivalent sets.', 'Different students but the same count: equivalent sets.'),
+    ('Anu, Bala-வும், Farid, Gita-வும்: ரெண்டு, ரெண்டு. அதனால equivalent.', 'Two and two, so they are equivalent.')))
 
 lesson('ch01-03-subsets', '1.3 Subsets and power sets',
-  C('Universal set and subset', [E(r'\begin{gathered} A \subseteq B \\ \{1\} \subseteq \{1, 2, 3\} \end{gathered}', 'A is a subset of B. The set 1 is a subset of 1, 2, 3.')],
-    ('நாம பேசுற எல்லா elements-ம் இருக்கிற பெரிய set, universal set. அதை U-ன்னு எழுதுவோம்.', 'The universal set U holds every element we are discussing.', 'long'),
-    ('A-ல இருக்கிற ஒவ்வொரு element-ம் B-லயும் இருந்தா, A is a subset of B.', 'If every element of A is also in B, A is a subset of B.', 'long')),
-  C('Proper subset', [E(r'\{1, 2\} \subset \{1, 2, 3\}', '1, 2 is a proper subset of 1, 2, 3.')],
-    ('A, B-யோட subset. ஆனா A-வும் B-யும் equal இல்லன்னா, A is a proper subset of B.', 'A subset that is not equal to B is a proper subset.', 'long'),
-    ('ஒவ்வொரு set-ம் தனக்கே subset. Empty set எல்லா set-க்கும் subset.', 'Every set is a subset of itself. The empty set is a subset of every set.', 'long')),
-  C('Disjoint and overlapping', [V('Two sets A and B with a shaded common part', shade=['ab'])],
-    ('ரெண்டு set-க்கும் common element எதுவும் இல்லன்னா, அவை disjoint sets.', 'With no common element, two sets are disjoint.', 'long'),
-    ('ஒண்ணாவது common-ஆ இருந்தா, அவை overlapping sets.', 'With at least one common element, they are overlapping.', 'long')),
-  C('Power set', [E(r'\begin{gathered} A = \{a, b\} \\ P(A) = \{\varnothing, \{a\}, \{b\}, \{a, b\}\} \end{gathered}', 'A is a, b. The power set of A contains the empty set, a, b, and a b.')],
-    ('ஒரு set-ஓட எல்லா subsets-ஐயும் சேர்த்து வெச்சா, அது power set.', 'The set of all subsets of A is its power set.', 'long'),
-    ('A-ல ரெண்டு elements. Subsets நாலு.', 'A has 2 elements and 4 subsets.', 'long')),
-  C('How many subsets?', [E(r'\begin{gathered} n(A) = m \Rightarrow n[P(A)] = 2^{m} \\ \text{proper subsets} = 2^{m} - 1 \end{gathered}', 'If A has m elements, it has 2 to the power m subsets, and 2 to the power m minus 1 proper subsets.')],
-    ('A-ல m elements இருந்தா, subsets எண்ணிக்கை two to the power m.', 'With m elements there are 2 to the power m subsets.', 'long'),
-    ('அதுல அந்த set-ஐயே விட்டுட்டா, proper subsets கிடைக்கும்.', 'Leave out the set itself to count proper subsets.', 'long'),
-    ('மூணு elements இருந்தா, எட்டு subsets, ஏழு proper subsets.', 'For 3 elements: 8 subsets, 7 proper subsets.', 'long')))
-
-# ---- second version of 1.3: everyday picture first, with the reasons explained as part of the lesson ----
-base = {c[0]: c for c in LESSONS[2][2]}
-def again(title, *because):
-    c = base[title]
-    return C(title, c[1], *c[2], because=because)
-
-assert len(subsets({'pen', 'book'})) == 4
-lesson('ch01-03-subsets-why', '1.3 Subsets and power sets (explained)',
-  C('Start with a pen and a book', [E(r'\{\text{pen}, \text{book}\}', 'A set with a pen and a book.')],
-    ('உங்ககிட்ட ஒரு pen-உம் ஒரு book-உம் இருக்குன்னு வெச்சுக்கோங்க.', 'Suppose you have a pen and a book.'),
-    ('இதுல இருந்து சிலதை எடுத்து ஒரு புது set பண்ணலாம்.', 'You can pick some of them to make a new set.', 'short'),
-    ('அந்த புது set-க்கு பேரு தான் subset.', 'That new set is called a subset.'),
-    because=[
-    ('Sub அப்படின்னா, உள்ள இருக்கிற ஒரு பகுதின்னு அர்த்தம்.', '"Sub" means a part that sits inside something.'),
-    ('அதனால subset-ல இருக்கிற எல்லாமே பெரிய set-ல இருந்து தான் வந்திருக்கணும்.', 'So everything in a subset must come from the bigger set.')]),
-  C('Four choices', [E(r'\begin{gathered} \{\text{pen}\},\ \{\text{book}\} \\ \{\text{pen}, \text{book}\},\ \varnothing \end{gathered}', 'The subsets are: pen, book, both pen and book, and the empty set.')],
-    ('Pen மட்டும் எடுக்கலாம். Book மட்டும் எடுக்கலாம்.', 'Take only the pen, or only the book.'),
-    ('ரெண்டையும் எடுக்கலாம். எதுவுமே எடுக்காமலும் இருக்கலாம்.', 'Take both, or take nothing.'),
-    ('ஆக மொத்தம் நாலு subsets.', 'That gives four subsets.'),
-    because=[
-    ('ஏன் ரெண்டையும் எடுத்தா அதுவும் subset? அதுல இருக்கிற எல்லாமே நம்ம set-ல இருக்கு.', 'Why is taking both a subset? Everything in it is in our set.'),
-    ('அதனால, ஒவ்வொரு set-ம் தனக்கே subset.', 'So every set is a subset of itself.'),
-    ('ஏன் எதுவுமே எடுக்காததும் subset? எடுத்ததுல, set-ல இல்லாத பொருள் ஒண்ணு கூட இல்ல.', 'Why is taking nothing a subset? Nothing you took is from outside the set.'),
-    ('அதனால, empty set எல்லா set-க்கும் subset.', 'So the empty set is a subset of every set.')]),
-  again('Universal set and subset',
-    ('Universal அப்படின்னா, எல்லாத்தையும் உள்ளடக்கியதுன்னு அர்த்தம். ஆனா நாம பேசுற விஷயத்துக்குள்ள மட்டும் தான்.', '"Universal" means it includes everything, but only for the topic we are discussing.'),
-    ('வகுப்பு பத்தி பேசினா, வகுப்புல இருக்கிற எல்லாரும் U.', 'If we are talking about your class, U is everyone in the class.')),
-  again('Proper subset',
-    ('Proper subset-ல, பெரிய set-ல இருக்கிற ஒரு element-ஆவது விட்டுப் போயிருக்கும்.', 'A proper subset leaves out at least one element of the bigger set.'),
-    ('Pen, book example-ல, ரெண்டையும் எடுத்த set மட்டும் proper subset இல்ல.', 'With the pen and book, only the set with both is not proper.')),
-  again('Disjoint and overlapping',
-    ('Disjoint அப்படின்னா, ஒண்ணோட ஒண்ணு சேராம தனியா இருக்கிறது.', '"Disjoint" means not joined: the two stand apart.'),
-    ('Overlap அப்படின்னா, ஒண்ணு மேல ஒண்ணு வர்றது. அந்த பகுதில common elements இருக்கும்.', '"Overlap" means one lies over the other; the common elements sit there.')),
-  again('Power set',
-    ('Power set-ங்கிறது, subsets எல்லாத்தையும் வெச்சிருக்கிற ஒரு set.', 'A power set is a set whose elements are themselves sets.'),
-    ('Pen, book-க்கு நாம பார்த்த நாலு subsets தான் அதோட power set.', 'For the pen and book, it holds the four subsets we found.')),
-  again('How many subsets?',
-    ('ஒவ்வொரு element-க்கும் ரெண்டு choice இருக்கு. எடுக்கலாம், இல்ல விடலாம்.', 'Each element gives two choices: take it or leave it.'),
-    ('ரெண்டு elements-க்கு, two into two, நாலு. மூணு elements-க்கு, two into two into two, எட்டு.', 'For 2 elements: 2 times 2 is 4. For 3: 2 times 2 times 2 is 8.'),
-    ('அதனால தான் two to the power m.', 'That is why the count is 2 to the power m.')),
-  variant_of='ch01-03-subsets')
+  C('Universal set and subset', [T('U = our class'), E(r'A \subseteq U', 'A is a subset of U.'), V('The cricket players, a circle inside our class', sets=1, names={'a': 'Cricket'}, values={'a': NAMES4})],
+    ('நாம பேசுற எல்லாரும் சேர்ந்தது universal set. இங்க அது நம்ம class. அதை U-ன்னு எழுதுவோம்.', 'Everyone we are talking about is the universal set, U. Here it is our class.'),
+    ('Sub அப்படின்னா, உள்ள இருக்கிற ஒரு பகுதி.', 'Sub means a part inside.'),
+    ('Cricket விளையாடினவங்க எல்லாரும் நம்ம class தான். அதனால A is a subset of U.', 'All the cricket players are from our class, so A is a subset of U.')),
+  C('Who goes on stage?', [TB(['Teacher calls', 'Subset'], ['Anu only', '{Anu}'], ['Bala only', '{Bala}'], ['Both', '{Anu, Bala}'], ['Nobody', '{ }'])],
+    ('Anu, Bala ரெண்டு பேர்ல, teacher யாரை வேணாலும் stage-க்கு கூப்பிடலாம்.', 'From Anu and Bala, the teacher may call anyone to the stage.'),
+    ('Anu மட்டும், Bala மட்டும், ரெண்டு பேரும், இல்ல யாருமே இல்ல. நாலு subsets.', 'Anu, Bala, both, or nobody: four subsets.'),
+    ('ரெண்டு பேரையும் கூப்பிட்டாலும், எல்லாரும் அந்த ரெண்டு பேர்ல இருந்து தான். அதனால ஒவ்வொரு set-ம் தனக்கே subset.', 'Calling both is allowed: everyone called is from the pair. So a set is a subset of itself.'),
+    ('யாரையுமே கூப்பிடலன்னா, வெளில இருந்து ஒருத்தர் கூட வரல. அதனால empty set-ம் subset.', 'Calling nobody is allowed: not one person is from outside. So the empty set is a subset.')),
+  C('Proper subset', [TB(['Subset', 'Proper?'], ['{Anu}', 'Yes'], ['{Bala}', 'Yes'], ['{ }', 'Yes'], ['{Anu, Bala}', 'No'])],
+    ('Proper subset அப்படின்னா, ஒருத்தரையாவது விட்டுட்டுப் போகணும்.', 'A proper subset leaves at least one out.'),
+    ('Table-ஐ பாருங்க: Anu மட்டும், Bala மட்டும், யாருமே இல்ல. இந்த மூணும் proper.', 'Anu only, Bala only and nobody are proper.'),
+    ('ரெண்டு பேரும் இருக்கிறது proper இல்ல. ஏன்னா யாரையும் விடல.', 'Both is not proper: nobody is left out.')),
+  C('Power set', [
+      E(r'\begin{array}{c} P(A) = \{\,\{\ \},\ \{\text{Anu}\}, \\ \{\text{Bala}\},\ \{\text{Anu, Bala}\}\,\} \end{array}', 'P of A has the empty set, Anu, Bala, and Anu with Bala.'),
+      E(r'\begin{array}{c} n[P(A)] = 2^{m} \\ = 2^{2} = 4 \end{array}', 'The number of subsets is 2 to the power m, which is 2 squared, 4.'),
+      E(r'\begin{array}{c} \text{proper} = 2^{m} - 1 \\ = 4 - 1 = 3 \end{array}', 'Proper subsets are 2 to the power m minus 1, which is 3.')],
+    ('எல்லா subsets-ஐயும் ஒரு set-ஆ சேர்த்தா, அது power set, P of A.', 'All the subsets together make the power set, P of A.'),
+    ('ஒவ்வொருத்தருக்கும் ரெண்டு choice: கூப்பிடலாம், இல்ல விடலாம்.', 'Each student has two choices: called or not.'),
+    ('Formula: two to the power m. m அப்படின்னா எத்தனை பேர். ரெண்டு பேருக்கு, two into two, நாலு. மூணு பேருக்கு எட்டு.', 'The formula is 2 to the power m. Two students give 4; three give 8.'),
+    ('Proper subsets-க்கு, அந்த முழு set-ஐ விட்டுடுங்க: two to the power m, minus one. இங்க, நாலு minus ஒண்ணு, மூணு.', 'For proper subsets leave out the full set: 4 minus 1 is 3.')),
+  C('Overlapping or disjoint?', [
+      V('Cricket and football share Bala and Chitra', shade=['ab'], names={'a': 'Cricket', 'b': 'Football'}, values={'a': 'Anu\nEsha', 'ab': 'Bala\nChitra', 'b': 'Deepa'}),
+      {**V('Two separate circles: Anu and Esha, and Farid and Gita', names={'a': 'Group 1', 'b': 'Group 2'}, values={'a': 'Anu\nEsha', 'b': 'Farid\nGita'}), 'apart': True}],
+    ('மேல இருக்கிற diagram-ல shade பண்ணியிருக்கிற பகுதியைப் பாருங்க. Cricket, football ரெண்டுலயும் Bala, Chitra. இது overlapping sets.', 'Top diagram: the shaded part. Bala and Chitra are in both, so these sets overlap.'),
+    ('கீழ ரெண்டு circle-ம் தனித்தனியா இருக்கு. Anu, Esha ஒரு பக்கம், Farid, Gita இன்னொரு பக்கம். Common-ஆ யாரும் இல்ல.', 'Below, the circles stand apart: nobody is in both groups.'),
+    ('அது disjoint sets: சேராம தனியா இருக்கிறது.', 'These are disjoint sets: not joined.')))
 
 EX = r'\begin{gathered} U = \{1, \ldots, 8\} \\ A = \{1, 2, 3, 4\},\ B = \{3, 4, 5\} \end{gathered}'
 EXA = 'U is 1 to 8. A is 1, 2, 3, 4. B is 3, 4, 5.'
@@ -269,20 +251,6 @@ lesson('ch01-09-cardinality', '1.9 Counting with sets',
 
 # the script, for reading and approving before any voice audio is made
 READ = {
- ('ch01-01-sets','Elements'): [(1, 'Screen-ல பாருங்க: set A-ல two, three, five, seven. Three belongs to A. Six does not belong to A.', 'A = {2, 3, 5, 7}. 3 belongs to A. 6 does not belong to A.')],
- ('ch01-01-sets','Three ways to write a set'): [(4, 'Screen-ல: set of x, such that x ஒரு even natural number, பத்தை விட சின்னது. Roster form-ல: two, four, six, eight.', 'x such that x is an even natural number below 10. Roster form: {2, 4, 6, 8}.')],
- ('ch01-01-sets','Write each element once'): [(2, 'Screen-ல: BANANA-ல இருந்து B, A, N அப்படிங்கிற set.', 'From BANANA we get the set {B, A, N}.')],
- ('ch01-02-types','Empty and singleton'): [(1, 'Screen-ல உள்ள ஒண்ணுமே இல்லாத bracket, empty set.', 'The empty brackets on the screen are the empty set.'), (3, 'கீழ பாருங்க: மூணுக்கும் அஞ்சுக்கும் நடுவுல இருக்கிற natural number, four மட்டும் தான்.', 'Below: the only natural number between 3 and 5 is 4.')],
- ('ch01-02-types','Finite and infinite'): [(2, 'Screen-ல: one, two, three, four, finite. Five, ten, fifteen, போய்க்கிட்டே இருக்கு, infinite.', '{1, 2, 3, 4} is finite. {5, 10, 15, ...} goes on: infinite.')],
- ('ch01-02-types','Cardinal number'): [(0, 'Screen-ல: set A-ல one, two, three, four, five.', 'Set A is {1, 2, 3, 4, 5}.')],
- ('ch01-02-types','Equal and equivalent'): [(1, 'Screen-ல: one, two, three, equal to, three, two, one.', '{1, 2, 3} = {3, 2, 1}.'), (3, 'p, q, equivalent to, four, five. ரெண்டுலயும் ரெண்டு elements.', '{p, q} is equivalent to {4, 5}: two elements each.')],
- ('ch01-03-subsets','Universal set and subset'): [(2, 'Screen-ல: set one, subset or equal to, set one, two, three.', '{1} is a subset of {1, 2, 3}.')],
- ('ch01-03-subsets','Proper subset'): [(1, 'Screen-ல: set one, two, proper subset of, set one, two, three.', '{1, 2} is a proper subset of {1, 2, 3}.')],
- ('ch01-03-subsets','Disjoint and overlapping'): [(2, 'Diagram-ல shade பண்ணியிருக்கிற பகுதியைப் பாருங்க. அது ரெண்டு set-க்கும் common.', 'Look at the shaded part of the diagram: it is common to both sets.')],
- ('ch01-03-subsets','Power set'): [(2, 'Screen-ல: P of A-ல, empty set, set a, set b, set a b.', 'P(A) has the empty set, {a}, {b} and {a, b}.')],
- ('ch01-03-subsets','How many subsets?'): [(2, 'Screen-ல: proper subsets எண்ணிக்கை, two to the power m, minus one.', 'Number of proper subsets: 2 to the power m, minus 1.')],
- ('ch01-03-subsets-why','Start with a pen and a book'): [(1, 'Screen-ல பாருங்க: pen, book ரெண்டும் இருக்கிற set.', 'On the screen: the set with a pen and a book.')],
- ('ch01-03-subsets-why','Four choices'): [(3, 'Screen-ல அந்த நாலும் இருக்கு: pen, book, ரெண்டும், empty set.', 'All four are on the screen: pen, book, both, and the empty set.')],
  ('ch01-04-operations','Our example'): [(2, 'U-ல ஒண்ணுல இருந்து எட்டு வரை. A-ல one, two, three, four. B-ல three, four, five.', 'U is 1 to 8. A = {1, 2, 3, 4}. B = {3, 4, 5}.'), (3, 'Diagram-ல: A-ல மட்டும் one, two. நடுவுல three, four. B-ல மட்டும் five. வெளிய six, seven, eight.', 'In the diagram: only A has 1, 2; the middle has 3, 4; only B has 5; outside are 6, 7, 8.')],
  ('ch01-04-operations','Complement'): [(2, 'Diagram-ல shade பண்ணியிருக்கிற பகுதியைப் பாருங்க. A-க்கு வெளிய இருக்கிற எல்லாம்.', 'Look at the shaded part: everything outside A.')],
  ('ch01-04-operations','Union'): [(1, 'Shade பண்ணியிருக்கிறதைப் பாருங்க, ரெண்டு circle-ம் முழுசா.', 'Look at the shading: both circles, completely.'), (3, 'A union B, equal to, one, two, three, four, five.', 'A union B = {1, 2, 3, 4, 5}.')],
@@ -305,13 +273,13 @@ READ = {
 # a card that shows maths or shading has to be heard too (1.9 reads its own)
 for lid, _, cards, _ in LESSONS:
     for card in cards:
-        key = ('ch01-03-subsets' if lid == 'ch01-03-subsets-why' and ('ch01-03-subsets', card[0]) in READ else lid, card[0])
-        if lid != 'ch01-09-cardinality' and any(b['type'] == 'equation' or b.get('shade') for b in card[1]):
+        key = (lid, card[0])
+        if lid not in ('ch01-01-sets', 'ch01-02-types', 'ch01-03-subsets', 'ch01-09-cardinality') and any(b['type'] == 'equation' or b.get('shade') for b in card[1]):
             assert key in READ, key
 
 def heard(lid, title, phrases):
     out = list(phrases)
-    key = (lid, title) if (lid, title) in READ else ('ch01-03-subsets', title) if lid == 'ch01-03-subsets-why' else None
+    key = (lid, title)
     for after, spoken, read in sorted(READ.get(key, []), key=lambda r: -r[0]):
         out.insert(after, (spoken, read))
     return out

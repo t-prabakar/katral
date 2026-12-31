@@ -15,33 +15,39 @@
     {
      "id": "c1-b1",
      "type": "equation",
-     "latex": "\\begin{gathered} \\varnothing = \\{\\ \\} \\\\ \\{x : 3 < x < 5, x \\in \\mathbb{N}\\} = \\{4\\} \\end{gathered}",
-     "alt": "The empty set is a pair of empty brackets. Natural numbers between 3 and 5 give the set containing only 4."
+     "latex": "\\text{Played chess} = \\{\\ \\}",
+     "alt": "The set of students who played chess is empty."
+    },
+    {
+     "id": "c1-b2",
+     "type": "equation",
+     "latex": "\\text{Played all three} = \\{\\text{Chitra}\\}",
+     "alt": "The set of students who played all three is Chitra."
     }
    ],
    "phrases": [
     {
      "id": "p1",
-     "spoken": "Element எதுவுமே இல்லாத set-க்கு empty set-ன்னு பேரு.",
-     "read": "A set with no elements is the empty set.",
+     "spoken": "நம்ம class-ல chess யாருமே விளையாடல. அந்த set-ல ஒண்ணுமே இல்ல.",
+     "read": "Nobody in our class played chess, so that set has nothing inside.",
      "pause": "long"
     },
     {
      "id": "p2",
-     "spoken": "Screen-ல உள்ள ஒண்ணுமே இல்லாத bracket, empty set.",
-     "read": "The empty brackets on the screen are the empty set.",
+     "spoken": "காலியா இருக்கிற பெட்டி மாதிரி. அதனால அது empty set.",
+     "read": "Like an empty box: it is the empty set.",
      "pause": "long"
     },
     {
      "id": "p3",
-     "spoken": "ஒரே ஒரு element மட்டும் இருந்தா, அது singleton set.",
-     "read": "A set with exactly one element is a singleton set.",
+     "spoken": "Cricket, football, hockey மூணும் விளையாடினது Chitra மட்டும்.",
+     "read": "Only Chitra played cricket, football and hockey.",
      "pause": "long"
     },
     {
      "id": "p4",
-     "spoken": "கீழ பாருங்க: மூணுக்கும் அஞ்சுக்கும் நடுவுல இருக்கிற natural number, four மட்டும் தான்.",
-     "read": "Below: the only natural number between 3 and 5 is 4.",
+     "spoken": "Single அப்படின்னா ஒண்ணே ஒண்ணு. ஒரு element மட்டும் இருக்கிற set, singleton set.",
+     "read": "Single means just one. A set with one element is a singleton set.",
      "pause": "long"
     }
    ]
@@ -52,104 +58,104 @@
    "blocks": [
     {
      "id": "c2-b1",
-     "type": "equation",
-     "latex": "\\begin{gathered} \\{1, 2, 3, 4\\} \\text{ is finite} \\\\ \\{5, 10, 15, \\ldots\\} \\text{ is infinite} \\end{gathered}",
-     "alt": "1, 2, 3, 4 is a finite set. 5, 10, 15 and so on is an infinite set."
+     "type": "table",
+     "head": [
+      "Set",
+      "Can we finish counting?"
+     ],
+     "rows": [
+      [
+       "Students in our class",
+       "Yes: finite"
+      ],
+      [
+       "{1, 2, 3, ...}",
+       "No: infinite"
+      ]
+     ]
     }
    ],
    "phrases": [
     {
      "id": "p5",
-     "spoken": "Elements-ஐ எண்ணி முடிக்க முடிஞ்சா, அது finite set.",
-     "read": "If we can finish counting the elements, the set is finite.",
+     "spoken": "நம்ம class-ல எத்தனை பேர்னு எண்ணி முடிக்கலாம். அதுக்கு ஒரு முடிவு இருக்கு. அது finite set.",
+     "read": "We can finish counting our class. It has an end: a finite set.",
      "pause": "long"
     },
     {
      "id": "p6",
-     "spoken": "எண்ணி முடிக்கவே முடியலன்னா, அது infinite set.",
-     "read": "If the counting never ends, it is infinite.",
-     "pause": "long"
-    },
-    {
-     "id": "p7",
-     "spoken": "Screen-ல: one, two, three, four, finite. Five, ten, fifteen, போய்க்கிட்டே இருக்கு, infinite.",
-     "read": "{1, 2, 3, 4} is finite. {5, 10, 15, ...} goes on: infinite.",
+     "spoken": "ஒண்ணு, ரெண்டு, மூணுன்னு numbers எண்ணிக்கிட்டே போனா, முடியவே முடியாது. அது infinite set.",
+     "read": "Counting numbers never end: an infinite set.",
      "pause": "long"
     }
    ]
   },
   {
    "id": "c3",
-   "title": "Cardinal number",
+   "title": "How many",
    "blocks": [
     {
      "id": "c3-b1",
      "type": "equation",
-     "latex": "A = \\{1, 2, 3, 4, 5\\},\\quad n(A) = 5",
-     "alt": "A has 1 to 5, so n of A equals 5."
+     "latex": "A = \\{\\text{Anu, Bala, Chitra, Esha}\\}",
+     "alt": "A is Anu, Bala, Chitra, Esha."
+    },
+    {
+     "id": "c3-b2",
+     "type": "equation",
+     "latex": "n(A) = 4",
+     "alt": "n of A equals 4."
     }
    ],
    "phrases": [
     {
+     "id": "p7",
+     "spoken": "Cardinal number அப்படின்னா, set-ல எத்தனை elements இருக்கு, அவ்வளவு தான்.",
+     "read": "Cardinal number just means how many elements.",
+     "pause": "long"
+    },
+    {
      "id": "p8",
-     "spoken": "Screen-ல: set A-ல one, two, three, four, five.",
-     "read": "Set A is {1, 2, 3, 4, 5}.",
-     "pause": "long"
-    },
-    {
-     "id": "p9",
-     "spoken": "ஒரு finite set-ல எத்தனை elements இருக்கோ, அது தான் அதோட cardinal number.",
-     "read": "The number of elements in a finite set is its cardinal number.",
-     "pause": "long"
-    },
-    {
-     "id": "p10",
-     "spoken": "அதை n of A-ன்னு எழுதுவோம். இங்க n of A, five.",
-     "read": "We write it n(A). Here n(A) is 5.",
+     "spoken": "Cricket set A-ல Anu, Bala, Chitra, Esha, நாலு பேர். அதனால n of A, equal to, நாலு.",
+     "read": "Cricket set A has four students, so n of A equals 4.",
      "pause": "long"
     }
    ]
   },
   {
    "id": "c4",
-   "title": "Equal and equivalent",
+   "title": "Equal or equivalent?",
    "blocks": [
     {
      "id": "c4-b1",
      "type": "equation",
-     "latex": "\\begin{gathered} \\{1, 2, 3\\} = \\{3, 2, 1\\} \\\\ \\{p, q\\} \\approx \\{4, 5\\} \\end{gathered}",
-     "alt": "1, 2, 3 equals 3, 2, 1. The set p, q is equivalent to the set 4, 5."
+     "latex": "\\{\\text{Anu, Bala}\\} = \\{\\text{Bala, Anu}\\}",
+     "alt": "The set Anu, Bala equals the set Bala, Anu."
+    },
+    {
+     "id": "c4-b2",
+     "type": "equation",
+     "latex": "\\{\\text{Anu, Bala}\\} \\approx \\{\\text{Farid, Gita}\\}",
+     "alt": "The set Anu, Bala is equivalent to the set Farid, Gita."
     }
    ],
    "phrases": [
     {
+     "id": "p9",
+     "spoken": "ரெண்டு set-லயும் அதே students இருந்தா, equal sets. Anu, Bala-வும், Bala, Anu-வும் equal.",
+     "read": "The same students make equal sets.",
+     "pause": "long"
+    },
+    {
+     "id": "p10",
+     "spoken": "Students வேற, ஆனா எண்ணிக்கை மட்டும் ஒண்ணுன்னா, equivalent sets.",
+     "read": "Different students but the same count: equivalent sets.",
+     "pause": "long"
+    },
+    {
      "id": "p11",
-     "spoken": "ரெண்டு set-லயும் அதே elements இருந்தா, அவை equal sets.",
-     "read": "Sets with exactly the same elements are equal.",
-     "pause": "long"
-    },
-    {
-     "id": "p12",
-     "spoken": "Screen-ல: one, two, three, equal to, three, two, one.",
-     "read": "{1, 2, 3} = {3, 2, 1}.",
-     "pause": "long"
-    },
-    {
-     "id": "p13",
-     "spoken": "Elements-ஓட எண்ணிக்கை மட்டும் சமமா இருந்தா, அவை equivalent sets.",
-     "read": "Sets with the same number of elements are equivalent.",
-     "pause": "long"
-    },
-    {
-     "id": "p14",
-     "spoken": "Equal sets எல்லாம் equivalent தான். ஆனா equivalent sets equal-ஆ இருக்கணும்னு அவசியம் இல்ல.",
-     "read": "Equal sets are equivalent, but equivalent sets need not be equal.",
-     "pause": "long"
-    },
-    {
-     "id": "p15",
-     "spoken": "p, q, equivalent to, four, five. ரெண்டுலயும் ரெண்டு elements.",
-     "read": "{p, q} is equivalent to {4, 5}: two elements each.",
+     "spoken": "Anu, Bala-வும், Farid, Gita-வும்: ரெண்டு, ரெண்டு. அதனால equivalent.",
+     "read": "Two and two, so they are equivalent.",
      "pause": "long"
     }
    ]

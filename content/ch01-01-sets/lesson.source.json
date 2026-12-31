@@ -10,153 +10,158 @@
  "cards": [
   {
    "id": "c1",
-   "title": "A well-defined collection",
+   "title": "Which list can we trust?",
    "blocks": [
     {
      "id": "c1-b1",
-     "type": "text",
-     "text": "A set is a well-defined collection of objects."
+     "type": "table",
+     "head": [
+      "List",
+      "Do we all agree?"
+     ],
+     "rows": [
+      [
+       "Who played cricket?",
+       "Yes: a set"
+      ],
+      [
+       "Who plays well?",
+       "No: not a set"
+      ]
+     ]
     }
    ],
    "phrases": [
     {
      "id": "p1",
-     "spoken": "Set அப்படின்னா, well-defined ஆன ஒரு collection.",
-     "read": "A set is a well-defined collection of objects.",
+     "spoken": "நம்ம class-ஓட sports teacher-க்கு சில list வேணும்.",
+     "read": "Our sports teacher wants some lists.",
      "pause": "long"
     },
     {
      "id": "p2",
-     "spoken": "Well-defined அப்படின்னா, ஒரு object உள்ள இருக்கா, இல்லையான்னு சந்தேகம் இல்லாம சொல்ல முடியணும்.",
-     "read": "Well-defined means we can say without doubt whether an object belongs.",
+     "spoken": "Cricket யார் விளையாடினாங்க? எல்லாரும் அதே நாலு பேரைத் தான் சொல்லுவாங்க.",
+     "read": "Who played cricket? Everyone names the same four.",
+     "pause": "long"
+    },
+    {
+     "id": "p3",
+     "spoken": "யார் நல்லா விளையாடுறாங்க? ஒவ்வொருத்தரும் வேற வேற பேர் சொல்லுவாங்க.",
+     "read": "Who plays well? Everyone says something different.",
+     "pause": "long"
+    },
+    {
+     "id": "p4",
+     "spoken": "ஒரு collection-ல என்ன இருக்குன்னு எல்லாரும் ஒத்துக்கிட்டா, அது well-defined. அது தான் set.",
+     "read": "When we all agree what is inside, it is well-defined, and that is a set.",
      "pause": "long"
     }
    ]
   },
   {
    "id": "c2",
-   "title": "Set or not?",
+   "title": "Elements",
    "blocks": [
     {
      "id": "c2-b1",
-     "type": "text",
-     "text": "Set: days of the week\nNot a set: good singers"
+     "type": "equation",
+     "latex": "\\begin{array}{c} A = \\{\\text{Anu, Bala, Chitra, Esha}\\} \\\\ \\text{Anu} \\in A \\\\ \\text{Farid} \\notin A \\end{array}",
+     "alt": "A is Anu, Bala, Chitra, Esha. Anu belongs to A. Farid does not belong to A."
     }
    ],
    "phrases": [
     {
-     "id": "p3",
-     "spoken": "வாரத்துல இருக்கிற நாட்கள் ஒரு set. எல்லாருக்கும் ஒரே பதில் தான்.",
-     "read": "The days of the week form a set: everyone gets the same answer.",
+     "id": "p5",
+     "spoken": "A அப்படிங்கிற set-ல cricket விளையாடின நாலு பேர்: Anu, Bala, Chitra, Esha.",
+     "read": "Set A holds the four cricket players: Anu, Bala, Chitra, Esha.",
      "pause": "long"
     },
     {
-     "id": "p4",
-     "spoken": "ஆனா, நல்ல பாடகர்கள் அப்படிங்கிறது set இல்ல.",
-     "read": "But \"good singers\" is not a set.",
-     "pause": "short"
+     "id": "p6",
+     "spoken": "Set-க்குள்ள இருக்கிற ஒவ்வொருத்தரையும் element-ன்னு சொல்லுவோம்.",
+     "read": "Each one inside is called an element.",
+     "pause": "long"
     },
     {
-     "id": "p5",
-     "spoken": "ஏன்னா, யார் நல்லா பாடுறாங்கன்னு ஒவ்வொருத்தரும் வேற மாதிரி சொல்லுவாங்க.",
-     "read": "People disagree about who sings well.",
+     "id": "p7",
+     "spoken": "Anu உள்ள இருக்காங்க. அதனால Anu belongs to A.",
+     "read": "Anu is inside, so Anu belongs to A.",
+     "pause": "long"
+    },
+    {
+     "id": "p8",
+     "spoken": "Farid cricket விளையாடல. அதனால Farid does not belong to A.",
+     "read": "Farid did not play cricket, so Farid does not belong to A.",
      "pause": "long"
     }
    ]
   },
   {
    "id": "c3",
-   "title": "Elements",
+   "title": "Three ways to write it",
    "blocks": [
     {
      "id": "c3-b1",
-     "type": "equation",
-     "latex": "\\begin{gathered} A = \\{2, 3, 5, 7\\} \\\\ 3 \\in A,\\quad 6 \\notin A \\end{gathered}",
-     "alt": "A is the set 2, 3, 5, 7. 3 belongs to A. 6 does not belong to A."
+     "type": "table",
+     "head": [
+      "Way",
+      "Set A"
+     ],
+     "rows": [
+      [
+       "Words",
+       "Students who played cricket"
+      ],
+      [
+       "Rule",
+       "{x : x played cricket}"
+      ],
+      [
+       "List",
+       "{Anu, Bala, Chitra, Esha}"
+      ]
+     ]
     }
    ],
    "phrases": [
     {
-     "id": "p6",
-     "spoken": "Set-ல இருக்கிற ஒவ்வொரு object-ஐயும் element-ன்னு சொல்லுவோம்.",
-     "read": "Each object in a set is called an element.",
-     "pause": "long"
-    },
-    {
-     "id": "p7",
-     "spoken": "Screen-ல பாருங்க: set A-ல two, three, five, seven. Three belongs to A. Six does not belong to A.",
-     "read": "A = {2, 3, 5, 7}. 3 belongs to A. 6 does not belong to A.",
-     "pause": "long"
-    },
-    {
-     "id": "p8",
-     "spoken": "Three, A-ல இருக்கு. அதனால three belongs to A.",
-     "read": "3 is in A, so 3 belongs to A.",
-     "pause": "long"
-    },
-    {
      "id": "p9",
-     "spoken": "Six, A-ல இல்ல. அதனால six does not belong to A.",
-     "read": "6 is not in A, so 6 does not belong to A.",
+     "spoken": "ஒரே set-ஐ மூணு விதமா எழுதலாம்.",
+     "read": "The same set can be written in three ways.",
+     "pause": "long"
+    },
+    {
+     "id": "p10",
+     "spoken": "வார்த்தைகள்ல: cricket விளையாடின students. இது descriptive form.",
+     "read": "In words: the students who played cricket. This is descriptive form.",
+     "pause": "long"
+    },
+    {
+     "id": "p11",
+     "spoken": "Rule-ஆ: set of x, such that x cricket விளையாடினவங்க. இது set builder form.",
+     "read": "As a rule: all x such that x played cricket. This is set builder form.",
+     "pause": "long"
+    },
+    {
+     "id": "p12",
+     "spoken": "பேர்களை list பண்ணினா: Anu, Bala, Chitra, Esha. இது roster form. மூணும் ஒரே set தான்.",
+     "read": "List the names: roster form. All three are the same set.",
      "pause": "long"
     }
    ]
   },
   {
    "id": "c4",
-   "title": "Three ways to write a set",
+   "title": "Once is enough",
    "blocks": [
     {
      "id": "c4-b1",
-     "type": "text",
-     "text": "Descriptive: even numbers below 10"
+     "type": "equation",
+     "latex": "\\{\\text{Anu, Bala}\\} = \\{\\text{Bala, Anu}\\}",
+     "alt": "The set Anu, Bala equals the set Bala, Anu."
     },
     {
      "id": "c4-b2",
-     "type": "equation",
-     "latex": "\\begin{gathered} \\{x : x \\text{ is even}, x < 10, x \\in \\mathbb{N}\\} \\\\ \\{2, 4, 6, 8\\} \\end{gathered}",
-     "alt": "Set builder form: x such that x is an even natural number less than 10. Roster form: 2, 4, 6, 8."
-    }
-   ],
-   "phrases": [
-    {
-     "id": "p10",
-     "spoken": "ஒரு set-ஐ மூணு விதமா எழுதலாம்.",
-     "read": "A set can be written in three ways.",
-     "pause": "long"
-    },
-    {
-     "id": "p11",
-     "spoken": "வார்த்தைகள்ல சொன்னா, அது descriptive form.",
-     "read": "In words: descriptive form.",
-     "pause": "short"
-    },
-    {
-     "id": "p12",
-     "spoken": "ஒரு rule வெச்சு எழுதினா, அது set builder form.",
-     "read": "With a rule: set builder form.",
-     "pause": "short"
-    },
-    {
-     "id": "p13",
-     "spoken": "எல்லா elements-ஐயும் list பண்ணினா, அது roster form.",
-     "read": "Listing every element: roster form.",
-     "pause": "long"
-    },
-    {
-     "id": "p14",
-     "spoken": "Screen-ல: set of x, such that x ஒரு even natural number, பத்தை விட சின்னது. Roster form-ல: two, four, six, eight.",
-     "read": "x such that x is an even natural number below 10. Roster form: {2, 4, 6, 8}.",
-     "pause": "long"
-    }
-   ]
-  },
-  {
-   "id": "c5",
-   "title": "Write each element once",
-   "blocks": [
-    {
-     "id": "c5-b1",
      "type": "equation",
      "latex": "\\text{BANANA} \\rightarrow \\{B, A, N\\}",
      "alt": "The letters of BANANA give the set B, A, N."
@@ -164,27 +169,21 @@
    ],
    "phrases": [
     {
+     "id": "p13",
+     "spoken": "Set ஒரே ஒரு கேள்விக்கு தான் பதில் சொல்லும்: உள்ள இருக்கா, இல்லையா?",
+     "read": "A set answers only one question: is it inside?",
+     "pause": "long"
+    },
+    {
+     "id": "p14",
+     "spoken": "அதனால ஒரு பேரை ஒரு தடவை தான் எழுதணும். Order மாறினாலும் அதே set. Anu, Bala-வும், Bala, Anu-வும் ஒண்ணு தான்.",
+     "read": "So we write a name once, and order does not matter.",
+     "pause": "long"
+    },
+    {
      "id": "p15",
-     "spoken": "BANANA-ல இருக்கிற letters-ஐ set-ஆ எழுதலாம்.",
-     "read": "Write the letters of BANANA as a set.",
-     "pause": "short"
-    },
-    {
-     "id": "p16",
-     "spoken": "ஒரு element-ஐ ஒரு தடவை தான் எழுதணும். அதனால B, A, N.",
-     "read": "Each element is written once: B, A, N.",
-     "pause": "long"
-    },
-    {
-     "id": "p17",
-     "spoken": "Screen-ல: BANANA-ல இருந்து B, A, N அப்படிங்கிற set.",
-     "read": "From BANANA we get the set {B, A, N}.",
-     "pause": "long"
-    },
-    {
-     "id": "p18",
-     "spoken": "Order மாறினாலும் set மாறாது.",
-     "read": "Changing the order does not change the set.",
+     "spoken": "BANANA-ல ஆறு letters. ஆனா வித்தியாசமானது மூணு தான்: B, A, N.",
+     "read": "BANANA has six letters but only three different ones: B, A, N.",
      "pause": "long"
     }
    ]
