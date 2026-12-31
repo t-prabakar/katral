@@ -28,7 +28,7 @@
 <style>
 	.side { display: none; }
 	ul { list-style: none; margin: 0; padding: 0; }
-	a { display: block; }
+	.side a { display: block; }
 	.side a { padding: var(--space); border-radius: var(--radius); text-decoration: none; }
 	.side a[aria-current='page'] { background: var(--tone); font-weight: 600; }
 	/* room for a lesson list only on a full-width window */
