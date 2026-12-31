@@ -1,5 +1,6 @@
 {
  "id": "union-intro",
+	"sample": true,
  "version": 1,
  "title": "Union of sets",
  "voice": { "provider": "sarvam", "speaker": "default", "pace": 0.9 },

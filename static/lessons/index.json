@@ -2,7 +2,8 @@
 	{
 		"id": "union-intro",
 		"title": "Union of sets",
-		"version": 1
+		"version": 1,
+		"sample": true
 	},
 	{
 		"id": "ch01-01-sets",
