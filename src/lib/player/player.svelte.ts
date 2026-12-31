@@ -16,6 +16,9 @@ type Options = {
 	load: (path: string) => Promise<string>;
 	onCard?: (index: number) => void;
 	onError?: (phraseId: string) => void;
+	/** Autoplay reached the end of the last card. */
+	onFinish?: () => void;
+	hasNext?: boolean;
 };
 
 const NEXT_CARD_MS = 1500;
@@ -166,7 +169,8 @@ export class Player {
 	#ended(turn: number) {
 		const phrases = this.cards[this.card].phrases;
 		const last = this.phrase === phrases.length - 1;
-		if (last && !(this.autoplay && this.card < this.cards.length - 1)) {
+		const more = this.card < this.cards.length - 1 || !!this.#o.hasNext;
+		if (last && !(this.autoplay && more)) {
 			this.status = 'ended';
 			return;
 		}
@@ -185,6 +189,7 @@ export class Player {
 		else if (this.card < this.cards.length - 1) this.go(this.card + 1);
 		else {
 			this.status = 'ended';
+			this.#o.onFinish?.();
 			return;
 		}
 		return this.#playPhrase();
