@@ -1,0 +1,128 @@
+{
+	"id": "ch01-06-commutative",
+	"version": 1,
+	"title": "1.6 Commutative and associative",
+	"voice": {
+		"provider": "sarvam",
+		"speaker": "default",
+		"pace": 0.9
+	},
+	"cards": [
+		{
+			"id": "c1",
+			"title": "Commutative",
+			"blocks": [
+				{
+					"id": "c1-b1",
+					"type": "equation",
+					"latex": "\\begin{gathered} A \\cup B = B \\cup A \\\\ A \\cap B = B \\cap A \\end{gathered}",
+					"alt": "A union B equals B union A. A intersection B equals B intersection A.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mtable displaystyle=\"true\" class=\"tml-jot\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>A</mi><mo>∪</mo><mi>B</mi><mo>=</mo><mi>B</mi><mo>∪</mo><mi>A</mi></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>A</mi><mo>∩</mo><mi>B</mi><mo>=</mo><mi>B</mi><mo>∩</mo><mi>A</mi></mrow></mtd></mtr></mtable></math>"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p1",
+					"spoken": "Set-களோட order-ஐ மாத்தினாலும் answer மாறலன்னா, அது commutative property.",
+					"read": "If swapping the sets gives the same answer, the operation is commutative.",
+					"pause": "long",
+					"audio": "audio/p1-c26090c0.m4a"
+				},
+				{
+					"id": "p2",
+					"spoken": "Union-உம் intersection-உம் commutative.",
+					"read": "Union and intersection are both commutative.",
+					"pause": "long",
+					"audio": "audio/p2-786a2b38.m4a"
+				}
+			]
+		},
+		{
+			"id": "c2",
+			"title": "Difference is not",
+			"blocks": [
+				{
+					"id": "c2-b1",
+					"type": "equation",
+					"latex": "\\begin{gathered} \\{1, 2\\} - \\{2, 3\\} = \\{1\\} \\\\ \\{2, 3\\} - \\{1, 2\\} = \\{3\\} \\end{gathered}",
+					"alt": "1, 2 minus 2, 3 is 1. 2, 3 minus 1, 2 is 3.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mtable displaystyle=\"true\" class=\"tml-jot\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow><mo>−</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>3</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>1</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>3</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow><mo>−</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>3</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></mtd></mtr></mtable></math>"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p3",
+					"spoken": "ஆனா difference commutative இல்ல.",
+					"read": "But difference is not commutative.",
+					"pause": "short",
+					"audio": "audio/p3-baca2d30.m4a"
+				},
+				{
+					"id": "p4",
+					"spoken": "Order மாத்தினா, one கிடைச்ச இடத்துல three கிடைக்குது.",
+					"read": "Swapping the order gives 3 instead of 1.",
+					"pause": "long",
+					"audio": "audio/p4-c1e50a3f.m4a"
+				}
+			]
+		},
+		{
+			"id": "c3",
+			"title": "Associative: union",
+			"blocks": [
+				{
+					"id": "c3-b1",
+					"type": "equation",
+					"latex": "\\begin{gathered} P = \\{1, 2\\},\\ Q = \\{2, 3\\},\\ R = \\{3, 4\\} \\\\ (P \\cup Q) \\cup R = P \\cup (Q \\cup R) \\\\ = \\{1, 2, 3, 4\\} \\end{gathered}",
+					"alt": "P is 1, 2. Q is 2, 3. R is 3, 4. Either grouping of the union gives 1, 2, 3, 4.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mtable displaystyle=\"true\" class=\"tml-jot\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>P</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow><mo separator=\"true\">,</mo><mtext> </mtext><mi>Q</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>3</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow><mo separator=\"true\">,</mo><mtext> </mtext><mi>R</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>4</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>P</mi><mo>∪</mo><mi>Q</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>∪</mo><mi>R</mi><mo>=</mo><mi>P</mi><mo>∪</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>Q</mi><mo>∪</mo><mi>R</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>4</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></mtd></mtr></mtable></math>"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p5",
+					"spoken": "மூணு sets இருக்கும்போது, எந்த ரெண்டை முதல்ல சேர்த்தாலும் answer ஒண்ணு தான்.",
+					"read": "With three sets, it does not matter which pair we join first.",
+					"pause": "long",
+					"audio": "audio/p5-12ef5912.m4a"
+				},
+				{
+					"id": "p6",
+					"spoken": "இது தான் associative property.",
+					"read": "This is the associative property.",
+					"pause": "long",
+					"audio": "audio/p6-28e83faf.m4a"
+				}
+			]
+		},
+		{
+			"id": "c4",
+			"title": "Associative: intersection",
+			"blocks": [
+				{
+					"id": "c4-b1",
+					"type": "equation",
+					"latex": "(P \\cap Q) \\cap R = P \\cap (Q \\cap R) = \\varnothing",
+					"alt": "Either grouping of the intersection gives the empty set.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mrow><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>P</mi><mo>∩</mo><mi>Q</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>∩</mo><mi>R</mi><mo>=</mo><mi>P</mi><mo>∩</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>Q</mi><mo>∩</mo><mi>R</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>=</mo><mi>⌀</mi></mrow></math>"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p7",
+					"spoken": "Intersection-க்கும் இதே property உண்டு.",
+					"read": "Intersection is associative too.",
+					"pause": "long",
+					"audio": "audio/p7-e03cb8e3.m4a"
+				},
+				{
+					"id": "p8",
+					"spoken": "இந்த மூணு set-க்கும் common element இல்ல. அதனால empty set.",
+					"read": "These three share no element, so we get the empty set.",
+					"pause": "long",
+					"audio": "audio/p8-94cf4654.m4a"
+				}
+			]
+		}
+	]
+}

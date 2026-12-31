@@ -1,0 +1,134 @@
+{
+	"id": "ch01-05-difference",
+	"version": 1,
+	"title": "1.5 Difference and symmetric difference",
+	"voice": {
+		"provider": "sarvam",
+		"speaker": "default",
+		"pace": 0.9
+	},
+	"cards": [
+		{
+			"id": "c1",
+			"title": "A minus B",
+			"blocks": [
+				{
+					"id": "c1-b1",
+					"type": "equation",
+					"latex": "\\begin{gathered} U = \\{1, \\ldots, 8\\} \\\\ A = \\{1, 2, 3, 4\\},\\ B = \\{3, 4, 5\\} \\end{gathered}",
+					"alt": "U is 1 to 8. A is 1, 2, 3, 4. B is 3, 4, 5.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mtable displaystyle=\"true\" class=\"tml-jot\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>U</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mi>…</mi><mo separator=\"true\">,</mo><mn>8</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>A</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>4</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow><mo separator=\"true\">,</mo><mtext> </mtext><mi>B</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>4</mn><mo separator=\"true\">,</mo><mn>5</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></mtd></mtr></mtable></math>"
+				},
+				{
+					"id": "c1-b2",
+					"type": "equation",
+					"latex": "A - B = \\{1, 2\\}",
+					"alt": "A minus B is 1, 2.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mrow><mi>A</mi><mo>−</mo><mi>B</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></math>"
+				},
+				{
+					"id": "c1-b3",
+					"type": "venn",
+					"sets": 2,
+					"shade": [
+						"a"
+					],
+					"alt": "The part of A outside B is shaded"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p1",
+					"spoken": "A-ல இருக்கு, ஆனா B-ல இல்ல. அது A difference B.",
+					"read": "In A but not in B: this is A minus B.",
+					"pause": "long",
+					"audio": "audio/p1-25c40f0b.m4a"
+				},
+				{
+					"id": "p2",
+					"spoken": "இங்க one, two.",
+					"read": "Here it is 1 and 2.",
+					"pause": "long",
+					"audio": "audio/p2-514f7fd7.m4a"
+				}
+			]
+		},
+		{
+			"id": "c2",
+			"title": "B minus A",
+			"blocks": [
+				{
+					"id": "c2-b1",
+					"type": "equation",
+					"latex": "B - A = \\{5\\}",
+					"alt": "B minus A is 5.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mrow><mi>B</mi><mo>−</mo><mi>A</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>5</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></math>"
+				},
+				{
+					"id": "c2-b2",
+					"type": "venn",
+					"sets": 2,
+					"shade": [
+						"b"
+					],
+					"alt": "The part of B outside A is shaded"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p3",
+					"spoken": "B-ல இருக்கு, ஆனா A-ல இல்ல. அது B difference A. இங்க five.",
+					"read": "In B but not in A: B minus A, which is 5.",
+					"pause": "long",
+					"audio": "audio/p3-71da4557.m4a"
+				},
+				{
+					"id": "p4",
+					"spoken": "A difference B-யும் B difference A-யும் ஒண்ணு இல்ல.",
+					"read": "A minus B and B minus A are not the same.",
+					"pause": "long",
+					"audio": "audio/p4-fa826b0c.m4a"
+				}
+			]
+		},
+		{
+			"id": "c3",
+			"title": "Symmetric difference",
+			"blocks": [
+				{
+					"id": "c3-b1",
+					"type": "equation",
+					"latex": "\\begin{gathered} A \\,\\triangle\\, B = (A - B) \\cup (B - A) \\\\ = \\{1, 2, 5\\} \\end{gathered}",
+					"alt": "A symmetric difference B is A minus B union B minus A, which is 1, 2, 5.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mtable displaystyle=\"true\" class=\"tml-jot\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>A</mi><mspace width=\"0.1667em\"></mspace><mi>△</mi><mspace width=\"0.1667em\"></mspace><mi>B</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>−</mo><mi>B</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>∪</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>B</mi><mo>−</mo><mi>A</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>5</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></mtd></mtr></mtable></math>"
+				},
+				{
+					"id": "c3-b2",
+					"type": "venn",
+					"sets": 2,
+					"shade": [
+						"a",
+						"b"
+					],
+					"alt": "Both circles shaded except the overlap"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p5",
+					"spoken": "A difference B-யும், B difference A-யும் சேர்த்தா, symmetric difference.",
+					"read": "Joining both differences gives the symmetric difference.",
+					"pause": "long",
+					"audio": "audio/p5-d462ab45.m4a"
+				},
+				{
+					"id": "p6",
+					"spoken": "அதாவது, union-ல இருந்து common elements-ஐ எடுத்துட்டா கிடைக்கிறது.",
+					"read": "It is the union with the common elements removed.",
+					"pause": "long",
+					"audio": "audio/p6-91b9a759.m4a"
+				}
+			]
+		}
+	]
+}

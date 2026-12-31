@@ -8,9 +8,15 @@ const text = z.string().trim().min(1);
 const block = z
 	.looseObject({ id, type: text })
 	.superRefine((b, ctx) => {
-		const need = b.type === 'equation' ? ['latex', 'alt'] : b.type === 'text' ? ['text'] : [];
+		const need = b.type === 'equation' ? ['latex', 'alt'] : b.type === 'text' ? ['text'] : b.type === 'venn' ? ['alt'] : [];
 		for (const k of need)
 			if (typeof b[k] !== 'string' || !b[k].trim()) ctx.addIssue({ code: 'custom', message: `block ${b.id}: missing ${k}` });
+		if (b.type === 'venn') {
+			const regions = b.sets === 3 ? ['a', 'b', 'c', 'ab', 'ac', 'bc', 'abc', 'u'] : ['a', 'b', 'ab', 'u'];
+			const used = [...((b.shade as string[]) ?? []), ...Object.keys((b.values as object) ?? {})];
+			if (b.sets !== 2 && b.sets !== 3) ctx.addIssue({ code: 'custom', message: `block ${b.id}: sets must be 2 or 3` });
+			for (const r of used) if (!regions.includes(r)) ctx.addIssue({ code: 'custom', message: `block ${b.id}: unknown region ${r}` });
+		}
 	});
 
 const sourcePhrase = z.object({

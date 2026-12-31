@@ -1,0 +1,151 @@
+{
+ "id": "ch01-08-demorgan",
+ "version": 1,
+ "title": "1.8 De Morgan's laws",
+ "voice": {
+  "provider": "sarvam",
+  "speaker": "default",
+  "pace": 0.9
+ },
+ "cards": [
+  {
+   "id": "c1",
+   "title": "Complement of a union",
+   "blocks": [
+    {
+     "id": "c1-b1",
+     "type": "equation",
+     "latex": "(A \\cup B)' = A' \\cap B'",
+     "alt": "The complement of A union B equals A complement intersection B complement."
+    },
+    {
+     "id": "c1-b2",
+     "type": "venn",
+     "sets": 2,
+     "shade": [
+      "u"
+     ],
+     "alt": "Only the region outside both circles is shaded"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "spoken": "Union-ஓட complement எடுத்தா, அது complements-ஓட intersection.",
+     "read": "The complement of a union is the intersection of the complements.",
+     "pause": "long"
+    },
+    {
+     "id": "p2",
+     "spoken": "A-லயும் இல்ல, B-லயும் இல்ல. அந்த பகுதி.",
+     "read": "It is the region in neither A nor B.",
+     "pause": "long"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Complement of an intersection",
+   "blocks": [
+    {
+     "id": "c2-b1",
+     "type": "equation",
+     "latex": "(A \\cap B)' = A' \\cup B'",
+     "alt": "The complement of A intersection B equals A complement union B complement."
+    },
+    {
+     "id": "c2-b2",
+     "type": "venn",
+     "sets": 2,
+     "shade": [
+      "a",
+      "b",
+      "u"
+     ],
+     "alt": "Everything except the overlap is shaded"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p3",
+     "spoken": "Intersection-ஓட complement எடுத்தா, அது complements-ஓட union.",
+     "read": "The complement of an intersection is the union of the complements.",
+     "pause": "long"
+    },
+    {
+     "id": "p4",
+     "spoken": "Common பகுதியை தவிர மத்த எல்லாம்.",
+     "read": "It is everything except the common part.",
+     "pause": "long"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "Check with numbers",
+   "blocks": [
+    {
+     "id": "c3-b1",
+     "type": "equation",
+     "latex": "\\begin{gathered} U = \\{1, \\ldots, 8\\} \\\\ A = \\{1, 2, 3, 4\\},\\ B = \\{3, 4, 5\\} \\end{gathered}",
+     "alt": "U is 1 to 8. A is 1, 2, 3, 4. B is 3, 4, 5."
+    },
+    {
+     "id": "c3-b2",
+     "type": "equation",
+     "latex": "\\begin{gathered} (A \\cup B)' = \\{6, 7, 8\\} \\\\ A' = \\{5, 6, 7, 8\\},\\ B' = \\{1, 2, 6, 7, 8\\} \\\\ A' \\cap B' = \\{6, 7, 8\\} \\end{gathered}",
+     "alt": "The complement of A union B is 6, 7, 8. A complement intersection B complement is also 6, 7, 8."
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p5",
+     "spoken": "A union B-ல இல்லாதது six, seven, eight.",
+     "read": "Outside A union B: 6, 7, 8.",
+     "pause": "long"
+    },
+    {
+     "id": "p6",
+     "spoken": "A complement-க்கும் B complement-க்கும் common-உம் six, seven, eight. ரெண்டும் சமம்.",
+     "read": "A' and B' also share exactly 6, 7, 8. The two sides are equal.",
+     "pause": "long"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "For set difference",
+   "blocks": [
+    {
+     "id": "c4-b1",
+     "type": "equation",
+     "latex": "\\begin{gathered} A - (B \\cup C) = (A - B) \\cap (A - C) \\\\ A - (B \\cap C) = (A - B) \\cup (A - C) \\end{gathered}",
+     "alt": "A minus B union C equals A minus B intersection A minus C. A minus B intersection C equals A minus B union A minus C."
+    },
+    {
+     "id": "c4-b2",
+     "type": "venn",
+     "sets": 3,
+     "shade": [
+      "a"
+     ],
+     "alt": "The part of A outside both B and C"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p7",
+     "spoken": "Difference-க்கும் De Morgan laws இருக்கு.",
+     "read": "De Morgan's laws also work for set difference.",
+     "pause": "long"
+    },
+    {
+     "id": "p8",
+     "spoken": "Bracket-ஐ பிரிக்கும்போது, union intersection-ஆ மாறும். Intersection union-ஆ மாறும்.",
+     "read": "When the bracket is opened, union becomes intersection and intersection becomes union.",
+     "pause": "long"
+    }
+   ]
+  }
+ ]
+}

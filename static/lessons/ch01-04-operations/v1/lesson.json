@@ -1,0 +1,171 @@
+{
+	"id": "ch01-04-operations",
+	"version": 1,
+	"title": "1.4 Complement, union, intersection",
+	"voice": {
+		"provider": "sarvam",
+		"speaker": "default",
+		"pace": 0.9
+	},
+	"cards": [
+		{
+			"id": "c1",
+			"title": "Our example",
+			"blocks": [
+				{
+					"id": "c1-b1",
+					"type": "equation",
+					"latex": "\\begin{gathered} U = \\{1, \\ldots, 8\\} \\\\ A = \\{1, 2, 3, 4\\},\\ B = \\{3, 4, 5\\} \\end{gathered}",
+					"alt": "U is 1 to 8. A is 1, 2, 3, 4. B is 3, 4, 5.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mtable displaystyle=\"true\" class=\"tml-jot\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>U</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mi>…</mi><mo separator=\"true\">,</mo><mn>8</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>A</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>4</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow><mo separator=\"true\">,</mo><mtext> </mtext><mi>B</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>4</mn><mo separator=\"true\">,</mo><mn>5</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></mtd></mtr></mtable></math>"
+				},
+				{
+					"id": "c1-b2",
+					"type": "venn",
+					"sets": 2,
+					"shade": [],
+					"alt": "1 and 2 only in A, 3 and 4 in both, 5 only in B, 6 7 8 outside",
+					"values": {
+						"a": "1, 2",
+						"ab": "3, 4",
+						"b": "5",
+						"u": "6, 7, 8"
+					}
+				}
+			],
+			"phrases": [
+				{
+					"id": "p1",
+					"spoken": "Sets-ஐ படமா வரைஞ்சா, அது Venn diagram.",
+					"read": "A Venn diagram draws sets as pictures.",
+					"pause": "long",
+					"audio": "audio/p1-30b60775.m4a"
+				},
+				{
+					"id": "p2",
+					"spoken": "இந்த example-ஐ வெச்சு set operations பார்க்கலாம்.",
+					"read": "We will use this example for the set operations.",
+					"pause": "long",
+					"audio": "audio/p2-43e3c4b5.m4a"
+				}
+			]
+		},
+		{
+			"id": "c2",
+			"title": "Complement",
+			"blocks": [
+				{
+					"id": "c2-b1",
+					"type": "equation",
+					"latex": "A' = \\{5, 6, 7, 8\\}",
+					"alt": "A complement is 5, 6, 7, 8.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mrow><msup><mi>A</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-lrg-pad\">′</mo></msup><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>5</mn><mo separator=\"true\">,</mo><mn>6</mn><mo separator=\"true\">,</mo><mn>7</mn><mo separator=\"true\">,</mo><mn>8</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></math>"
+				},
+				{
+					"id": "c2-b2",
+					"type": "venn",
+					"sets": 2,
+					"shade": [
+						"b",
+						"u"
+					],
+					"alt": "Everything outside A is shaded"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p3",
+					"spoken": "U-ல இருக்கு, ஆனா A-ல இல்ல. அந்த elements எல்லாம் A complement.",
+					"read": "Elements of U that are not in A form the complement of A.",
+					"pause": "long",
+					"audio": "audio/p3-41c6779c.m4a"
+				},
+				{
+					"id": "p4",
+					"spoken": "இங்க A complement, five, six, seven, eight.",
+					"read": "Here A' is 5, 6, 7, 8.",
+					"pause": "long",
+					"audio": "audio/p4-52b9c902.m4a"
+				}
+			]
+		},
+		{
+			"id": "c3",
+			"title": "Union",
+			"blocks": [
+				{
+					"id": "c3-b1",
+					"type": "equation",
+					"latex": "A \\cup B = \\{1, 2, 3, 4, 5\\}",
+					"alt": "A union B is 1, 2, 3, 4, 5.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mrow><mi>A</mi><mo>∪</mo><mi>B</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>4</mn><mo separator=\"true\">,</mo><mn>5</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></math>"
+				},
+				{
+					"id": "c3-b2",
+					"type": "venn",
+					"sets": 2,
+					"shade": [
+						"a",
+						"ab",
+						"b"
+					],
+					"alt": "Both circles are fully shaded"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p5",
+					"spoken": "A-ல, அல்லது B-ல, அல்லது ரெண்டுலயும் இருக்கிற எல்லா elements-ம் A union B.",
+					"read": "Everything in A, or in B, or in both, is A union B.",
+					"pause": "long",
+					"audio": "audio/p5-e61965fe.m4a"
+				},
+				{
+					"id": "p6",
+					"spoken": "Three-யும் four-உம் ரெண்டுலயும் இருக்கு. ஆனா ஒரு தடவை தான் எழுதணும்.",
+					"read": "3 and 4 are in both, but are written once.",
+					"pause": "long",
+					"audio": "audio/p6-d4ea997a.m4a"
+				}
+			]
+		},
+		{
+			"id": "c4",
+			"title": "Intersection",
+			"blocks": [
+				{
+					"id": "c4-b1",
+					"type": "equation",
+					"latex": "A \\cap B = \\{3, 4\\}",
+					"alt": "A intersection B is 3, 4.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mrow><mi>A</mi><mo>∩</mo><mi>B</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>4</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></math>"
+				},
+				{
+					"id": "c4-b2",
+					"type": "venn",
+					"sets": 2,
+					"shade": [
+						"ab"
+					],
+					"alt": "Only the overlap is shaded"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p7",
+					"spoken": "ரெண்டு set-லயும் common-ஆ இருக்கிற elements தான் A intersection B.",
+					"read": "The common elements form A intersection B.",
+					"pause": "long",
+					"audio": "audio/p7-20bd414b.m4a"
+				},
+				{
+					"id": "p8",
+					"spoken": "Union-க்கு, அல்லது. Intersection-க்கு, ரெண்டுலயும்.",
+					"read": "Union means \"or\". Intersection means \"in both\".",
+					"pause": "long",
+					"audio": "audio/p8-3e9225cf.m4a"
+				}
+			]
+		}
+	]
+}

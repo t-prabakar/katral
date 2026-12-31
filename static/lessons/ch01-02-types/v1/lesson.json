@@ -1,0 +1,135 @@
+{
+	"id": "ch01-02-types",
+	"version": 1,
+	"title": "1.2 Types of sets",
+	"voice": {
+		"provider": "sarvam",
+		"speaker": "default",
+		"pace": 0.9
+	},
+	"cards": [
+		{
+			"id": "c1",
+			"title": "Empty and singleton",
+			"blocks": [
+				{
+					"id": "c1-b1",
+					"type": "equation",
+					"latex": "\\begin{gathered} \\varnothing = \\{\\ \\} \\\\ \\{x : 3 < x < 5, x \\in \\mathbb{N}\\} = \\{4\\} \\end{gathered}",
+					"alt": "The empty set is a pair of empty brackets. Natural numbers between 3 and 5 give the set containing only 4.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mtable displaystyle=\"true\" class=\"tml-jot\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>⌀</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mtext> </mtext><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mi>x</mi><mo lspace=\"0.2222em\" rspace=\"0.2222em\">:</mo><mn>3</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>5</mn><mo separator=\"true\">,</mo><mi>x</mi><mo>∈</mo><mi>ℕ</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>4</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></mtd></mtr></mtable></math>"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p1",
+					"spoken": "Element எதுவுமே இல்லாத set-க்கு empty set-ன்னு பேரு.",
+					"read": "A set with no elements is the empty set.",
+					"pause": "long",
+					"audio": "audio/p1-92ae51a6.m4a"
+				},
+				{
+					"id": "p2",
+					"spoken": "ஒரே ஒரு element மட்டும் இருந்தா, அது singleton set.",
+					"read": "A set with exactly one element is a singleton set.",
+					"pause": "long",
+					"audio": "audio/p2-b5661d25.m4a"
+				}
+			]
+		},
+		{
+			"id": "c2",
+			"title": "Finite and infinite",
+			"blocks": [
+				{
+					"id": "c2-b1",
+					"type": "equation",
+					"latex": "\\begin{gathered} \\{1, 2, 3, 4\\} \\text{ is finite} \\\\ \\{5, 10, 15, \\ldots\\} \\text{ is infinite} \\end{gathered}",
+					"alt": "1, 2, 3, 4 is a finite set. 5, 10, 15 and so on is an infinite set.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mtable displaystyle=\"true\" class=\"tml-jot\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>4</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow><mtext> is finite</mtext></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>5</mn><mo separator=\"true\">,</mo><mn>10</mn><mo separator=\"true\">,</mo><mn>15</mn><mo separator=\"true\">,</mo><mi>…</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow><mtext> is infinite</mtext></mrow></mtd></mtr></mtable></math>"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p3",
+					"spoken": "Elements-ஐ எண்ணி முடிக்க முடிஞ்சா, அது finite set.",
+					"read": "If we can finish counting the elements, the set is finite.",
+					"pause": "long",
+					"audio": "audio/p3-43d12da8.m4a"
+				},
+				{
+					"id": "p4",
+					"spoken": "எண்ணி முடிக்கவே முடியலன்னா, அது infinite set.",
+					"read": "If the counting never ends, it is infinite.",
+					"pause": "long",
+					"audio": "audio/p4-ee47c7a9.m4a"
+				}
+			]
+		},
+		{
+			"id": "c3",
+			"title": "Cardinal number",
+			"blocks": [
+				{
+					"id": "c3-b1",
+					"type": "equation",
+					"latex": "A = \\{1, 2, 3, 4, 5\\},\\quad n(A) = 5",
+					"alt": "A has 1 to 5, so n of A equals 5.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mrow><mi>A</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>4</mn><mo separator=\"true\">,</mo><mn>5</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"1em\"></mspace><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>=</mo><mn>5</mn></mrow></math>"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p5",
+					"spoken": "ஒரு finite set-ல எத்தனை elements இருக்கோ, அது தான் அதோட cardinal number.",
+					"read": "The number of elements in a finite set is its cardinal number.",
+					"pause": "long",
+					"audio": "audio/p5-242c331a.m4a"
+				},
+				{
+					"id": "p6",
+					"spoken": "அதை n of A-ன்னு எழுதுவோம். இங்க n of A, five.",
+					"read": "We write it n(A). Here n(A) is 5.",
+					"pause": "long",
+					"audio": "audio/p6-7a463978.m4a"
+				}
+			]
+		},
+		{
+			"id": "c4",
+			"title": "Equal and equivalent",
+			"blocks": [
+				{
+					"id": "c4-b1",
+					"type": "equation",
+					"latex": "\\begin{gathered} \\{1, 2, 3\\} = \\{3, 2, 1\\} \\\\ \\{p, q\\} \\approx \\{4, 5\\} \\end{gathered}",
+					"alt": "1, 2, 3 equals 3, 2, 1. The set p, q is equivalent to the set 4, 5.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mtable displaystyle=\"true\" class=\"tml-jot\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>3</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>1</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mi>p</mi><mo separator=\"true\">,</mo><mi>q</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow><mo>≈</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>4</mn><mo separator=\"true\">,</mo><mn>5</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></mtd></mtr></mtable></math>"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p7",
+					"spoken": "ரெண்டு set-லயும் அதே elements இருந்தா, அவை equal sets.",
+					"read": "Sets with exactly the same elements are equal.",
+					"pause": "long",
+					"audio": "audio/p7-ec9595be.m4a"
+				},
+				{
+					"id": "p8",
+					"spoken": "Elements-ஓட எண்ணிக்கை மட்டும் சமமா இருந்தா, அவை equivalent sets.",
+					"read": "Sets with the same number of elements are equivalent.",
+					"pause": "long",
+					"audio": "audio/p8-ee67fe9d.m4a"
+				},
+				{
+					"id": "p9",
+					"spoken": "Equal sets எல்லாம் equivalent தான். ஆனா equivalent sets equal-ஆ இருக்கணும்னு அவசியம் இல்ல.",
+					"read": "Equal sets are equivalent, but equivalent sets need not be equal.",
+					"pause": "long",
+					"audio": "audio/p9-10b37d09.m4a"
+				}
+			]
+		}
+	]
+}

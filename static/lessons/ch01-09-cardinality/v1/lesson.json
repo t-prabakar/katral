@@ -1,0 +1,195 @@
+{
+	"id": "ch01-09-cardinality",
+	"version": 1,
+	"title": "1.9 Counting with sets",
+	"voice": {
+		"provider": "sarvam",
+		"speaker": "default",
+		"pace": 0.9
+	},
+	"cards": [
+		{
+			"id": "c1",
+			"title": "Two sets",
+			"blocks": [
+				{
+					"id": "c1-b1",
+					"type": "equation",
+					"latex": "\\begin{aligned} n(A \\cup B) &= n(A) + n(B) \\\\ &\\quad - n(A \\cap B) \\end{aligned}",
+					"alt": "n of A union B equals n of A plus n of B minus n of A intersection B.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mtable displaystyle=\"true\" class=\"tml-jot\"><mtr><mtd class=\"tml-right\" style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd><mtd class=\"tml-left\" style=\"padding-left:0em;padding-right:0em;\"><mrow><mo>=</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>+</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>B</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd></mtr><mtr><mtd class=\"tml-right\" style=\"padding-left:0em;padding-right:0em;\"><mrow></mrow></mtd><mtd class=\"tml-left\" style=\"padding-left:0em;padding-right:0em;\"><mrow><mspace width=\"1em\"></mspace><mo>−</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd></mtr></mtable></math>"
+				},
+				{
+					"id": "c1-b2",
+					"type": "venn",
+					"sets": 2,
+					"shade": [
+						"a",
+						"ab",
+						"b"
+					],
+					"alt": "Both circles shaded"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p1",
+					"spoken": "A-யையும் B-யையும் எண்ணி கூட்டினா, common elements ரெண்டு தடவை வரும்.",
+					"read": "Adding n(A) and n(B) counts common elements twice.",
+					"pause": "long",
+					"audio": "audio/p1-493f9a11.m4a"
+				},
+				{
+					"id": "p2",
+					"spoken": "அதனால, intersection-ஐ ஒரு தடவை கழிக்கணும்.",
+					"read": "So subtract the intersection once.",
+					"pause": "long",
+					"audio": "audio/p2-b0e9ee64.m4a"
+				}
+			]
+		},
+		{
+			"id": "c2",
+			"title": "Hockey and cricket",
+			"blocks": [
+				{
+					"id": "c2-b1",
+					"type": "text",
+					"text": "30 play hockey, 25 play cricket, 10 play both.\nEveryone plays at least one."
+				},
+				{
+					"id": "c2-b2",
+					"type": "venn",
+					"sets": 2,
+					"shade": [],
+					"alt": "20 only hockey, 10 both, 15 only cricket",
+					"values": {
+						"a": "20",
+						"ab": "10",
+						"b": "15"
+					},
+					"names": {
+						"a": "Hockey",
+						"b": "Cricket"
+					}
+				}
+			],
+			"phrases": [
+				{
+					"id": "p3",
+					"spoken": "ஒரு வகுப்புல, முப்பது பேர் hockey, இருபத்தஞ்சு பேர் cricket, பத்து பேர் ரெண்டும் விளையாடுறாங்க.",
+					"read": "30 play hockey, 25 cricket, and 10 play both.",
+					"pause": "long",
+					"audio": "audio/p3-0d9313d3.m4a"
+				},
+				{
+					"id": "p4",
+					"spoken": "Hockey மட்டும், முப்பது minus பத்து, இருபது பேர்.",
+					"read": "Only hockey: 30 minus 10 is 20.",
+					"pause": "long",
+					"audio": "audio/p4-d6912ebc.m4a"
+				},
+				{
+					"id": "p5",
+					"spoken": "Cricket மட்டும் பதினஞ்சு பேர்.",
+					"read": "Only cricket: 15.",
+					"pause": "long",
+					"audio": "audio/p5-154e6b61.m4a"
+				},
+				{
+					"id": "p6",
+					"spoken": "மொத்தம், இருபது, பத்து, பதினஞ்சு சேர்த்தா, நாப்பத்தஞ்சு.",
+					"read": "In total, 20, 10 and 15 make 45.",
+					"pause": "long",
+					"audio": "audio/p6-e4bac656.m4a"
+				}
+			]
+		},
+		{
+			"id": "c3",
+			"title": "Three sets",
+			"blocks": [
+				{
+					"id": "c3-b1",
+					"type": "equation",
+					"latex": "\\begin{gathered} n(A \\cup B \\cup C) = \\\\ n(A) + n(B) + n(C) \\\\ - n(A \\cap B) \\\\ - n(B \\cap C) \\\\ - n(A \\cap C) \\\\ + n(A \\cap B \\cap C) \\end{gathered}",
+					"alt": "n of A union B union C equals the three counts, minus each pair, plus all three.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mtable displaystyle=\"true\" class=\"tml-jot\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo>∪</mo><mi>C</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>=</mo></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>+</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>B</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>+</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>C</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mo form=\"prefix\" stretchy=\"false\">−</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mo form=\"prefix\" stretchy=\"false\">−</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>B</mi><mo>∩</mo><mi>C</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mo form=\"prefix\" stretchy=\"false\">−</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>∩</mo><mi>C</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mo form=\"prefix\" stretchy=\"false\">+</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>∩</mo><mi>C</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd></mtr></mtable></math>"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p7",
+					"spoken": "மூணு sets-க்கு, முதல்ல மூணையும் கூட்டணும்.",
+					"read": "For three sets, first add all three.",
+					"pause": "short",
+					"audio": "audio/p7-30a4ed72.m4a"
+				},
+				{
+					"id": "p8",
+					"spoken": "அப்புறம், ரெண்டு ரெண்டா common-ஆ இருக்கிறதை கழிக்கணும்.",
+					"read": "Then subtract each pairwise overlap.",
+					"pause": "short",
+					"audio": "audio/p8-477272ba.m4a"
+				},
+				{
+					"id": "p9",
+					"spoken": "கடைசியா, மூணுக்கும் common-ஆ இருக்கிறதை ஒரு தடவை கூட்டணும்.",
+					"read": "Finally add back what is common to all three.",
+					"pause": "long",
+					"audio": "audio/p9-c6156a8c.m4a"
+				}
+			]
+		},
+		{
+			"id": "c4",
+			"title": "Three sets: an example",
+			"blocks": [
+				{
+					"id": "c4-b1",
+					"type": "text",
+					"text": "A = 20, B = 15, C = 10\nA and B = 8, B and C = 4, A and C = 5\nAll three = 2"
+				},
+				{
+					"id": "c4-b2",
+					"type": "equation",
+					"latex": "20 + 15 + 10 - 8 - 4 - 5 + 2 = 30",
+					"alt": "20 plus 15 plus 10 minus 8 minus 4 minus 5 plus 2 equals 30.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mrow><mn>20</mn><mo>+</mo><mn>15</mn><mo>+</mo><mn>10</mn><mo>−</mo><mn>8</mn><mo>−</mo><mn>4</mn><mo>−</mo><mn>5</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>30</mn></mrow></math>"
+				},
+				{
+					"id": "c4-b3",
+					"type": "venn",
+					"sets": 3,
+					"shade": [],
+					"alt": "Counts in each of the seven regions",
+					"values": {
+						"a": "9",
+						"b": "5",
+						"c": "3",
+						"ab": "6",
+						"ac": "3",
+						"bc": "2",
+						"abc": "2"
+					}
+				}
+			],
+			"phrases": [
+				{
+					"id": "p10",
+					"spoken": "Formula-ல numbers-ஐ போட்டா, answer முப்பது.",
+					"read": "Putting the numbers in the formula gives 30.",
+					"pause": "long",
+					"audio": "audio/p10-c1e8eb42.m4a"
+				},
+				{
+					"id": "p11",
+					"spoken": "Diagram-ல ஏழு பகுதிகளையும் கூட்டினாலும், முப்பது தான்.",
+					"read": "Adding the seven regions in the diagram also gives 30.",
+					"pause": "long",
+					"audio": "audio/p11-136d3571.m4a"
+				}
+			]
+		}
+	]
+}

@@ -1,6 +1,6 @@
 # Math tutor status (updated 2026-12-30)
 
-Now: lesson player (specs/001-lesson-player).
+Now: chapter 1 draft (9 lessons) on branch content/ch01, waiting for Prabu to review; merge only after approval. Source: content/ch01/generate.py.
 Decided by Prabu: official textbook is the source; no permission requests; Prabu reviews maths content for the first term.
 Claude's caveat (stated): free download is not a licence to republish. Keep textbook files out of git.
 

@@ -1,0 +1,114 @@
+{
+ "id": "ch01-07-distributive",
+ "version": 1,
+ "title": "1.7 Distributive property",
+ "voice": {
+  "provider": "sarvam",
+  "speaker": "default",
+  "pace": 0.9
+ },
+ "cards": [
+  {
+   "id": "c1",
+   "title": "Union over intersection",
+   "blocks": [
+    {
+     "id": "c1-b1",
+     "type": "equation",
+     "latex": "\\begin{gathered} A \\cup (B \\cap C) \\\\ = (A \\cup B) \\cap (A \\cup C) \\end{gathered}",
+     "alt": "A union, B intersection C, equals A union B, intersection, A union C."
+    },
+    {
+     "id": "c1-b2",
+     "type": "venn",
+     "sets": 3,
+     "shade": [
+      "a",
+      "ab",
+      "ac",
+      "abc",
+      "bc"
+     ],
+     "alt": "A together with the overlap of B and C"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "spoken": "Union-ஐ bracket-க்குள்ள இருக்கிற ரெண்டு set-க்கும் பிரிச்சு குடுக்கலாம்.",
+     "read": "Union can be shared out over both sets in the bracket.",
+     "pause": "long"
+    },
+    {
+     "id": "p2",
+     "spoken": "A union, B intersection C அப்படிங்கிறது, A union B, intersection, A union C.",
+     "read": "A union (B intersection C) equals (A union B) intersection (A union C).",
+     "pause": "long"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Check with numbers",
+   "blocks": [
+    {
+     "id": "c2-b1",
+     "type": "equation",
+     "latex": "\\begin{gathered} A = \\{1, 2, 3\\},\\ B = \\{3, 4\\},\\ C = \\{3, 5\\} \\\\ A \\cup (B \\cap C) = \\{1, 2, 3\\} \\\\ (A \\cup B) \\cap (A \\cup C) = \\{1, 2, 3\\} \\end{gathered}",
+     "alt": "With A 1, 2, 3, B 3, 4 and C 3, 5, both sides are 1, 2, 3."
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p3",
+     "spoken": "B intersection C-ல three மட்டும் தான். அதை A-ஓட சேர்த்தா, one, two, three.",
+     "read": "B intersection C is just 3. Joined with A: 1, 2, 3.",
+     "pause": "long"
+    },
+    {
+     "id": "p4",
+     "spoken": "இன்னொரு பக்கமும் அதே answer வருது.",
+     "read": "The other side gives the same answer.",
+     "pause": "long"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "Intersection over union",
+   "blocks": [
+    {
+     "id": "c3-b1",
+     "type": "equation",
+     "latex": "\\begin{gathered} A \\cap (B \\cup C) \\\\ = (A \\cap B) \\cup (A \\cap C) = \\{3\\} \\end{gathered}",
+     "alt": "A intersection, B union C, equals A intersection B, union, A intersection C, which is 3."
+    },
+    {
+     "id": "c3-b2",
+     "type": "venn",
+     "sets": 3,
+     "shade": [
+      "ab",
+      "ac",
+      "abc"
+     ],
+     "alt": "The parts of A that are also in B or C"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p5",
+     "spoken": "Intersection-ஐயும் அதே மாதிரி பிரிச்சு குடுக்கலாம்.",
+     "read": "Intersection can be shared out the same way.",
+     "pause": "long"
+    },
+    {
+     "id": "p6",
+     "spoken": "நம்ம example-ல ரெண்டு பக்கமும் three தான் வருது.",
+     "read": "In our example both sides are 3.",
+     "pause": "long"
+    }
+   ]
+  }
+ ]
+}

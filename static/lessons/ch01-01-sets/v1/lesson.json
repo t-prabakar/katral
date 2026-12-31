@@ -1,0 +1,193 @@
+{
+	"id": "ch01-01-sets",
+	"version": 1,
+	"title": "1.1 What is a set?",
+	"voice": {
+		"provider": "sarvam",
+		"speaker": "default",
+		"pace": 0.9
+	},
+	"cards": [
+		{
+			"id": "c1",
+			"title": "A well-defined collection",
+			"blocks": [
+				{
+					"id": "c1-b1",
+					"type": "text",
+					"text": "A set is a well-defined collection of objects."
+				}
+			],
+			"phrases": [
+				{
+					"id": "p1",
+					"spoken": "Set அப்படின்னா, well-defined ஆன ஒரு collection.",
+					"read": "A set is a well-defined collection of objects.",
+					"pause": "long",
+					"audio": "audio/p1-0ff95df4.m4a"
+				},
+				{
+					"id": "p2",
+					"spoken": "Well-defined அப்படின்னா, ஒரு object உள்ள இருக்கா, இல்லையான்னு சந்தேகம் இல்லாம சொல்ல முடியணும்.",
+					"read": "Well-defined means we can say without doubt whether an object belongs.",
+					"pause": "long",
+					"audio": "audio/p2-773c11e7.m4a"
+				}
+			]
+		},
+		{
+			"id": "c2",
+			"title": "Set or not?",
+			"blocks": [
+				{
+					"id": "c2-b1",
+					"type": "text",
+					"text": "Set: days of the week\nNot a set: good singers"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p3",
+					"spoken": "வாரத்துல இருக்கிற நாட்கள் ஒரு set. எல்லாருக்கும் ஒரே பதில் தான்.",
+					"read": "The days of the week form a set: everyone gets the same answer.",
+					"pause": "long",
+					"audio": "audio/p3-271f1648.m4a"
+				},
+				{
+					"id": "p4",
+					"spoken": "ஆனா, நல்ல பாடகர்கள் அப்படிங்கிறது set இல்ல.",
+					"read": "But \"good singers\" is not a set.",
+					"pause": "short",
+					"audio": "audio/p4-e8c8ef26.m4a"
+				},
+				{
+					"id": "p5",
+					"spoken": "ஏன்னா, யார் நல்லா பாடுறாங்கன்னு ஒவ்வொருத்தரும் வேற மாதிரி சொல்லுவாங்க.",
+					"read": "People disagree about who sings well.",
+					"pause": "long",
+					"audio": "audio/p5-cec7d8a9.m4a"
+				}
+			]
+		},
+		{
+			"id": "c3",
+			"title": "Elements",
+			"blocks": [
+				{
+					"id": "c3-b1",
+					"type": "equation",
+					"latex": "\\begin{gathered} A = \\{2, 3, 5, 7\\} \\\\ 3 \\in A,\\quad 6 \\notin A \\end{gathered}",
+					"alt": "A is the set 2, 3, 5, 7. 3 belongs to A. 6 does not belong to A.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mtable displaystyle=\"true\" class=\"tml-jot\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>A</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>5</mn><mo separator=\"true\">,</mo><mn>7</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mn>3</mn><mo>∈</mo><mi>A</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"></mspace><mn>6</mn><mo>∉</mo><mi>A</mi></mrow></mtd></mtr></mtable></math>"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p6",
+					"spoken": "Set-ல இருக்கிற ஒவ்வொரு object-ஐயும் element-ன்னு சொல்லுவோம்.",
+					"read": "Each object in a set is called an element.",
+					"pause": "long",
+					"audio": "audio/p6-57f051c8.m4a"
+				},
+				{
+					"id": "p7",
+					"spoken": "Three, A-ல இருக்கு. அதனால three belongs to A.",
+					"read": "3 is in A, so 3 belongs to A.",
+					"pause": "long",
+					"audio": "audio/p7-56208f32.m4a"
+				},
+				{
+					"id": "p8",
+					"spoken": "Six, A-ல இல்ல. அதனால six does not belong to A.",
+					"read": "6 is not in A, so 6 does not belong to A.",
+					"pause": "long",
+					"audio": "audio/p8-22994228.m4a"
+				}
+			]
+		},
+		{
+			"id": "c4",
+			"title": "Three ways to write a set",
+			"blocks": [
+				{
+					"id": "c4-b1",
+					"type": "text",
+					"text": "Descriptive: even numbers below 10"
+				},
+				{
+					"id": "c4-b2",
+					"type": "equation",
+					"latex": "\\begin{gathered} \\{x : x \\text{ is even}, x < 10, x \\in \\mathbb{N}\\} \\\\ \\{2, 4, 6, 8\\} \\end{gathered}",
+					"alt": "Set builder form: x such that x is an even natural number less than 10. Roster form: 2, 4, 6, 8.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mtable displaystyle=\"true\" class=\"tml-jot\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mi>x</mi><mo lspace=\"0.2222em\" rspace=\"0.2222em\">:</mo><mi>x</mi><mtext> is even</mtext><mo separator=\"true\">,</mo><mi>x</mi><mo>&lt;</mo><mn>10</mn><mo separator=\"true\">,</mo><mi>x</mi><mo>∈</mo><mi>ℕ</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>4</mn><mo separator=\"true\">,</mo><mn>6</mn><mo separator=\"true\">,</mo><mn>8</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mtd></mtr></mtable></math>"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p9",
+					"spoken": "ஒரு set-ஐ மூணு விதமா எழுதலாம்.",
+					"read": "A set can be written in three ways.",
+					"pause": "long",
+					"audio": "audio/p9-f2f4dd88.m4a"
+				},
+				{
+					"id": "p10",
+					"spoken": "வார்த்தைகள்ல சொன்னா, அது descriptive form.",
+					"read": "In words: descriptive form.",
+					"pause": "short",
+					"audio": "audio/p10-d2837478.m4a"
+				},
+				{
+					"id": "p11",
+					"spoken": "ஒரு rule வெச்சு எழுதினா, அது set builder form.",
+					"read": "With a rule: set builder form.",
+					"pause": "short",
+					"audio": "audio/p11-41e96bb7.m4a"
+				},
+				{
+					"id": "p12",
+					"spoken": "எல்லா elements-ஐயும் list பண்ணினா, அது roster form.",
+					"read": "Listing every element: roster form.",
+					"pause": "long",
+					"audio": "audio/p12-f489cd15.m4a"
+				}
+			]
+		},
+		{
+			"id": "c5",
+			"title": "Write each element once",
+			"blocks": [
+				{
+					"id": "c5-b1",
+					"type": "equation",
+					"latex": "\\text{BANANA} \\rightarrow \\{B, A, N\\}",
+					"alt": "The letters of BANANA give the set B, A, N.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mrow><mtext>BANANA</mtext><mo stretchy=\"false\">→</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mi>B</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>N</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></math>"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p13",
+					"spoken": "BANANA-ல இருக்கிற letters-ஐ set-ஆ எழுதலாம்.",
+					"read": "Write the letters of BANANA as a set.",
+					"pause": "short",
+					"audio": "audio/p13-0acd8f4e.m4a"
+				},
+				{
+					"id": "p14",
+					"spoken": "ஒரு element-ஐ ஒரு தடவை தான் எழுதணும். அதனால B, A, N.",
+					"read": "Each element is written once: B, A, N.",
+					"pause": "long",
+					"audio": "audio/p14-ba8b69ca.m4a"
+				},
+				{
+					"id": "p15",
+					"spoken": "Order மாறினாலும் set மாறாது.",
+					"read": "Changing the order does not change the set.",
+					"pause": "long",
+					"audio": "audio/p15-dd380726.m4a"
+				}
+			]
+		}
+	]
+}
