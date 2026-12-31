@@ -4,7 +4,9 @@
 	const uid = $props.id();
 
 	const circles = $derived(
-		block.sets === 3
+		block.apart
+			? [ { k: 'a', x: 80, y: 110 }, { k: 'b', x: 220, y: 110 } ]
+			: block.sets === 3
 			? [ { k: 'a', x: 115, y: 85 }, { k: 'b', x: 185, y: 85 }, { k: 'c', x: 150, y: 140 } ]
 			: block.sets === 1
 				? [ { k: 'a', x: 150, y: 110 } ]
@@ -12,7 +14,9 @@
 	);
 	// Where to write the contents of each region.
 	const spots = $derived<Record<string, [number, number]>>(
-		block.sets === 3
+		block.apart
+			? { a: [80, 114], b: [220, 114], u: [268, 192] }
+			: block.sets === 3
 			? { a: [85, 70], b: [215, 70], c: [150, 175], ab: [150, 62], ac: [112, 128], bc: [188, 128], abc: [150, 106], u: [268, 192] }
 			: block.sets === 1
 				? { a: [150, 114], u: [268, 192] }
@@ -53,7 +57,7 @@
 	<text x="18" y="24">U</text>
 	{#each circles as c (c.k)}
 		<circle cx={c.x} cy={c.y} r={R} class="line" />
-		<text x={c.k === 'b' ? c.x + 52 : c.k === 'a' ? c.x - 52 : c.x + 62} y={c.k === 'c' ? c.y + 46 : c.y - 46} text-anchor="middle">{block.names?.[c.k] ?? c.k.toUpperCase()}</text>
+		<text x={block.apart ? c.x : c.k === 'b' ? c.x + 52 : c.k === 'a' ? c.x - 52 : c.x + 62} y={block.apart ? c.y - 68 : c.k === 'c' ? c.y + 46 : c.y - 46} text-anchor="middle">{block.names?.[c.k] ?? c.k.toUpperCase()}</text>
 	{/each}
 	{#each Object.entries(block.values ?? {}) as [region, value] (region)}
 		<!-- a new line in a value starts a new row, centred on the spot -->

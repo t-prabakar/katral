@@ -17,9 +17,10 @@ const block = z
 				ctx.addIssue({ code: 'custom', message: `block ${b.id}: a table needs a head and rows of equal length` });
 		}
 		if (b.type === 'venn') {
-			const regions = b.sets === 3 ? ['a', 'b', 'c', 'ab', 'ac', 'bc', 'abc', 'u'] : b.sets === 1 ? ['a', 'u'] : ['a', 'b', 'ab', 'u'];
+			const regions = b.sets === 3 ? ['a', 'b', 'c', 'ab', 'ac', 'bc', 'abc', 'u'] : b.sets === 1 ? ['a', 'u'] : b.apart ? ['a', 'b', 'u'] : ['a', 'b', 'ab', 'u'];
 			const used = [...((b.shade as string[]) ?? []), ...Object.keys((b.values as object) ?? {})];
 			if (b.sets !== 1 && b.sets !== 2 && b.sets !== 3) ctx.addIssue({ code: 'custom', message: `block ${b.id}: sets must be 1, 2 or 3` });
+			if (b.apart && b.sets !== 2) ctx.addIssue({ code: 'custom', message: `block ${b.id}: only two sets can be apart` });
 			for (const r of used) if (!regions.includes(r)) ctx.addIssue({ code: 'custom', message: `block ${b.id}: unknown region ${r}` });
 		}
 	});
