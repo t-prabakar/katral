@@ -43,7 +43,7 @@ for (const line of git('diff', '--name-status', base, '--', 'static/lessons').sp
 
 for (const f of files('static/lessons').filter((f) => f.endsWith('lesson.json')))
 	for (const card of JSON.parse(readFileSync(f, 'utf8')).cards)
-		for (const p of card.phrases)
+		for (const p of [...card.phrases, ...(card.why ?? [])])
 			if (!existsSync(join(f, '..', p.audio))) fail(`audio: ${p.id} has no file (${p.audio})`);
 
 for (const f of git('ls-files', '-co', '--exclude-standard').split('\n').filter(Boolean)) {

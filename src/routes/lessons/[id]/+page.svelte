@@ -9,5 +9,5 @@
 <nav aria-label="Breadcrumb"><a href={resolve('/')}>Lessons</a> › {data.lesson.title}</nav>
 <h1>{data.lesson.title}</h1>
 {#key data.lesson.id}
-	<LessonPlayer lesson={data.lesson} base={data.base} />
+	<LessonPlayer lesson={data.lesson} base={data.base} next={data.next} />
 {/key}

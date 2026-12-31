@@ -11,6 +11,6 @@ export type Block = {
 	names?: Record<string, string>;
 	values?: Record<string, string>;
 };
-export type Card = { id: string; title: string; blocks: Block[]; phrases: Phrase[] };
+export type Card = { id: string; title: string; blocks: Block[]; phrases: Phrase[]; why?: Phrase[] };
 export type Lesson = { id: string; version: number; title: string; cards: Card[] };
-export type LessonIndex = { id: string; title: string; version: number }[];
+export type LessonIndex = { id: string; title: string; version: number; variantOf?: string }[];

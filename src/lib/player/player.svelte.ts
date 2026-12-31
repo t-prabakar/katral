@@ -16,6 +16,9 @@ type Options = {
 	load: (path: string) => Promise<string>;
 	onCard?: (index: number) => void;
 	onError?: (phraseId: string) => void;
+	/** Autoplay reached the end of the last card. */
+	onFinish?: () => void;
+	hasNext?: boolean;
 };
 
 const NEXT_CARD_MS = 1500;
@@ -27,6 +30,8 @@ export class Player {
 	status = $state<Status>('idle');
 	rate = $state(1);
 	autoplay = $state(false);
+	// True while the optional explanation of the card is showing.
+	why = $state(false);
 
 	readonly lesson: Lesson;
 	#o: Options;
@@ -45,6 +50,19 @@ export class Player {
 
 	get cards() {
 		return this.lesson.cards;
+	}
+	get phrases() {
+		const card = this.cards[this.card];
+		return (this.why && card.why) || card.phrases;
+	}
+
+	/** Show and play the card's explanation, or go back to the card. */
+	explain(on: boolean) {
+		this.#stop();
+		this.why = on && !!this.cards[this.card].why;
+		this.phrase = 0;
+		this.status = 'idle';
+		if (this.why) return this.#playPhrase();
 	}
 	get active() {
 		return this.status === 'loading' || this.status === 'playing' || this.status === 'pausing';
@@ -81,6 +99,7 @@ export class Player {
 		this.#stop();
 		this.card = index;
 		this.phrase = 0;
+		this.why = false;
 		this.status = 'idle';
 		this.#o.onCard?.(index);
 		this.preload();
@@ -98,7 +117,7 @@ export class Player {
 
 	preload() {
 		const rest = [
-			...this.cards[this.card].phrases.slice(this.phrase),
+			...this.phrases.slice(this.phrase),
 			...this.cards.slice(this.card + 1).flatMap((c) => c.phrases)
 		];
 		for (const p of rest.slice(0, PRELOAD)) this.#load(p.audio).catch(() => {});
@@ -125,7 +144,7 @@ export class Player {
 	async #playPhrase() {
 		this.#stop();
 		const turn = this.#turn;
-		const phrase = this.cards[this.card].phrases[this.phrase];
+		const phrase = this.phrases[this.phrase];
 		this.status = 'loading';
 		try {
 			const src = await this.#load(phrase.audio);
@@ -158,15 +177,16 @@ export class Player {
 	#fail() {
 		this.status = 'error';
 		// A file that will not play is fetched again on retry.
-		this.#cache.delete(this.cards[this.card].phrases[this.phrase].audio);
+		this.#cache.delete(this.phrases[this.phrase].audio);
 		this.#resume = 'phrase';
-		this.#o.onError?.(this.cards[this.card].phrases[this.phrase].id);
+		this.#o.onError?.(this.phrases[this.phrase].id);
 	}
 
 	#ended(turn: number) {
-		const phrases = this.cards[this.card].phrases;
+		const phrases = this.phrases;
 		const last = this.phrase === phrases.length - 1;
-		if (last && !(this.autoplay && this.card < this.cards.length - 1)) {
+		const more = this.card < this.cards.length - 1 || !!this.#o.hasNext;
+		if (last && !(this.autoplay && more)) {
 			this.status = 'ended';
 			return;
 		}
@@ -181,10 +201,11 @@ export class Player {
 	}
 
 	#advance() {
-		if (this.phrase < this.cards[this.card].phrases.length - 1) this.phrase++;
+		if (this.phrase < this.phrases.length - 1) this.phrase++;
 		else if (this.card < this.cards.length - 1) this.go(this.card + 1);
 		else {
 			this.status = 'ended';
+			this.#o.onFinish?.();
 			return;
 		}
 		return this.#playPhrase();

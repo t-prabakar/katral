@@ -11,13 +11,13 @@ def V(alt, sets=2, shade=(), values=None, names=None):
     if names: b['names'] = names
     return b
 # A phrase is (spoken Tamil, English on screen[, pause])
-def C(title, blocks, *phrases): return (title, blocks, phrases)
+def C(title, blocks, *phrases, why=()): return (title, blocks, phrases, why)
 
 S = set
 def subsets(s): return [set(c) for n in range(len(s) + 1) for c in combinations(sorted(s), n)]
 
 LESSONS = []
-def lesson(i, title, *cards): LESSONS.append((i, title, cards))
+def lesson(i, title, *cards, variant_of=None): LESSONS.append((i, title, cards, variant_of))
 
 # ---- checks for the examples used below ----
 assert set('BANANA') == set('BAN')
@@ -98,6 +98,48 @@ lesson('ch01-03-subsets', '1.3 Subsets and power sets',
     ('A-ல m elements இருந்தா, subsets எண்ணிக்கை two to the power m.', 'With m elements there are 2 to the power m subsets.', 'long'),
     ('அதுல அந்த set-ஐயே விட்டுட்டா, proper subsets கிடைக்கும்.', 'Leave out the set itself to count proper subsets.', 'long'),
     ('மூணு elements இருந்தா, எட்டு subsets, ஏழு proper subsets.', 'For 3 elements: 8 subsets, 7 proper subsets.', 'long')))
+
+# ---- second version of 1.3: everyday picture first, and an optional "Why?" on each card ----
+base = {c[0]: c for c in LESSONS[2][2]}
+def again(title, *why):
+    c = base[title]
+    return C(title, c[1], *c[2], why=why)
+
+assert len(subsets({'pen', 'book'})) == 4
+lesson('ch01-03-subsets-why', '1.3 Subsets and power sets (with Why?)',
+  C('Start with a pen and a book', [E(r'\{\text{pen}, \text{book}\}', 'A set with a pen and a book.')],
+    ('உங்ககிட்ட ஒரு pen-உம் ஒரு book-உம் இருக்குன்னு வெச்சுக்கோங்க.', 'Suppose you have a pen and a book.'),
+    ('இதுல இருந்து சிலதை எடுத்து ஒரு புது set பண்ணலாம்.', 'You can pick some of them to make a new set.', 'short'),
+    ('அந்த புது set-க்கு பேரு தான் subset.', 'That new set is called a subset.'),
+    why=[
+    ('Sub அப்படின்னா, உள்ள இருக்கிற ஒரு பகுதின்னு அர்த்தம்.', '"Sub" means a part that sits inside something.'),
+    ('அதனால subset-ல இருக்கிற எல்லாமே பெரிய set-ல இருந்து தான் வந்திருக்கணும்.', 'So everything in a subset must come from the bigger set.')]),
+  C('Four choices', [E(r'\begin{gathered} \{\text{pen}\},\ \{\text{book}\} \\ \{\text{pen}, \text{book}\},\ \varnothing \end{gathered}', 'The subsets are: pen, book, both pen and book, and the empty set.')],
+    ('Pen மட்டும் எடுக்கலாம். Book மட்டும் எடுக்கலாம்.', 'Take only the pen, or only the book.'),
+    ('ரெண்டையும் எடுக்கலாம். எதுவுமே எடுக்காமலும் இருக்கலாம்.', 'Take both, or take nothing.'),
+    ('ஆக மொத்தம் நாலு subsets.', 'That gives four subsets.'),
+    why=[
+    ('ஏன் ரெண்டையும் எடுத்தா அதுவும் subset? அதுல இருக்கிற எல்லாமே நம்ம set-ல இருக்கு.', 'Why is taking both a subset? Everything in it is in our set.'),
+    ('அதனால, ஒவ்வொரு set-ம் தனக்கே subset.', 'So every set is a subset of itself.'),
+    ('ஏன் எதுவுமே எடுக்காததும் subset? எடுத்ததுல, set-ல இல்லாத பொருள் ஒண்ணு கூட இல்ல.', 'Why is taking nothing a subset? Nothing you took is from outside the set.'),
+    ('அதனால, empty set எல்லா set-க்கும் subset.', 'So the empty set is a subset of every set.')]),
+  again('Universal set and subset',
+    ('Universal அப்படின்னா, எல்லாத்தையும் உள்ளடக்கியதுன்னு அர்த்தம். ஆனா நாம பேசுற விஷயத்துக்குள்ள மட்டும் தான்.', '"Universal" means it includes everything, but only for the topic we are discussing.'),
+    ('வகுப்பு பத்தி பேசினா, வகுப்புல இருக்கிற எல்லாரும் U.', 'If we are talking about your class, U is everyone in the class.')),
+  again('Proper subset',
+    ('Proper subset-ல, பெரிய set-ல இருக்கிற ஒரு element-ஆவது விட்டுப் போயிருக்கும்.', 'A proper subset leaves out at least one element of the bigger set.'),
+    ('Pen, book example-ல, ரெண்டையும் எடுத்த set மட்டும் proper subset இல்ல.', 'With the pen and book, only the set with both is not proper.')),
+  again('Disjoint and overlapping',
+    ('Disjoint அப்படின்னா, ஒண்ணோட ஒண்ணு சேராம தனியா இருக்கிறது.', '"Disjoint" means not joined: the two stand apart.'),
+    ('Overlap அப்படின்னா, ஒண்ணு மேல ஒண்ணு வர்றது. அந்த பகுதில common elements இருக்கும்.', '"Overlap" means one lies over the other; the common elements sit there.')),
+  again('Power set',
+    ('Power set-ங்கிறது, subsets எல்லாத்தையும் வெச்சிருக்கிற ஒரு set.', 'A power set is a set whose elements are themselves sets.'),
+    ('Pen, book-க்கு நாம பார்த்த நாலு subsets தான் அதோட power set.', 'For the pen and book, it holds the four subsets we found.')),
+  again('How many subsets?',
+    ('ஒவ்வொரு element-க்கும் ரெண்டு choice இருக்கு. எடுக்கலாம், இல்ல விடலாம்.', 'Each element gives two choices: take it or leave it.'),
+    ('ரெண்டு elements-க்கு, two into two, நாலு. மூணு elements-க்கு, two into two into two, எட்டு.', 'For 2 elements: 2 times 2 is 4. For 3: 2 times 2 times 2 is 8.'),
+    ('அதனால தான் two to the power m.', 'That is why the count is 2 to the power m.')),
+  variant_of='ch01-03-subsets')
 
 EX = r'\begin{gathered} U = \{1, \ldots, 8\} \\ A = \{1, 2, 3, 4\},\ B = \{3, 4, 5\} \end{gathered}'
 EXA = 'U is 1 to 8. A is 1, 2, 3, 4. B is 3, 4, 5.'
@@ -183,17 +225,21 @@ lesson('ch01-09-cardinality', '1.9 Counting with sets',
     ('Diagram-ல ஏழு பகுதிகளையும் கூட்டினாலும், முப்பது தான்.', 'Adding the seven regions in the diagram also gives 30.', 'long')))
 
 root = pathlib.Path(__file__).resolve().parents[1]
-for lid, title, cards in LESSONS:
+for lid, title, cards, variant_of in LESSONS:
     out = {'id': lid, 'version': 1, 'title': title, 'voice': {'provider': 'sarvam', 'speaker': 'default', 'pace': 0.9}, 'cards': []}
-    n = 0
-    for ci, (ctitle, blocks, phrases) in enumerate(cards, 1):
+    if variant_of: out['variantOf'] = variant_of
+    n = w = 0
+    for ci, (ctitle, blocks, phrases, why) in enumerate(cards, 1):
         card = {'id': f'c{ci}', 'title': ctitle, 'blocks': [], 'phrases': []}
         for bi, b in enumerate(blocks, 1):
             card['blocks'].append({'id': f'c{ci}-b{bi}', **b})
         for p in phrases:
             n += 1
             card['phrases'].append({'id': f'p{n}', 'spoken': p[0], 'read': p[1], 'pause': p[2] if len(p) > 2 else 'long'})
+        for p in why:
+            w += 1
+            card.setdefault('why', []).append({'id': f'w{w}', 'spoken': p[0], 'read': p[1], 'pause': p[2] if len(p) > 2 else 'long'})
         out['cards'].append(card)
     (root / lid).mkdir(exist_ok=True)
     (root / lid / 'lesson.source.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n')
-print(len(LESSONS), 'lessons,', sum(len(c) for _, _, c in LESSONS), 'cards,', sum(len(p[0]) for _, _, c in LESSONS for _, _, ps in c for p in ps), 'spoken characters')
+print(len(LESSONS), 'lessons,', sum(len(c) for _, _, c, _ in LESSONS), 'cards,', sum(len(p[0]) for _, _, c, _ in LESSONS for _, _, ps, why in c for p in [*ps, *why]), 'spoken characters')

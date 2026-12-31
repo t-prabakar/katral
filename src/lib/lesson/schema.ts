@@ -28,10 +28,12 @@ const sourcePhrase = z.object({
 
 export const sourceLesson = z.object({
 	id,
+	// Set on an alternative version of another lesson; autoplay never leads into it.
+	variantOf: id.optional(),
 	version: z.number().int().positive(),
 	title: text,
 	voice: z.object({ provider: text, speaker: text, pace: z.number().positive() }),
-	cards: z.array(z.object({ id, title: text, blocks: z.array(block), phrases: z.array(sourcePhrase).min(1) })).min(1)
+	cards: z.array(z.object({ id, title: text, blocks: z.array(block), phrases: z.array(sourcePhrase).min(1), why: z.array(sourcePhrase).min(1).optional() })).min(1)
 });
 
 export const publishedLesson = sourceLesson.extend({
@@ -41,7 +43,8 @@ export const publishedLesson = sourceLesson.extend({
 				id,
 				title: text,
 				blocks: z.array(block),
-				phrases: z.array(sourcePhrase.extend({ audio: text })).min(1)
+				phrases: z.array(sourcePhrase.extend({ audio: text })).min(1),
+				why: z.array(sourcePhrase.extend({ audio: text })).min(1).optional()
 			})
 		)
 		.min(1)
@@ -56,12 +59,12 @@ export function problems(data: unknown, schema: typeof sourceLesson | typeof pub
 	const out: string[] = [];
 	const seen = new Set<string>();
 	for (const card of parsed.data.cards)
-		for (const item of [card, ...card.blocks, ...card.phrases]) {
+		for (const item of [card, ...card.blocks, ...card.phrases, ...(card.why ?? [])]) {
 			if (seen.has(item.id)) out.push(`duplicate id ${item.id}`);
 			seen.add(item.id);
 		}
 	for (const card of parsed.data.cards)
-		for (const p of card.phrases)
+		for (const p of [...card.phrases, ...(card.why ?? [])])
 			if (MATHS_SYMBOLS.test(p.spoken)) out.push(`phrase ${p.id}: maths symbol in spoken text`);
 	return out;
 }

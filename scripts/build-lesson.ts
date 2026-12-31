@@ -23,9 +23,10 @@ const published = structuredClone(lesson) as unknown as { cards: { blocks: Recor
 for (const [i, card] of lesson.cards.entries()) {
 	for (const [j, b] of card.blocks.entries())
 		if (b.type === 'equation') published.cards[i].blocks[j].mathml = toMathML(b.latex as string);
-	for (const [j, p] of card.phrases.entries()) {
+	for (const list of ['phrases', 'why'] as const)
+		for (const [j, p] of (card[list] ?? []).entries()) {
 		const file = `audio/${audioName(p.id, p.spoken, lesson.voice)}`;
-		published.cards[i].phrases[j].audio = file;
+		(published.cards[i] as unknown as Record<string, Record<string, unknown>[]>)[list][j].audio = file;
 		// Real narration is never regenerated; only missing or silent placeholder files are written.
 		const have = existsSync(join(dir, file)) && readFileSync(join(dir, file));
 		if (!have || (!fake && have.equals(readFileSync('tests/fixtures/silence.m4a')))) await speak(p.id, p.spoken, lesson.voice, join(dir, file), fake);
@@ -48,6 +49,9 @@ writeFileSync(target, json);
 
 const indexPath = 'static/lessons/index.json';
 const index: { id: string; title: string; version: number }[] = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, 'utf8')) : [];
-const entry = { id: lesson.id, title: lesson.title, version: lesson.version };
-writeFileSync(indexPath, JSON.stringify([...index.filter((e) => e.id !== lesson.id), entry], null, '\t') + '\n');
+const entry = { id: lesson.id, title: lesson.title, version: lesson.version, ...(lesson.variantOf && { variantOf: lesson.variantOf }) };
+const at = index.findIndex((e) => e.id === lesson.id);
+if (at < 0) index.push(entry);
+else index[at] = entry;
+writeFileSync(indexPath, JSON.stringify(index, null, '\t') + '\n');
 out(`built ${target}${fake ? ' (silent audio)' : ''}`);
