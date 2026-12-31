@@ -26,7 +26,7 @@ Local Supabase for dev, free hosted tiers for prod. SvelteKit + TypeScript, Svel
 Gates check how the code is built; tests check what it does. A gate or test is added with the first code it governs. Broken gates and tests block merge; speed timings only warn. One `check` command runs them all; run it after every edit.
 
 ## Delivery
-One branch, git worktree and PR per story. Agents may commit and push their branches; only Prabu merges and releases. A second agent reviews each PR. At most 3 parallel agents, on separate files. Done = acceptance criteria met, checks pass, Prabu has seen it work.
+One branch, git worktree and PR per story. Until go-live, agents may commit, push and merge to main without asking; releases need Prabu. A second agent reviews each PR. At most 3 parallel agents, on separate files. Done = acceptance criteria met, checks pass, Prabu has seen it work.
 
 ## Governance
 This file yields only to Prabu. Change it by PR, together with the matching decision doc.

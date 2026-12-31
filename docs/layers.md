@@ -63,7 +63,7 @@ Open: where the Python SymPy check runs when a teacher edits (layer 4).
 
 ## Layer 8: delivery (agreed 2026-12-30)
 - Private GitHub repo; books, private notes, keys ignored. One branch and PR per story; main always works.
-- Agents may commit and push to their own branches without asking. Merging stays with Prabu.
+- Agents may commit, push and merge without asking until go-live (changed by Prabu 2026-12-30).
 - Unit, database access and a few browser tests; GitHub Actions runs tests and gates on each PR.
 - Broken rule blocks merge; size and speed warn for now.
 - A second agent reviews each PR. 2-3 parallel agents at most, on separate files.
