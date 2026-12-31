@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Katral prototype</title>
+<style>
+:root{--p:#2e6a4f;--on:#fff;--bg:#f7faf7;--card:#fff;--ink:#18211c;--mut:#5c6b62;--tone:#dcefe3}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--p);color:var(--on);padding:12px 16px}header b{font-size:19px}
+.roles{display:flex;gap:6px;overflow-x:auto;padding:10px 12px}
+button{font:inherit;border:0;border-radius:20px;padding:9px 16px;background:var(--tone);color:var(--ink);cursor:pointer;white-space:nowrap}
+button.on,button.main{background:var(--p);color:var(--on)}
+main{max-width:680px;margin:auto;padding:4px 12px 90px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002}
+.card[data-go]{cursor:pointer}small{color:var(--mut)}h2{font-size:20px;margin:14px 2px 4px}
+.slide{font-size:30px;text-align:center;padding:30px 8px;background:var(--tone);border-radius:12px}
+.cap{font-size:18px;min-height:3em}audio,input{width:100%}input{font:inherit;padding:10px;border:1px solid #bbb;border-radius:8px}
+.crumb{font-size:14px;padding:8px 2px}.crumb button{background:none;padding:2px 0;color:var(--p);text-decoration:underline}
+math{font-size:1.15em}math[display=block]{margin:8px 0;overflow-x:auto}.row{margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.read{display:none}.read.open{display:block}
+@media(min-width:900px){main{max-width:1000px}.lesson{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.read{display:block}.toggle{display:none}}
+.bar{height:8px;background:var(--tone);border-radius:4px}.bar i{display:block;height:8px;background:var(--p);border-radius:4px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;justify-content:center;overflow-x:auto;padding:10px;background:var(--card);box-shadow:0 -1px 4px #0002}
+</style>
+<header><b>Katral</b> · prototype, made-up data</header><div class="roles" id="roles"></div><main id="main"></main><nav id="nav"></nav>
+<script>
+const card=(t,s,go)=>`<div class="card"${go?` data-go="${go}"`:''}><b>${t}</b><br><small>${s||''}</small></div>`;
+const btn=(t,go,c)=>`<button class="${c||''}"${go?` data-go="${go}"`:' data-fake'}>${t}</button> `;
+const bar=(t,n)=>`<div class="card"><b>${t}</b><div class="bar"><i style="width:${n}%"></i></div><small>${n}% correct</small></div>`;
+const m=x=>`<math display="block">${x}</math>`, mi=x=>`<mi>${x}</mi>`, mo=x=>`<mo>${x}</mo>`;
+const U=mi('A')+mo('∪')+mi('B'), I=mi('A')+mo('∩')+mi('B'), n=x=>mi('n')+mo('(')+x+mo(')');
+const SL=[
+{h:'What is a union?',v:m(U),c:'Everything in A, in B, or in both.',r:['The union of two sets collects every element that is in A, or in B, or in both.','An element that is in both sets is written only once.']},
+{h:'Say it in Tamil',v:m(U),c:'A union B என்பது, A-ல அல்லது B-ல இருக்கிற எல்லா elements-உம் உள்ள set.',audio:1,r:['A union B என்பது, A-ல அல்லது B-ல இருக்கிற எல்லா elements-உம் உள்ள set.','n of A union B equals n of A, plus n of B, minus n of A intersection B.']},
+{h:'Counting the union',v:m(n(U))+m(mo('=')+n(mi('A'))+mo('+')+n(mi('B')))+m(mo('−')+n(I)),c:'Subtract the overlap, so it is not counted twice.',r:['Adding n(A) and n(B) counts the shared elements twice.','Taking away n(A ∩ B) once corrects the count.','For example, if n(A) = 5, n(B) = 4 and n(A ∩ B) = 2, then n(A ∪ B) = 7.']}];
+let sl=0;
+const player=()=>{const s=SL[sl];return `<div class="lesson"><div><div class="slide">${s.v}</div><p class="cap">${s.c}</p>${s.audio?'<audio id="au" controls src="AUDIO"></audio><p>Speed: <button data-rate="0.8">0.8×</button> <button data-rate="1">1×</button> <button data-rate="1.2">1.2×</button></p>':'<p><small>Audio not generated in this prototype.</small></p>'}
+<div class="row"><button data-slide="-1">◀ Back</button><small>Card ${sl+1} of ${SL.length}</small><button class="main" data-slide="1">Next ▶</button></div></div>
+<div><p class="toggle"><button data-read>Read this card</button></p><div class="read card"><b>${s.h}</b>${s.r.map(x=>`<p>${x}</p>`).join('')}</div></div></div>`};
+const UP={School:{Teachers:'Home',Students:'Home',Classes:'Home'},Teacher:{Course:'Classes',Editor:'Course',Publish:'Course',Progress:'Classes',Student:'Progress',Reports:'Classes'},Student:{Lessons:'Courses',Player:'Lessons',Test:'Player',Progress:'Courses'}};
+const NAME={Home:'School',Classes:'Classes',Course:'Set Language',Editor:'Edit lesson',Publish:'Publish',Progress:'Progress',Student:'Student A7K2',Reports:'Reports',Teachers:'Teachers',Students:'Students',Courses:'My courses',Lessons:'Set Language',Player:'Lesson',Test:'Check'};
+const crumbs=()=>{const a=[];for(let p=page;UP[role][p];p=UP[role][p])a.unshift(UP[role][p]);return a.length?`<div class="crumb">${a.map(p=>`<button data-go="${role}/${p}">${role=='School'&&p=='Classes'?'Classes':NAME[p]}</button> › `).join('')}${NAME[page]}</div>`:''};
+const S={
+School:{Home:()=>`<h2>Prabu's test school</h2>`+card('Teachers','1 teacher','School/Teachers')+card('Students','1 student','School/Students')+card('Classes','Class 9 Maths','School/Classes'),
+Teachers:()=>`<h2>Teachers</h2>`+card('Prabu','Class 9 Maths')+btn('Add teacher',0,'main'),
+Students:()=>`<h2>Students</h2>`+card('Student A7K2','Class 9 · join code MATH-4821')+btn('Add student',0,'main')+`<p><small>No names here. The school keeps its own list.</small></p>`,
+Classes:()=>`<h2>Classes</h2>`+card('Class 9 Maths','Teacher: Prabu · 1 student')},
+Teacher:{Classes:()=>`<h2>My classes</h2>`+card('Class 9 Maths','Set Language · 3 lessons','Teacher/Course')+card('Reported problems','1 new','Teacher/Reports'),
+Course:()=>`<h2>Chapter 1: Set Language</h2><div class="card"><b>Teaching style (whole course)</b><p><button class="on">Step by step</button> <button data-fake>Story and examples</button> <button data-fake>Try first, then explain</button></p><small>Release 1 has one style.</small></div>`+['What is a set?','Union and intersection','De Morgan’s laws'].map((t,i)=>card(`${i+1}. ${t}`,i<2?'Published':'Hidden · tap to edit','Teacher/Editor')).join('')+btn('Publish to class','Teacher/Publish','main'),
+Editor:()=>`<h2>Edit: Union and intersection</h2>`+player()+['A union B என்பது, · pause short','A-ல அல்லது B-ல இருக்கிற… · pause long'].map(t=>`<div class="card"><input value="${t.split(' · ')[0]}"><small>${t.split(' · ')[1]}</small> ${btn('Change pause')}${btn('Re-voice')}</div>`).join('')+btn('Swap example')+btn('Edit questions'),
+Publish:()=>`<h2>Checks before publishing</h2>`+card('✅ Answers verified')+card('✅ No maths symbols in narration')+card('✅ All audio ready')+btn('Publish',0,'main'),
+Progress:()=>`<h2>Where the class struggles</h2>`+bar('Union and intersection',80)+bar('De Morgan’s laws',40)+card('Student A7K2','View attempts','Teacher/Student'),
+Student:()=>`<h2>Student A7K2</h2>`+card('De Morgan, question 3','4 attempts · 2 hints · solved')+card('Suggestion','More practice on complements'),
+Reports:()=>`<h2>Reported problems</h2>`+card('Union, phrase 2','“This is wrong”','Teacher/Editor')},
+Student:{Join:()=>`<h2>Join your class</h2><div class="card"><input placeholder="Join code"><p>${btn('Join','Student/Courses','main')}</p></div>`,
+Courses:()=>`<h2>My courses</h2>`+card('Maths · Class 9','Continue: Union and intersection','Student/Player')+card('All lessons','1 of 2 done','Student/Lessons'),
+Lessons:()=>`<h2>Set Language</h2>`+card('✅ What is a set?','Done','Student/Player')+card('▶ Union and intersection','Continue','Student/Player'),
+Player:()=>`<h2>Union and intersection</h2>`+player()+btn('This is wrong')+btn('Take the check','Student/Test','main'),
+Test:()=>`<h2>Quick check</h2><small>After each lesson. Retry as often as you like.</small>
+<div class="card"><b>1. Pick one</b>${m(mi('A')+mo('=')+mo('{')+'<mn>1</mn>'+mo(',')+'<mn>2</mn>'+mo('}')+mo(',')+mi('B')+mo('=')+mo('{')+'<mn>2</mn>'+mo(',')+'<mn>3</mn>'+mo('}'))}What is A ∪ B?<p><button data-ans="0">{2}</button> <button data-ans="1">{1,2,3}</button></p><p id="fb"></p></div>
+<div class="card"><b>2. Type the answer</b><p>n(A) = 5, n(B) = 4, n(A ∩ B) = 2. Find n(A ∪ B).</p><input id="num" inputmode="numeric" placeholder="Your answer"><p><button data-check>Check</button> <button data-hint>Hint</button></p><p id="fb2"></p></div>`,
+Progress:()=>`<h2>My progress</h2>`+bar('Sets basics',90)+bar('Union and intersection',60)}};
+const tabs={School:['Home','Teachers','Students'],Teacher:['Classes','Course','Progress'],Student:['Join','Courses','Progress']};
+let role='Student',page='Courses';
+const $=id=>document.getElementById(id);
+function show(){$('roles').innerHTML=Object.keys(S).map(r=>`<button data-go="${r}/${tabs[r][r=='Student'?1:0]}" class="${r==role?'on':''}">${r=='School'?'School manager':r}</button>`).join('');
+$('main').innerHTML=crumbs()+S[role][page]();$('nav').innerHTML=tabs[role].map(p=>`<button data-go="${role}/${p}" class="${p==page?'on':''}">${p}</button>`).join('')}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-rate],[data-ans],[data-fake],[data-slide],[data-read],[data-check],[data-hint]');if(!t)return;const d=t.dataset;
+if(d.slide){sl=(sl+ +d.slide+SL.length)%SL.length;show()}else if('read' in d)document.querySelector('.read').classList.toggle('open');else if('check' in d)$('fb2').textContent=$('num').value.trim()=='7'?'Correct!':'Not yet. Try the hint.';else if('hint' in d)$('fb2').textContent='Add both, then take away the overlap once.';else if(d.go){[role,page]=d.go.split('/');sl=0;show();scrollTo(0,0)}else if(d.rate)$('au').playbackRate=+d.rate;else if(d.ans)$('fb').textContent=d.ans=='1'?'Correct!':'Not yet. Hint: union keeps everything from both sets.';else t.textContent='(not in prototype)'});
+const h=location.hash.slice(1).split('/');if(S[h[0]]?.[h[1]]){[role,page]=h;sl=+h[2]||0}
+show();
+</script></html>

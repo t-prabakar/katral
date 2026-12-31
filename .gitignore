@@ -1,0 +1,6 @@
+.DS_Store
+.env
+.env.*
+*.private.md
+books/
+spikes/tts/out/
