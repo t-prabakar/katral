@@ -62,5 +62,6 @@
 	.cut { fill: black; }
 	.shade { fill: var(--tone); }
 	.line { fill: none; stroke: var(--primary); stroke-width: 2; }
-	text { fill: var(--ink); font-size: 0.9rem; }
+	/* a halo keeps a label readable where it crosses a circle */
+	text { fill: var(--ink); font-size: 0.9rem; paint-order: stroke; stroke: var(--bg); stroke-width: 5; stroke-linejoin: round; }
 </style>
