@@ -1,0 +1,33 @@
+/* The only place colours and sizes are defined. */
+:root {
+	--primary: #2e6a4f;
+	--on-primary: #ffffff;
+	--bg: #f7faf7;
+	--surface: #ffffff;
+	--tone: #dcefe3;
+	--mark: #ffe9a8;
+	--ink: #18211c;
+	--muted: #4d5c53;
+	--space: 0.75rem;
+	--radius: 0.75rem;
+	--tap: 2.75rem;
+	--wide: 62rem;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 100%/1.5 system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+main { max-width: var(--wide); margin: auto; padding: var(--space); }
+a { color: var(--primary); }
+button {
+	font: inherit;
+	min-height: var(--tap);
+	min-width: var(--tap);
+	border: 0;
+	border-radius: var(--tap);
+	padding: 0 1rem;
+	background: var(--tone);
+	color: var(--ink);
+	cursor: pointer;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+button.main, button[aria-pressed='true'] { background: var(--primary); color: var(--on-primary); }
+math { font-size: 1.15rem; }
