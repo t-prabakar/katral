@@ -98,11 +98,12 @@
 		<div class="row between">
 			<button disabled={!player || index === 0} onclick={() => player?.go(index - 1)}>Back</button>
 			<span aria-live="polite">Card {index + 1} of {lesson.cards.length}</span>
-			<button disabled={!player || last} onclick={() => player?.go(index + 1)}>Next</button>
+			{#if last && next}
+				<button class="main" disabled={!player} onclick={openNext}>Next lesson: {next.title}</button>
+			{:else}
+				<button disabled={!player || last} onclick={() => player?.go(index + 1)}>Next</button>
+			{/if}
 		</div>
-		{#if last && next}
-			<button class="main" onclick={openNext}>Next lesson: {next.title}</button>
-		{/if}
 	</section>
 
 	<div>
