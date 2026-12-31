@@ -1,0 +1,282 @@
+{
+ "id": "ch01-03-subsets",
+ "version": 1,
+ "title": "1.3 Subsets and power sets",
+ "voice": {
+  "provider": "sarvam",
+  "speaker": "default",
+  "pace": 0.9
+ },
+ "cards": [
+  {
+   "id": "c1",
+   "title": "Universal set and subset",
+   "blocks": [
+    {
+     "id": "c1-b1",
+     "type": "text",
+     "text": "U = our class"
+    },
+    {
+     "id": "c1-b2",
+     "type": "equation",
+     "latex": "A \\subseteq U",
+     "alt": "A is a subset of U."
+    },
+    {
+     "id": "c1-b3",
+     "type": "venn",
+     "sets": 1,
+     "shade": [],
+     "alt": "The cricket players, a circle inside our class",
+     "values": {
+      "a": "Anu, Bala\nChitra, Esha"
+     },
+     "names": {
+      "a": "Cricket"
+     }
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "spoken": "நாம பேசுற எல்லாரும் சேர்ந்தது universal set. இங்க அது நம்ம class. அதை U-ன்னு எழுதுவோம்.",
+     "read": "Everyone we are talking about is the universal set, U. Here it is our class.",
+     "pause": "long"
+    },
+    {
+     "id": "p2",
+     "spoken": "Sub அப்படின்னா, உள்ள இருக்கிற ஒரு பகுதி.",
+     "read": "Sub means a part inside.",
+     "pause": "long"
+    },
+    {
+     "id": "p3",
+     "spoken": "Cricket விளையாடினவங்க எல்லாரும் நம்ம class தான். அதனால A is a subset of U.",
+     "read": "All the cricket players are from our class, so A is a subset of U.",
+     "pause": "long"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Who goes on stage?",
+   "blocks": [
+    {
+     "id": "c2-b1",
+     "type": "table",
+     "head": [
+      "Teacher calls",
+      "Subset"
+     ],
+     "rows": [
+      [
+       "Anu only",
+       "{Anu}"
+      ],
+      [
+       "Bala only",
+       "{Bala}"
+      ],
+      [
+       "Both",
+       "{Anu, Bala}"
+      ],
+      [
+       "Nobody",
+       "{ }"
+      ]
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p4",
+     "spoken": "Anu, Bala ரெண்டு பேர்ல, teacher யாரை வேணாலும் stage-க்கு கூப்பிடலாம்.",
+     "read": "From Anu and Bala, the teacher may call anyone to the stage.",
+     "pause": "long"
+    },
+    {
+     "id": "p5",
+     "spoken": "Anu மட்டும், Bala மட்டும், ரெண்டு பேரும், இல்ல யாருமே இல்ல. நாலு subsets.",
+     "read": "Anu, Bala, both, or nobody: four subsets.",
+     "pause": "long"
+    },
+    {
+     "id": "p6",
+     "spoken": "ரெண்டு பேரையும் கூப்பிட்டாலும், எல்லாரும் அந்த ரெண்டு பேர்ல இருந்து தான். அதனால ஒவ்வொரு set-ம் தனக்கே subset.",
+     "read": "Calling both is allowed: everyone called is from the pair. So a set is a subset of itself.",
+     "pause": "long"
+    },
+    {
+     "id": "p7",
+     "spoken": "யாரையுமே கூப்பிடலன்னா, வெளில இருந்து ஒருத்தர் கூட வரல. அதனால empty set-ம் subset.",
+     "read": "Calling nobody is allowed: not one person is from outside. So the empty set is a subset.",
+     "pause": "long"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "Proper subset",
+   "blocks": [
+    {
+     "id": "c3-b1",
+     "type": "table",
+     "head": [
+      "Subset",
+      "Proper?"
+     ],
+     "rows": [
+      [
+       "{Anu}",
+       "Yes"
+      ],
+      [
+       "{Bala}",
+       "Yes"
+      ],
+      [
+       "{ }",
+       "Yes"
+      ],
+      [
+       "{Anu, Bala}",
+       "No"
+      ]
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p8",
+     "spoken": "Proper subset அப்படின்னா, ஒருத்தரையாவது விட்டுட்டுப் போகணும்.",
+     "read": "A proper subset leaves at least one out.",
+     "pause": "long"
+    },
+    {
+     "id": "p9",
+     "spoken": "Table-ஐ பாருங்க: Anu மட்டும், Bala மட்டும், யாருமே இல்ல. இந்த மூணும் proper.",
+     "read": "Anu only, Bala only and nobody are proper.",
+     "pause": "long"
+    },
+    {
+     "id": "p10",
+     "spoken": "ரெண்டு பேரும் இருக்கிறது proper இல்ல. ஏன்னா யாரையும் விடல.",
+     "read": "Both is not proper: nobody is left out.",
+     "pause": "long"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "Power set",
+   "blocks": [
+    {
+     "id": "c4-b1",
+     "type": "equation",
+     "latex": "\\begin{array}{c} P(A) = \\{\\,\\{\\ \\},\\ \\{\\text{Anu}\\}, \\\\ \\{\\text{Bala}\\},\\ \\{\\text{Anu, Bala}\\}\\,\\} \\end{array}",
+     "alt": "P of A has the empty set, Anu, Bala, and Anu with Bala."
+    },
+    {
+     "id": "c4-b2",
+     "type": "equation",
+     "latex": "\\begin{array}{c} n[P(A)] = 2^{m} \\\\ = 2^{2} = 4 \\end{array}",
+     "alt": "The number of subsets is 2 to the power m, which is 2 squared, 4."
+    },
+    {
+     "id": "c4-b3",
+     "type": "equation",
+     "latex": "\\begin{array}{c} \\text{proper} = 2^{m} - 1 \\\\ = 4 - 1 = 3 \\end{array}",
+     "alt": "Proper subsets are 2 to the power m minus 1, which is 3."
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p11",
+     "spoken": "எல்லா subsets-ஐயும் ஒரு set-ஆ சேர்த்தா, அது power set, P of A.",
+     "read": "All the subsets together make the power set, P of A.",
+     "pause": "long"
+    },
+    {
+     "id": "p12",
+     "spoken": "ஒவ்வொருத்தருக்கும் ரெண்டு choice: கூப்பிடலாம், இல்ல விடலாம்.",
+     "read": "Each student has two choices: called or not.",
+     "pause": "long"
+    },
+    {
+     "id": "p13",
+     "spoken": "Formula: two to the power m. m அப்படின்னா எத்தனை பேர். ரெண்டு பேருக்கு, two into two, நாலு. மூணு பேருக்கு எட்டு.",
+     "read": "The formula is 2 to the power m. Two students give 4; three give 8.",
+     "pause": "long"
+    },
+    {
+     "id": "p14",
+     "spoken": "Proper subsets-க்கு, அந்த முழு set-ஐ விட்டுடுங்க: two to the power m, minus one. இங்க, நாலு minus ஒண்ணு, மூணு.",
+     "read": "For proper subsets leave out the full set: 4 minus 1 is 3.",
+     "pause": "long"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": "Overlapping or disjoint?",
+   "blocks": [
+    {
+     "id": "c5-b1",
+     "type": "venn",
+     "sets": 2,
+     "shade": [
+      "ab"
+     ],
+     "alt": "Cricket and football share Bala and Chitra",
+     "values": {
+      "a": "Anu\nEsha",
+      "ab": "Bala\nChitra",
+      "b": "Deepa"
+     },
+     "names": {
+      "a": "Cricket",
+      "b": "Football"
+     }
+    },
+    {
+     "id": "c5-b2",
+     "type": "venn",
+     "sets": 2,
+     "shade": [],
+     "alt": "Two separate circles: Anu and Esha, and Farid and Gita",
+     "values": {
+      "a": "Anu\nEsha",
+      "b": "Farid\nGita"
+     },
+     "names": {
+      "a": "Group 1",
+      "b": "Group 2"
+     },
+     "apart": true
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p15",
+     "spoken": "மேல இருக்கிற diagram-ல shade பண்ணியிருக்கிற பகுதியைப் பாருங்க. Cricket, football ரெண்டுலயும் Bala, Chitra. இது overlapping sets.",
+     "read": "Top diagram: the shaded part. Bala and Chitra are in both, so these sets overlap.",
+     "pause": "long"
+    },
+    {
+     "id": "p16",
+     "spoken": "கீழ ரெண்டு circle-ம் தனித்தனியா இருக்கு. Anu, Esha ஒரு பக்கம், Farid, Gita இன்னொரு பக்கம். Common-ஆ யாரும் இல்ல.",
+     "read": "Below, the circles stand apart: nobody is in both groups.",
+     "pause": "long"
+    },
+    {
+     "id": "p17",
+     "spoken": "அது disjoint sets: சேராம தனியா இருக்கிறது.",
+     "read": "These are disjoint sets: not joined.",
+     "pause": "long"
+    }
+   ]
+  }
+ ]
+}

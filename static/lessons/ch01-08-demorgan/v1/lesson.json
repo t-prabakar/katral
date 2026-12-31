@@ -1,0 +1,227 @@
+{
+	"id": "ch01-08-demorgan",
+	"version": 1,
+	"title": "1.8 De Morgan's laws",
+	"voice": {
+		"provider": "sarvam",
+		"speaker": "default",
+		"pace": 0.9
+	},
+	"cards": [
+		{
+			"id": "c1",
+			"title": "Complement of a union",
+			"blocks": [
+				{
+					"id": "c1-b1",
+					"type": "equation",
+					"latex": "(A \\cup B)' = A' \\cap B'",
+					"alt": "The complement of A union B equals A complement intersection B complement.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mrow><msup><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></msup><mo>=</mo><msup><mi>A</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-lrg-pad\">′</mo></msup><mo>∩</mo><msup><mi>B</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-med-pad\">′</mo></msup></mrow></math>"
+				},
+				{
+					"id": "c1-b2",
+					"type": "venn",
+					"sets": 2,
+					"shade": [
+						"u"
+					],
+					"alt": "Only the region outside both circles is shaded"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p1",
+					"spoken": "Union-ஓட complement எடுத்தா, அது complements-ஓட intersection.",
+					"read": "The complement of a union is the intersection of the complements.",
+					"pause": "long",
+					"audio": "audio/p1-c25c7c2a.m4a"
+				},
+				{
+					"id": "p2",
+					"spoken": "Screen-ல: A union B, முழுசுக்கும் complement, equal to, A complement intersection B complement.",
+					"read": "(A union B) complement = A complement intersection B complement.",
+					"pause": "long",
+					"audio": "audio/p2-4763baf2.m4a"
+				},
+				{
+					"id": "p3",
+					"spoken": "A-லயும் இல்ல, B-லயும் இல்ல. அந்த பகுதி.",
+					"read": "It is the region in neither A nor B.",
+					"pause": "long",
+					"audio": "audio/p3-ff8d9f11.m4a"
+				},
+				{
+					"id": "p4",
+					"spoken": "Diagram-ல shade பண்ணியிருக்கிறது, ரெண்டு circle-க்கும் வெளிய இருக்கிற பகுதி.",
+					"read": "The shaded part is outside both circles.",
+					"pause": "long",
+					"audio": "audio/p4-f2e27fb1.m4a"
+				}
+			]
+		},
+		{
+			"id": "c2",
+			"title": "Complement of an intersection",
+			"blocks": [
+				{
+					"id": "c2-b1",
+					"type": "equation",
+					"latex": "(A \\cap B)' = A' \\cup B'",
+					"alt": "The complement of A intersection B equals A complement union B complement.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mrow><msup><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></msup><mo>=</mo><msup><mi>A</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-lrg-pad\">′</mo></msup><mo>∪</mo><msup><mi>B</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-med-pad\">′</mo></msup></mrow></math>"
+				},
+				{
+					"id": "c2-b2",
+					"type": "venn",
+					"sets": 2,
+					"shade": [
+						"a",
+						"b",
+						"u"
+					],
+					"alt": "Everything except the overlap is shaded"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p5",
+					"spoken": "Intersection-ஓட complement எடுத்தா, அது complements-ஓட union.",
+					"read": "The complement of an intersection is the union of the complements.",
+					"pause": "long",
+					"audio": "audio/p5-8269754f.m4a"
+				},
+				{
+					"id": "p6",
+					"spoken": "Screen-ல: A intersection B-ஓட complement, equal to, A complement union B complement.",
+					"read": "(A intersection B) complement = A complement union B complement.",
+					"pause": "long",
+					"audio": "audio/p6-58032fc1.m4a"
+				},
+				{
+					"id": "p7",
+					"spoken": "Common பகுதியை தவிர மத்த எல்லாம்.",
+					"read": "It is everything except the common part.",
+					"pause": "long",
+					"audio": "audio/p7-053ff34b.m4a"
+				},
+				{
+					"id": "p8",
+					"spoken": "Shade பண்ணியிருக்கிறதைப் பாருங்க: நடுப் பகுதி மட்டும் வெள்ளையா இருக்கு.",
+					"read": "Look at the shading: only the middle is left blank.",
+					"pause": "long",
+					"audio": "audio/p8-b96f2d6c.m4a"
+				}
+			]
+		},
+		{
+			"id": "c3",
+			"title": "Check with numbers",
+			"blocks": [
+				{
+					"id": "c3-b1",
+					"type": "equation",
+					"latex": "\\begin{gathered} U = \\{1, \\ldots, 8\\} \\\\ A = \\{1, 2, 3, 4\\},\\ B = \\{3, 4, 5\\} \\end{gathered}",
+					"alt": "U is 1 to 8. A is 1, 2, 3, 4. B is 3, 4, 5.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mtable displaystyle=\"true\" class=\"tml-jot\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>U</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mi>…</mi><mo separator=\"true\">,</mo><mn>8</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>A</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>4</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow><mo separator=\"true\">,</mo><mtext> </mtext><mi>B</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>4</mn><mo separator=\"true\">,</mo><mn>5</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></mtd></mtr></mtable></math>"
+				},
+				{
+					"id": "c3-b2",
+					"type": "equation",
+					"latex": "\\begin{gathered} (A \\cup B)' = \\{6, 7, 8\\} \\\\ A' = \\{5, 6, 7, 8\\},\\ B' = \\{1, 2, 6, 7, 8\\} \\\\ A' \\cap B' = \\{6, 7, 8\\} \\end{gathered}",
+					"alt": "The complement of A union B is 6, 7, 8. A complement intersection B complement is also 6, 7, 8.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mtable displaystyle=\"true\" class=\"tml-jot\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><msup><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></msup><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>6</mn><mo separator=\"true\">,</mo><mn>7</mn><mo separator=\"true\">,</mo><mn>8</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><msup><mi>A</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-lrg-pad\">′</mo></msup><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>5</mn><mo separator=\"true\">,</mo><mn>6</mn><mo separator=\"true\">,</mo><mn>7</mn><mo separator=\"true\">,</mo><mn>8</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow><mo separator=\"true\">,</mo><mtext> </mtext><msup><mi>B</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-med-pad\">′</mo></msup><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>6</mn><mo separator=\"true\">,</mo><mn>7</mn><mo separator=\"true\">,</mo><mn>8</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><msup><mi>A</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-lrg-pad\">′</mo></msup><mo>∩</mo><msup><mi>B</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-med-pad\">′</mo></msup><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mn>6</mn><mo separator=\"true\">,</mo><mn>7</mn><mo separator=\"true\">,</mo><mn>8</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></mtd></mtr></mtable></math>"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p9",
+					"spoken": "U-ல ஒண்ணுல இருந்து எட்டு வரை. A-ல one, two, three, four. B-ல three, four, five.",
+					"read": "U is 1 to 8. A = {1, 2, 3, 4}. B = {3, 4, 5}.",
+					"pause": "long",
+					"audio": "audio/p9-8eca3122.m4a"
+				},
+				{
+					"id": "p10",
+					"spoken": "A union B-ல இல்லாதது six, seven, eight.",
+					"read": "Outside A union B: 6, 7, 8.",
+					"pause": "long",
+					"audio": "audio/p10-1eaa0c3b.m4a"
+				},
+				{
+					"id": "p11",
+					"spoken": "A complement-க்கும் B complement-க்கும் common-உம் six, seven, eight. ரெண்டும் சமம்.",
+					"read": "A' and B' also share exactly 6, 7, 8. The two sides are equal.",
+					"pause": "long",
+					"audio": "audio/p11-0aaa6338.m4a"
+				},
+				{
+					"id": "p12",
+					"spoken": "A complement, five, six, seven, eight. B complement, one, two, six, seven, eight.",
+					"read": "A' = {5,6,7,8}. B' = {1,2,6,7,8}.",
+					"pause": "long",
+					"audio": "audio/p12-749b842f.m4a"
+				}
+			]
+		},
+		{
+			"id": "c4",
+			"title": "For set difference",
+			"blocks": [
+				{
+					"id": "c4-b1",
+					"type": "equation",
+					"latex": "\\begin{gathered} A - (B \\cup C) = (A - B) \\cap (A - C) \\\\ A - (B \\cap C) = (A - B) \\cup (A - C) \\end{gathered}",
+					"alt": "A minus B union C equals A minus B intersection A minus C. A minus B intersection C equals A minus B union A minus C.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mtable displaystyle=\"true\" class=\"tml-jot\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>A</mi><mo>−</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>B</mi><mo>∪</mo><mi>C</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>−</mo><mi>B</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>∩</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>−</mo><mi>C</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>A</mi><mo>−</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>B</mi><mo>∩</mo><mi>C</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>−</mo><mi>B</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>∪</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>−</mo><mi>C</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd></mtr></mtable></math>"
+				},
+				{
+					"id": "c4-b2",
+					"type": "venn",
+					"sets": 3,
+					"shade": [
+						"a"
+					],
+					"alt": "The part of A outside both B and C"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p13",
+					"spoken": "Difference-க்கும் De Morgan laws இருக்கு.",
+					"read": "De Morgan's laws also work for set difference.",
+					"pause": "long",
+					"audio": "audio/p13-af98c995.m4a"
+				},
+				{
+					"id": "p14",
+					"spoken": "Screen-ல முதல் line: A minus, B union C, equal to, A minus B, intersection, A minus C.",
+					"read": "A - (B union C) = (A - B) intersection (A - C).",
+					"pause": "long",
+					"audio": "audio/p14-27a10f0a.m4a"
+				},
+				{
+					"id": "p15",
+					"spoken": "Bracket-ஐ பிரிக்கும்போது, union intersection-ஆ மாறும். Intersection union-ஆ மாறும்.",
+					"read": "When the bracket is opened, union becomes intersection and intersection becomes union.",
+					"pause": "long",
+					"audio": "audio/p15-0a4396f2.m4a"
+				},
+				{
+					"id": "p16",
+					"spoken": "ரெண்டாவது line: A minus, B intersection C, equal to, A minus B, union, A minus C.",
+					"read": "A - (B intersection C) = (A - B) union (A - C).",
+					"pause": "long",
+					"audio": "audio/p16-200c741b.m4a"
+				},
+				{
+					"id": "p17",
+					"spoken": "Shade பண்ணியிருக்கிற பகுதி, முதல் line-க்கு: B-யும் C-யும் தொடாத A.",
+					"read": "The shading shows the first line: A outside both B and C.",
+					"pause": "long",
+					"audio": "audio/p17-25bcd240.m4a"
+				}
+			]
+		}
+	]
+}

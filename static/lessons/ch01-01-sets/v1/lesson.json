@@ -1,0 +1,210 @@
+{
+	"id": "ch01-01-sets",
+	"version": 1,
+	"title": "1.1 What is a set?",
+	"voice": {
+		"provider": "sarvam",
+		"speaker": "default",
+		"pace": 0.9
+	},
+	"cards": [
+		{
+			"id": "c1",
+			"title": "Which list can we trust?",
+			"blocks": [
+				{
+					"id": "c1-b1",
+					"type": "table",
+					"head": [
+						"List",
+						"Do we all agree?"
+					],
+					"rows": [
+						[
+							"Who played cricket?",
+							"Yes: a set"
+						],
+						[
+							"Who plays well?",
+							"No: not a set"
+						]
+					]
+				}
+			],
+			"phrases": [
+				{
+					"id": "p1",
+					"spoken": "நம்ம class-ஓட sports teacher-க்கு சில list வேணும்.",
+					"read": "Our sports teacher wants some lists.",
+					"pause": "long",
+					"audio": "audio/p1-f9baa99f.m4a"
+				},
+				{
+					"id": "p2",
+					"spoken": "Cricket யார் விளையாடினாங்க? எல்லாரும் அதே நாலு பேரைத் தான் சொல்லுவாங்க.",
+					"read": "Who played cricket? Everyone names the same four.",
+					"pause": "long",
+					"audio": "audio/p2-ece49eae.m4a"
+				},
+				{
+					"id": "p3",
+					"spoken": "யார் நல்லா விளையாடுறாங்க? ஒவ்வொருத்தரும் வேற வேற பேர் சொல்லுவாங்க.",
+					"read": "Who plays well? Everyone says something different.",
+					"pause": "long",
+					"audio": "audio/p3-d57aa2fd.m4a"
+				},
+				{
+					"id": "p4",
+					"spoken": "ஒரு collection-ல என்ன இருக்குன்னு எல்லாரும் ஒத்துக்கிட்டா, அது well-defined. அது தான் set.",
+					"read": "When we all agree what is inside, it is well-defined, and that is a set.",
+					"pause": "long",
+					"audio": "audio/p4-241f7319.m4a"
+				}
+			]
+		},
+		{
+			"id": "c2",
+			"title": "Elements",
+			"blocks": [
+				{
+					"id": "c2-b1",
+					"type": "equation",
+					"latex": "\\begin{array}{c} A = \\{\\text{Anu, Bala, Chitra, Esha}\\} \\\\ \\text{Anu} \\in A \\\\ \\text{Farid} \\notin A \\end{array}",
+					"alt": "A is Anu, Bala, Chitra, Esha. Anu belongs to A. Farid does not belong to A.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mtable><mtr><mtd style=\"padding-left:0pt;padding-right:0pt;\"><mrow><mi>A</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mtext>Anu, Bala, Chitra, Esha</mtext><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0pt;padding-right:0pt;\"><mrow><mtext>Anu</mtext><mo>∈</mo><mi>A</mi></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0pt;padding-right:0pt;\"><mrow><mtext>Farid</mtext><mo>∉</mo><mi>A</mi></mrow></mtd></mtr></mtable></math>"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p5",
+					"spoken": "A அப்படிங்கிற set-ல cricket விளையாடின நாலு பேர்: Anu, Bala, Chitra, Esha.",
+					"read": "Set A holds the four cricket players: Anu, Bala, Chitra, Esha.",
+					"pause": "long",
+					"audio": "audio/p5-05e18fea.m4a"
+				},
+				{
+					"id": "p6",
+					"spoken": "Set-க்குள்ள இருக்கிற ஒவ்வொருத்தரையும் element-ன்னு சொல்லுவோம்.",
+					"read": "Each one inside is called an element.",
+					"pause": "long",
+					"audio": "audio/p6-2937a5e7.m4a"
+				},
+				{
+					"id": "p7",
+					"spoken": "Anu உள்ள இருக்காங்க. அதனால Anu belongs to A.",
+					"read": "Anu is inside, so Anu belongs to A.",
+					"pause": "long",
+					"audio": "audio/p7-c3b01173.m4a"
+				},
+				{
+					"id": "p8",
+					"spoken": "Farid cricket விளையாடல. அதனால Farid does not belong to A.",
+					"read": "Farid did not play cricket, so Farid does not belong to A.",
+					"pause": "long",
+					"audio": "audio/p8-f4c1b1f8.m4a"
+				}
+			]
+		},
+		{
+			"id": "c3",
+			"title": "Three ways to write it",
+			"blocks": [
+				{
+					"id": "c3-b1",
+					"type": "table",
+					"head": [
+						"Way",
+						"Set A"
+					],
+					"rows": [
+						[
+							"Words",
+							"Students who played cricket"
+						],
+						[
+							"Rule",
+							"{x : x played cricket}"
+						],
+						[
+							"List",
+							"{Anu, Bala, Chitra, Esha}"
+						]
+					]
+				}
+			],
+			"phrases": [
+				{
+					"id": "p9",
+					"spoken": "ஒரே set-ஐ மூணு விதமா எழுதலாம்.",
+					"read": "The same set can be written in three ways.",
+					"pause": "long",
+					"audio": "audio/p9-86af1889.m4a"
+				},
+				{
+					"id": "p10",
+					"spoken": "வார்த்தைகள்ல: cricket விளையாடின students. இது descriptive form.",
+					"read": "In words: the students who played cricket. This is descriptive form.",
+					"pause": "long",
+					"audio": "audio/p10-f4ca5f93.m4a"
+				},
+				{
+					"id": "p11",
+					"spoken": "Rule-ஆ: set of x, such that x cricket விளையாடினவங்க. இது set builder form.",
+					"read": "As a rule: all x such that x played cricket. This is set builder form.",
+					"pause": "long",
+					"audio": "audio/p11-b589ed5a.m4a"
+				},
+				{
+					"id": "p12",
+					"spoken": "பேர்களை list பண்ணினா: Anu, Bala, Chitra, Esha. இது roster form. மூணும் ஒரே set தான்.",
+					"read": "List the names: roster form. All three are the same set.",
+					"pause": "long",
+					"audio": "audio/p12-8cb0b669.m4a"
+				}
+			]
+		},
+		{
+			"id": "c4",
+			"title": "Once is enough",
+			"blocks": [
+				{
+					"id": "c4-b1",
+					"type": "equation",
+					"latex": "\\{\\text{Anu, Bala}\\} = \\{\\text{Bala, Anu}\\}",
+					"alt": "The set Anu, Bala equals the set Bala, Anu.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mrow><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mtext>Anu, Bala</mtext><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mtext>Bala, Anu</mtext><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></math>"
+				},
+				{
+					"id": "c4-b2",
+					"type": "equation",
+					"latex": "\\text{BANANA} \\rightarrow \\{B, A, N\\}",
+					"alt": "The letters of BANANA give the set B, A, N.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mrow><mtext>BANANA</mtext><mo stretchy=\"false\">→</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">{</mo><mi>B</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>N</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">}</mo></mrow></mrow></math>"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p13",
+					"spoken": "Set ஒரே ஒரு கேள்விக்கு தான் பதில் சொல்லும்: உள்ள இருக்கா, இல்லையா?",
+					"read": "A set answers only one question: is it inside?",
+					"pause": "long",
+					"audio": "audio/p13-f6006ea1.m4a"
+				},
+				{
+					"id": "p14",
+					"spoken": "அதனால ஒரு பேரை ஒரு தடவை தான் எழுதணும். Order மாறினாலும் அதே set. Anu, Bala-வும், Bala, Anu-வும் ஒண்ணு தான்.",
+					"read": "So we write a name once, and order does not matter.",
+					"pause": "long",
+					"audio": "audio/p14-511a1fc8.m4a"
+				},
+				{
+					"id": "p15",
+					"spoken": "BANANA-ல ஆறு letters. ஆனா வித்தியாசமானது மூணு தான்: B, A, N.",
+					"read": "BANANA has six letters but only three different ones: B, A, N.",
+					"pause": "long",
+					"audio": "audio/p15-fc20e071.m4a"
+				}
+			]
+		}
+	]
+}

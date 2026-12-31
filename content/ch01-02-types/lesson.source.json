@@ -1,0 +1,164 @@
+{
+ "id": "ch01-02-types",
+ "version": 1,
+ "title": "1.2 Types of sets",
+ "voice": {
+  "provider": "sarvam",
+  "speaker": "default",
+  "pace": 0.9
+ },
+ "cards": [
+  {
+   "id": "c1",
+   "title": "Empty and singleton",
+   "blocks": [
+    {
+     "id": "c1-b1",
+     "type": "equation",
+     "latex": "\\text{Played chess} = \\{\\ \\}",
+     "alt": "The set of students who played chess is empty."
+    },
+    {
+     "id": "c1-b2",
+     "type": "equation",
+     "latex": "\\text{Played all three} = \\{\\text{Chitra}\\}",
+     "alt": "The set of students who played all three is Chitra."
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "spoken": "நம்ம class-ல chess யாருமே விளையாடல. அந்த set-ல ஒண்ணுமே இல்ல.",
+     "read": "Nobody in our class played chess, so that set has nothing inside.",
+     "pause": "long"
+    },
+    {
+     "id": "p2",
+     "spoken": "காலியா இருக்கிற பெட்டி மாதிரி. அதனால அது empty set.",
+     "read": "Like an empty box: it is the empty set.",
+     "pause": "long"
+    },
+    {
+     "id": "p3",
+     "spoken": "Cricket, football, hockey மூணும் விளையாடினது Chitra மட்டும்.",
+     "read": "Only Chitra played cricket, football and hockey.",
+     "pause": "long"
+    },
+    {
+     "id": "p4",
+     "spoken": "Single அப்படின்னா ஒண்ணே ஒண்ணு. ஒரு element மட்டும் இருக்கிற set, singleton set.",
+     "read": "Single means just one. A set with one element is a singleton set.",
+     "pause": "long"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Finite and infinite",
+   "blocks": [
+    {
+     "id": "c2-b1",
+     "type": "table",
+     "head": [
+      "Set",
+      "Can we finish counting?"
+     ],
+     "rows": [
+      [
+       "Students in our class",
+       "Yes: finite"
+      ],
+      [
+       "{1, 2, 3, ...}",
+       "No: infinite"
+      ]
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p5",
+     "spoken": "நம்ம class-ல எத்தனை பேர்னு எண்ணி முடிக்கலாம். அதுக்கு ஒரு முடிவு இருக்கு. அது finite set.",
+     "read": "We can finish counting our class. It has an end: a finite set.",
+     "pause": "long"
+    },
+    {
+     "id": "p6",
+     "spoken": "ஒண்ணு, ரெண்டு, மூணுன்னு numbers எண்ணிக்கிட்டே போனா, முடியவே முடியாது. அது infinite set.",
+     "read": "Counting numbers never end: an infinite set.",
+     "pause": "long"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "How many",
+   "blocks": [
+    {
+     "id": "c3-b1",
+     "type": "equation",
+     "latex": "A = \\{\\text{Anu, Bala, Chitra, Esha}\\}",
+     "alt": "A is Anu, Bala, Chitra, Esha."
+    },
+    {
+     "id": "c3-b2",
+     "type": "equation",
+     "latex": "n(A) = 4",
+     "alt": "n of A equals 4."
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p7",
+     "spoken": "Cardinal number அப்படின்னா, set-ல எத்தனை elements இருக்கு, அவ்வளவு தான்.",
+     "read": "Cardinal number just means how many elements.",
+     "pause": "long"
+    },
+    {
+     "id": "p8",
+     "spoken": "Cricket set A-ல Anu, Bala, Chitra, Esha, நாலு பேர். அதனால n of A, equal to, நாலு.",
+     "read": "Cricket set A has four students, so n of A equals 4.",
+     "pause": "long"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "Equal or equivalent?",
+   "blocks": [
+    {
+     "id": "c4-b1",
+     "type": "equation",
+     "latex": "\\{\\text{Anu, Bala}\\} = \\{\\text{Bala, Anu}\\}",
+     "alt": "The set Anu, Bala equals the set Bala, Anu."
+    },
+    {
+     "id": "c4-b2",
+     "type": "equation",
+     "latex": "\\{\\text{Anu, Bala}\\} \\approx \\{\\text{Farid, Gita}\\}",
+     "alt": "The set Anu, Bala is equivalent to the set Farid, Gita."
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p9",
+     "spoken": "ரெண்டு set-லயும் அதே students இருந்தா, equal sets. Anu, Bala-வும், Bala, Anu-வும் equal.",
+     "read": "The same students make equal sets.",
+     "pause": "long"
+    },
+    {
+     "id": "p10",
+     "spoken": "Students வேற, ஆனா எண்ணிக்கை மட்டும் ஒண்ணுன்னா, equivalent sets.",
+     "read": "Different students but the same count: equivalent sets.",
+     "pause": "long"
+    },
+    {
+     "id": "p11",
+     "spoken": "Anu, Bala-வும், Farid, Gita-வும்: ரெண்டு, ரெண்டு. அதனால equivalent.",
+     "read": "Two and two, so they are equivalent.",
+     "pause": "long"
+    }
+   ]
+  }
+ ]
+}

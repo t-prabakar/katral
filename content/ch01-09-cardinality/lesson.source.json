@@ -1,0 +1,370 @@
+{
+ "id": "ch01-09-cardinality",
+ "version": 1,
+ "title": "1.9 Counting with sets",
+ "voice": {
+  "provider": "sarvam",
+  "speaker": "default",
+  "pace": 0.9
+ },
+ "cards": [
+  {
+   "id": "c1",
+   "title": "Who played?",
+   "blocks": [
+    {
+     "id": "c1-b1",
+     "type": "table",
+     "head": [
+      "Match",
+      "Players from our class",
+      "Count"
+     ],
+     "rows": [
+      [
+       "Cricket",
+       "Anu, Bala, Chitra, Esha",
+       "4"
+      ],
+      [
+       "Football",
+       "Bala, Chitra, Deepa",
+       "3"
+      ],
+      [
+       "Hockey",
+       "Chitra, Deepa, Esha, Farid, Gita",
+       "5"
+      ]
+     ]
+    },
+    {
+     "id": "c1-b2",
+     "type": "venn",
+     "sets": 3,
+     "shade": [
+      "ab",
+      "ac",
+      "bc",
+      "abc"
+     ],
+     "alt": "All the players in three circles. Names in the shaded parts played in more than one match",
+     "values": {
+      "a": "Anu",
+      "ab": "Bala",
+      "abc": "Chitra",
+      "bc": "Deepa",
+      "ac": "Esha",
+      "c": "Farid\nGita"
+     },
+     "names": {
+      "a": "Cricket",
+      "b": "Football",
+      "c": "Hockey"
+     }
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "spoken": "நம்ம class-ல match விளையாடின ஒவ்வொருத்தருக்கும் ஒரு participation certificate. எத்தனை certificates வேணும்?",
+     "read": "Everyone in our class who played gets a participation certificate. How many certificates do we need?",
+     "pause": "long"
+    },
+    {
+     "id": "p2",
+     "spoken": "ஒவ்வொரு team-லயும் பதினோரு பேர். ஆனா இங்க நம்ம class-ல இருந்து விளையாடினவங்க மட்டும் தான் இருக்காங்க.",
+     "read": "Each team has eleven players, but this shows only the ones from our class.",
+     "pause": "long"
+    },
+    {
+     "id": "p3",
+     "spoken": "Table-ஐ பாருங்க: cricket-ல நாலு பேர், football-ல மூணு பேர், hockey-ல அஞ்சு பேர்.",
+     "read": "Look at the table: 4 in cricket, 3 in football, 5 in hockey.",
+     "pause": "long"
+    },
+    {
+     "id": "p4",
+     "spoken": "சில பேர் ஒண்ணுக்கு மேல match விளையாடியிருக்காங்க. Diagram-ல shade பண்ணியிருக்கிற பகுதி அவங்க தான். அது தான் intersection.",
+     "read": "Some played more than one match. They are in the shaded parts: the intersections.",
+     "pause": "long"
+    },
+    {
+     "id": "p5",
+     "spoken": "ஆனா ஒருத்தருக்கு ஒரே ஒரு certificate. அதனால ஒவ்வொருத்தரையும் ஒரு தடவை தான் எண்ணணும்.",
+     "read": "But each student gets only one certificate, so we must count each student exactly once.",
+     "pause": "long"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Each match is a set",
+   "blocks": [
+    {
+     "id": "c2-b1",
+     "type": "equation",
+     "latex": "\\begin{array}{c} \\text{Cricket: Anu, Bala, Chitra, Esha} \\\\ n(A) = 4 \\end{array}",
+     "alt": "Cricket: Anu, Bala, Chitra, Esha. n of A equals 4."
+    },
+    {
+     "id": "c2-b2",
+     "type": "equation",
+     "latex": "\\begin{array}{c} \\text{Football: Bala, Chitra, Deepa} \\\\ n(B) = 3 \\end{array}",
+     "alt": "Football: Bala, Chitra, Deepa. n of B equals 3."
+    },
+    {
+     "id": "c2-b3",
+     "type": "equation",
+     "latex": "\\begin{array}{c} \\text{Hockey: Chitra, Deepa, Esha, Farid, Gita} \\\\ n(C) = 5 \\end{array}",
+     "alt": "Hockey: Chitra, Deepa, Esha, Farid, Gita. n of C equals 5."
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p6",
+     "spoken": "ஒவ்வொரு match-ம் ஒரு set. Cricket-ஐ A-ன்னு வெச்சுக்கலாம். அதுல நாலு பேர், அதனால n of A, நாலு.",
+     "read": "Each match is a set. Call cricket A: four students, so n(A) is 4.",
+     "pause": "long"
+    },
+    {
+     "id": "p7",
+     "spoken": "Football B. அதுல மூணு பேர், அதனால n of B, மூணு.",
+     "read": "Football is B: three students, so n(B) is 3.",
+     "pause": "long"
+    },
+    {
+     "id": "p8",
+     "spoken": "Hockey C. அதுல அஞ்சு பேர், அதனால n of C, அஞ்சு.",
+     "read": "Hockey is C: five students, so n(C) is 5.",
+     "pause": "long"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "Two matches",
+   "blocks": [
+    {
+     "id": "c3-b1",
+     "type": "venn",
+     "sets": 2,
+     "shade": [],
+     "alt": "Cricket and Football. Anu and Esha only cricket, Bala and Chitra in both, Deepa only football",
+     "values": {
+      "a": "Anu\nEsha",
+      "ab": "Bala\nChitra",
+      "b": "Deepa"
+     },
+     "names": {
+      "a": "Cricket",
+      "b": "Football"
+     }
+    },
+    {
+     "id": "c3-b2",
+     "type": "equation",
+     "latex": "4 + 3 = 7 \\;?",
+     "alt": "4 plus 3 equals 7?"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p9",
+     "spoken": "இப்ப football-ஐயும் சேர்ப்போம். அதுல மூணு students.",
+     "read": "Now add football, with three students.",
+     "pause": "long"
+    },
+    {
+     "id": "p10",
+     "spoken": "நாலும் மூணும் ஏழு. ஆனா பேர்களைப் பாருங்க: Anu, Bala, Chitra, Esha, Deepa. அஞ்சு students தான்.",
+     "read": "Four plus three is seven. But look at the names: only five students.",
+     "pause": "long"
+    },
+    {
+     "id": "p11",
+     "spoken": "அப்போ ஏழு தப்பு. இதை சரி பண்ண, ஒரு rule வேணும்.",
+     "read": "So seven is wrong. We need a rule to fix it.",
+     "pause": "long"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "The rule for two sets",
+   "blocks": [
+    {
+     "id": "c4-b1",
+     "type": "equation",
+     "latex": "\\begin{array}{l} n(A \\cup B) \\\\ = n(A) + n(B) - n(A \\cap B) \\end{array}",
+     "alt": "n of A union B equals n of A plus n of B minus n of A intersection B."
+    },
+    {
+     "id": "c4-b2",
+     "type": "equation",
+     "latex": "\\begin{array}{l} = 4 + 3 - 2 \\\\ = 5 \\end{array}",
+     "alt": "n of A union B equals 4 plus 3 minus 2, which is 5."
+    },
+    {
+     "id": "c4-b3",
+     "type": "text",
+     "text": "A = Cricket, B = Football"
+    },
+    {
+     "id": "c4-b4",
+     "type": "venn",
+     "sets": 2,
+     "shade": [
+      "ab"
+     ],
+     "alt": "The shared part is shaded: Bala and Chitra",
+     "values": {
+      "a": "Anu\nEsha",
+      "ab": "Bala\nChitra",
+      "b": "Deepa"
+     },
+     "names": {
+      "a": "Cricket",
+      "b": "Football"
+     }
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p12",
+     "spoken": "Screen-ல முதல்ல formula: n of A union B, equal to, n of A, plus n of B, minus n of A intersection B. A cricket, B football.",
+     "read": "First the formula: n(A union B) = n(A) + n(B) minus n(A intersection B). A is cricket, B is football.",
+     "pause": "long"
+    },
+    {
+     "id": "p13",
+     "spoken": "ஏன் கழிக்கணும்? Shade பண்ணியிருக்கிற பகுதியைப் பாருங்க. Bala-வும் Chitra-வும் ரெண்டு list-லயும் இருக்காங்க.",
+     "read": "Why subtract? Look at the shaded part. Bala and Chitra are on both lists.",
+     "pause": "long"
+    },
+    {
+     "id": "p14",
+     "spoken": "ரெண்டு list-லயும் இருக்கிற students தான் intersection.",
+     "read": "Students who are on both lists are the intersection.",
+     "pause": "long"
+    },
+    {
+     "id": "p15",
+     "spoken": "அவங்களை ரெண்டு தடவை எண்ணிட்டோம். ஆனா ஒவ்வொருத்தருக்கும் ஒரே ஒரு certificate.",
+     "read": "We counted these two twice, but each gets only one certificate.",
+     "pause": "long"
+    },
+    {
+     "id": "p16",
+     "spoken": "இப்ப numbers: நாலு, plus மூணு, minus ரெண்டு. அஞ்சு certificates.",
+     "read": "Now the numbers: 4 plus 3 minus 2. Five certificates.",
+     "pause": "long"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": "The rule for three sets",
+   "blocks": [
+    {
+     "id": "c5-b1",
+     "type": "equation",
+     "latex": "\\begin{array}{l} n(A \\cup B \\cup C) \\\\ = n(A) + n(B) + n(C) \\\\ - n(A \\cap B) - n(B \\cap C) - n(A \\cap C) \\\\ + n(A \\cap B \\cap C) \\end{array}",
+     "alt": "n of A union B union C equals the three counts, minus each pair, plus all three."
+    },
+    {
+     "id": "c5-b2",
+     "type": "equation",
+     "latex": "\\begin{array}{l} = 4 + 3 + 5 \\\\ - 2 - 2 - 2 \\\\ + 1 \\\\ = 7 \\end{array}",
+     "alt": "n of A union B union C equals 4 plus 3 plus 5, minus 2, 2 and 2, plus 1, which is 7."
+    },
+    {
+     "id": "c5-b3",
+     "type": "text",
+     "text": "A = Cricket, B = Football, C = Hockey"
+    },
+    {
+     "id": "c5-b4",
+     "type": "venn",
+     "sets": 3,
+     "shade": [
+      "ab",
+      "ac",
+      "bc",
+      "abc"
+     ],
+     "alt": "Every student written once in their region. The shared parts are shaded",
+     "values": {
+      "a": "Anu",
+      "ab": "Bala",
+      "abc": "Chitra",
+      "bc": "Deepa",
+      "ac": "Esha",
+      "c": "Farid\nGita"
+     },
+     "names": {
+      "a": "Cricket",
+      "b": "Football",
+      "c": "Hockey"
+     }
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p17",
+     "spoken": "மூணு matches-க்கும் formula: n of A, plus n of B, plus n of C. அப்புறம் ஒவ்வொரு pair-ஐயும் கழிக்கணும். கடைசியா, மூணுக்கும் common-ஆ இருக்கிறதை கூட்டணும்.",
+     "read": "The formula for three matches: add the three, take away each pair, then add what is common to all three.",
+     "pause": "long"
+    },
+    {
+     "id": "p18",
+     "spoken": "முதல்ல கூட்டுவோம்: நாலு, மூணு, அஞ்சு. பன்னிரண்டு. இது ரொம்ப அதிகம்.",
+     "read": "First add: 4, 3 and 5 make 12. That is too many.",
+     "pause": "long"
+    },
+    {
+     "id": "p19",
+     "spoken": "ஏன்னா, Bala, Deepa, Esha ரெண்டு matches விளையாடினாங்க, ரெண்டு தடவை எண்ணிட்டோம். Chitra மூணுலயும் இருக்காங்க, மூணு தடவை எண்ணிட்டோம்.",
+     "read": "Bala, Deepa and Esha played two matches and were counted twice. Chitra played all three and was counted three times.",
+     "pause": "long"
+    },
+    {
+     "id": "p20",
+     "spoken": "அதனால pairs-ஐ கழிக்கிறோம். Cricket, football: Bala, Chitra. Football, hockey: Chitra, Deepa. Cricket, hockey: Chitra, Esha.",
+     "read": "So take away the pairs. Cricket and football: Bala, Chitra. Football and hockey: Chitra, Deepa. Cricket and hockey: Chitra, Esha.",
+     "pause": "long"
+    },
+    {
+     "id": "p21",
+     "spoken": "பன்னிரண்டு minus ரெண்டு, minus ரெண்டு, minus ரெண்டு, ஆறு.",
+     "read": "Twelve minus 2, 2 and 2 is 6.",
+     "pause": "long"
+    },
+    {
+     "id": "p22",
+     "spoken": "இப்ப Chitra-வை பாருங்க. மூணு தடவை எண்ணினோம். ஆனா மூணு pair-லயும் இருந்ததால, மூணு தடவை கழிச்சிட்டோம்.",
+     "read": "Now look at Chitra: counted three times, but taken away three times, once with each pair.",
+     "pause": "long"
+    },
+    {
+     "id": "p23",
+     "spoken": "அது ஒரு தடவை அதிகமா கழிச்சது. Chitra-க்கு certificate-ஏ இல்லாம போச்சு!",
+     "read": "That is one time too many: Chitra is left with no certificate!",
+     "pause": "long"
+    },
+    {
+     "id": "p24",
+     "spoken": "அதனால Chitra-வை ஒரு தடவை திரும்ப சேர்க்கணும்: ஆறும் ஒண்ணும், ஏழு. அது தான் formula-ல கடைசி plus.",
+     "read": "So add Chitra back once: 6 plus 1 is 7. That is the last plus in the formula.",
+     "pause": "long"
+    },
+    {
+     "id": "p25",
+     "spoken": "Diagram-ல பேர்களை எண்ணிப் பாருங்க: ஏழு பேர். ஏழு certificates.",
+     "read": "Count the names in the diagram: seven students, seven certificates.",
+     "pause": "long"
+    }
+   ]
+  }
+ ]
+}
