@@ -31,4 +31,4 @@ App name (Prabu, 2026-12-30): Katral.
 - Later: teachers build their own courses with the same authoring tool. Keep board, class and syllabus as data.
 
 ## Commits (agreed by Prabu 2026-12-30; overrides the workspace "only when asked" rule for this repo's branches)
-Agents may commit and push to their own feature branches. Never merge, push to main, or release without Prabu.
+Agents may commit, push and merge to main without asking until Katral goes live with a real student (Prabu, 2026-12-30); guardrails get added then. Releases to production still need Prabu.
