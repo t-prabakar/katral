@@ -9,6 +9,8 @@ export type Block = {
 	head?: string[];
 	rows?: string[][];
 	sets?: 1 | 2 | 3;
+	/** Two sets with nothing in common, drawn without overlapping. */
+	apart?: boolean;
 	shade?: string[];
 	names?: Record<string, string>;
 	values?: Record<string, string>;
