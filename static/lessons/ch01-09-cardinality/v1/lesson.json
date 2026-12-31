@@ -10,78 +10,188 @@
 	"cards": [
 		{
 			"id": "c1",
-			"title": "Who is counted twice?",
+			"title": "One game",
 			"blocks": [
 				{
 					"id": "c1-b1",
 					"type": "venn",
-					"sets": 2,
-					"shade": [
-						"ab"
-					],
-					"alt": "Anu and Bala play only cricket, Chitra plays both, David plays only football",
+					"sets": 1,
+					"shade": [],
+					"alt": "One set, Cricket, with Anu, Bala, Chitra and Esha",
 					"values": {
-						"a": "Anu, Bala",
-						"ab": "Chitra",
-						"b": "David"
+						"a": "Anu, Bala\nChitra, Esha"
 					},
 					"names": {
-						"a": "Cricket",
-						"b": "Football"
+						"a": "Cricket"
 					}
+				},
+				{
+					"id": "c1-b2",
+					"type": "equation",
+					"latex": "n(\\text{Cricket}) = 4",
+					"alt": "n of Cricket equals 4",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mrow><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mtext>Cricket</mtext><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>=</mo><mn>4</mn></mrow></math>"
 				}
 			],
 			"phrases": [
 				{
 					"id": "p1",
-					"spoken": "Cricket விளையாடுறவங்க மூணு பேர்: Anu, Bala, Chitra.",
-					"read": "Three play cricket: Anu, Bala, Chitra.",
+					"spoken": "School-ல, விளையாடுற ஒவ்வொரு student-க்கும் ஒரு medal குடுக்கப் போறாங்க. எத்தனை medals வேணும்?",
+					"read": "The school is giving one medal to every student who plays a game. How many medals do we need?",
 					"pause": "long",
-					"audio": "audio/p1-b620dbc6.m4a"
+					"audio": "audio/p1-08cc0839.m4a"
 				},
 				{
 					"id": "p2",
-					"spoken": "Football விளையாடுறவங்க ரெண்டு பேர்: Chitra, David.",
-					"read": "Two play football: Chitra, David.",
+					"spoken": "Cricket ஒரு set. அதுல நாலு students: Anu, Bala, Chitra, Esha. அதனால நாலு medals.",
+					"read": "Cricket is a set with four students: Anu, Bala, Chitra, Esha. So we need four medals.",
 					"pause": "long",
-					"audio": "audio/p2-3604dd40.m4a"
+					"audio": "audio/p2-a82bcc9b.m4a"
 				},
 				{
 					"id": "p3",
-					"spoken": "மூணும் ரெண்டும் கூட்டினா அஞ்சு. ஆனா பேர்களை எண்ணிப் பாருங்க, நாலு பேர் தான்.",
-					"read": "3 and 2 make 5. But count the names: only 4 people.",
+					"spoken": "இதை n of Cricket equal to four-ன்னு எழுதுவோம்.",
+					"read": "We write this as n of Cricket equals 4.",
 					"pause": "long",
-					"audio": "audio/p3-7503a2a3.m4a"
-				},
-				{
-					"id": "p4",
-					"spoken": "ஏன்? Shade பண்ணியிருக்கிற பகுதியைப் பாருங்க. Chitra ரெண்டு விளையாட்டும் விளையாடுறாங்க.",
-					"read": "Why? Look at the shaded part. Chitra plays both games.",
-					"pause": "long",
-					"audio": "audio/p4-9a710ef4.m4a"
-				},
-				{
-					"id": "p5",
-					"spoken": "அதனால Chitra-வை ரெண்டு தடவை எண்ணிட்டோம். ஒரு தடவை கழிச்சா சரியாயிடும்.",
-					"read": "So we counted Chitra twice. Take one away and it is right.",
-					"pause": "long",
-					"audio": "audio/p5-6b2acd68.m4a"
-				},
-				{
-					"id": "p6",
-					"spoken": "அஞ்சுல ஒண்ணு போனா, நாலு.",
-					"read": "5 take away 1 is 4.",
-					"pause": "long",
-					"audio": "audio/p6-f3f63dab.m4a"
+					"audio": "audio/p3-03eb57fa.m4a"
 				}
 			]
 		},
 		{
 			"id": "c2",
-			"title": "The rule for two sets",
+			"title": "Two games",
 			"blocks": [
 				{
 					"id": "c2-b1",
+					"type": "venn",
+					"sets": 2,
+					"shade": [],
+					"alt": "Cricket and Football. Anu and Esha only cricket, Bala and Chitra in both, Deepa only football",
+					"values": {
+						"a": "Anu\nEsha",
+						"ab": "Bala\nChitra",
+						"b": "Deepa"
+					},
+					"names": {
+						"a": "Cricket",
+						"b": "Football"
+					}
+				},
+				{
+					"id": "c2-b2",
+					"type": "equation",
+					"latex": "4 + 3 = 7 \\;?",
+					"alt": "4 plus 3 equals 7?",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mrow><mn>4</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>7</mn><mspace width=\"0.2778em\"></mspace><mo form=\"postfix\" stretchy=\"false\">?</mo></mrow></math>"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p4",
+					"spoken": "இப்ப football-ஐயும் சேர்ப்போம். அதுல மூணு students.",
+					"read": "Now add football, with three students.",
+					"pause": "long",
+					"audio": "audio/p4-a411152a.m4a"
+				},
+				{
+					"id": "p5",
+					"spoken": "நாலும் மூணும் ஏழு. ஆனா பேர்களைப் பாருங்க: Anu, Bala, Chitra, Esha, Deepa. அஞ்சு students தான்.",
+					"read": "Four plus three is seven. But look at the names: only five students.",
+					"pause": "long",
+					"audio": "audio/p5-1296c185.m4a"
+				}
+			]
+		},
+		{
+			"id": "c3",
+			"title": "Intersection",
+			"blocks": [
+				{
+					"id": "c3-b1",
+					"type": "venn",
+					"sets": 2,
+					"shade": [
+						"ab"
+					],
+					"alt": "The shared part is shaded: Bala and Chitra",
+					"values": {
+						"a": "Anu\nEsha",
+						"ab": "Bala\nChitra",
+						"b": "Deepa"
+					},
+					"names": {
+						"a": "Cricket",
+						"b": "Football"
+					}
+				},
+				{
+					"id": "c3-b2",
+					"type": "equation",
+					"latex": "7 - 2 = 5",
+					"alt": "7 minus 2 equals 5",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mrow><mn>7</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>5</mn></mrow></math>"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p6",
+					"spoken": "ஏன்? Shade பண்ணியிருக்கிற பகுதியைப் பாருங்க. Bala-வும் Chitra-வும் ரெண்டு list-லயும் இருக்காங்க.",
+					"read": "Why? Look at the shaded part. Bala and Chitra are on both lists.",
+					"pause": "long",
+					"audio": "audio/p6-77d3e85f.m4a"
+				},
+				{
+					"id": "p7",
+					"spoken": "ரெண்டு list-லயும் இருக்கிற students தான் intersection.",
+					"read": "Students who are on both lists are called the intersection.",
+					"pause": "long",
+					"audio": "audio/p7-fc325ed8.m4a"
+				},
+				{
+					"id": "p8",
+					"spoken": "அவங்களை ரெண்டு தடவை எண்ணிட்டோம். ஆனா ஒவ்வொருத்தருக்கும் ஒரே ஒரு medal.",
+					"read": "We counted these two twice, but each gets only one medal.",
+					"pause": "long",
+					"audio": "audio/p8-d389cc5f.m4a"
+				},
+				{
+					"id": "p9",
+					"spoken": "அதனால ரெண்டை கழிங்க: ஏழு minus ரெண்டு, அஞ்சு.",
+					"read": "So take away two: seven minus two is five.",
+					"pause": "long",
+					"audio": "audio/p9-458699be.m4a"
+				}
+			]
+		},
+		{
+			"id": "c4",
+			"title": "The rule for two sets",
+			"blocks": [
+				{
+					"id": "c4-b1",
+					"type": "venn",
+					"sets": 2,
+					"shade": [
+						"ab"
+					],
+					"alt": "The same two sets",
+					"values": {
+						"a": "Anu\nEsha",
+						"ab": "Bala\nChitra",
+						"b": "Deepa"
+					},
+					"names": {
+						"a": "Cricket",
+						"b": "Football"
+					}
+				},
+				{
+					"id": "c4-b2",
+					"type": "text",
+					"text": "Add the two games, then take away those counted twice."
+				},
+				{
+					"id": "c4-b3",
 					"type": "equation",
 					"latex": "\\begin{aligned} n(A \\cup B) &= n(A) + n(B) \\\\ &\\quad - n(A \\cap B) \\end{aligned}",
 					"alt": "n of A union B equals n of A plus n of B minus n of A intersection B.",
@@ -90,50 +200,38 @@
 			],
 			"phrases": [
 				{
-					"id": "p7",
-					"spoken": "இதையே set மொழில எழுதலாம். n of A அப்படின்னா, A-ல எத்தனை பேர்.",
-					"read": "We can write this with sets. n(A) means how many are in A.",
+					"id": "p10",
+					"spoken": "ரெண்டு games-ஐயும் கூட்டுங்க, அப்புறம் ரெண்டு தடவை எண்ணினவங்களை கழிங்க.",
+					"read": "Add the two games, then take away the students counted twice.",
 					"pause": "long",
-					"audio": "audio/p7-d2102b09.m4a"
+					"audio": "audio/p10-44345c03.m4a"
 				},
 				{
-					"id": "p8",
-					"spoken": "Screen-ல பாருங்க: n of A union B, equal to, n of A, plus n of B, minus n of A intersection B.",
-					"read": "n(A union B) = n(A) + n(B) minus n(A intersection B).",
+					"id": "p11",
+					"spoken": "A cricket, B football. Screen-ல: n of A union B, equal to, n of A, plus n of B, minus n of A intersection B.",
+					"read": "A is cricket, B is football: n(A union B) = n(A) + n(B) minus n(A intersection B).",
 					"pause": "long",
-					"audio": "audio/p8-5a4aa6e5.m4a"
-				},
-				{
-					"id": "p9",
-					"spoken": "கூட்டுங்க, அப்புறம் ரெண்டு தடவை எண்ணினவங்களை ஒரு தடவை கழிங்க. அவ்வளவு தான்.",
-					"read": "Add, then take away once those counted twice. That is all.",
-					"pause": "long",
-					"audio": "audio/p9-085db4d7.m4a"
+					"audio": "audio/p11-76e9459a.m4a"
 				}
 			]
 		},
 		{
-			"id": "c3",
-			"title": "Three games: add everyone",
+			"id": "c5",
+			"title": "Three games",
 			"blocks": [
 				{
-					"id": "c3-b1",
+					"id": "c5-b1",
 					"type": "venn",
 					"sets": 3,
-					"shade": [
-						"ab",
-						"bc",
-						"ac",
-						"abc"
-					],
-					"alt": "Each region shows how many times its students were counted: 1, 2 or 3",
+					"shade": [],
+					"alt": "Numbers show how many times each region is counted",
 					"values": {
 						"a": "1",
 						"b": "1",
 						"c": "1",
 						"ab": "2",
-						"bc": "2",
 						"ac": "2",
+						"bc": "2",
 						"abc": "3"
 					},
 					"names": {
@@ -141,65 +239,75 @@
 						"b": "Football",
 						"c": "Chess"
 					}
+				},
+				{
+					"id": "c5-b2",
+					"type": "equation",
+					"latex": "4 + 3 + 5 = 12",
+					"alt": "4 plus 3 plus 5 equals 12",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mrow><mn>4</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>12</mn></mrow></math>"
 				}
 			],
 			"phrases": [
 				{
-					"id": "p10",
-					"spoken": "இப்ப மூணாவதா chess சேர்ப்போம். Diagram-ல இருக்கிற number, அந்த பகுதில இருக்கிறவங்களை எத்தனை தடவை எண்ணினோம்னு சொல்லுது.",
-					"read": "Now add chess. Each number shows how many times that region has been counted.",
-					"pause": "long",
-					"audio": "audio/p10-a84f2a42.m4a"
-				},
-				{
-					"id": "p11",
-					"spoken": "மூணு விளையாட்டோட எண்ணிக்கையையும் கூட்டினா, ஒரே ஒரு விளையாட்டு விளையாடுறவங்க, ஒரு தடவை.",
-					"read": "When we add all three games, those with one game are counted once.",
-					"pause": "long",
-					"audio": "audio/p11-6deb50b7.m4a"
-				},
-				{
 					"id": "p12",
-					"spoken": "ரெண்டு விளையாடுறவங்க, ரெண்டு தடவை.",
-					"read": "Those with two games are counted twice.",
+					"spoken": "இப்ப chess-ஐயும் சேர்ப்போம், அஞ்சு students. நாலு, மூணு, அஞ்சு கூட்டினா பன்னிரண்டு.",
+					"read": "Now add chess, with five students. Four plus three plus five is twelve.",
 					"pause": "long",
-					"audio": "audio/p12-e5aae6e7.m4a"
+					"audio": "audio/p12-f4e64241.m4a"
 				},
 				{
 					"id": "p13",
-					"spoken": "நடுவுல, மூணும் விளையாடுறவங்க, மூணு தடவை.",
-					"read": "In the middle, those with all three are counted three times.",
+					"spoken": "இது ரொம்ப அதிகம். யாரை எத்தனை தடவை எண்ணினோம்னு பார்ப்போம். Diagram-ல இருக்கிற number அதைத் தான் சொல்லுது.",
+					"read": "That is too many, so let's see who we repeated. The numbers in the diagram show how many times.",
 					"pause": "long",
-					"audio": "audio/p13-61ed092c.m4a"
+					"audio": "audio/p13-35ab6d6b.m4a"
 				},
 				{
 					"id": "p14",
-					"spoken": "நமக்கு வேண்டியது, எல்லாரையும் ஒரே ஒரு தடவை.",
-					"read": "We want everyone counted exactly once.",
+					"spoken": "Anu, Farid, Gita: ஒரு game தான். ஒரு தடவை எண்ணினோம். சரி.",
+					"read": "Anu, Farid, Gita: one game, counted once. Correct.",
 					"pause": "long",
-					"audio": "audio/p14-0e0c2da4.m4a"
+					"audio": "audio/p14-ee908671.m4a"
+				},
+				{
+					"id": "p15",
+					"spoken": "Bala, Deepa, Esha: ரெண்டு games. ரெண்டு தடவை எண்ணினோம்.",
+					"read": "Bala, Deepa, Esha: two games, counted twice.",
+					"pause": "long",
+					"audio": "audio/p15-a2610800.m4a"
+				},
+				{
+					"id": "p16",
+					"spoken": "Chitra: மூணு games-லயும் இருக்காங்க. மூணு தடவை எண்ணினோம்.",
+					"read": "Chitra: all three games, counted three times.",
+					"pause": "long",
+					"audio": "audio/p16-22a6fd0c.m4a"
 				}
 			]
 		},
 		{
-			"id": "c4",
-			"title": "Take away each pair",
+			"id": "c6",
+			"title": "Take away the shared students",
 			"blocks": [
 				{
-					"id": "c4-b1",
+					"id": "c6-b1",
 					"type": "venn",
 					"sets": 3,
 					"shade": [
+						"ab",
+						"ac",
+						"bc",
 						"abc"
 					],
-					"alt": "After taking away the three pairs every region shows 1, except the middle which shows 0",
+					"alt": "The shared parts are shaded. Every region shows 1 except the middle, which shows 0",
 					"values": {
 						"a": "1",
 						"b": "1",
 						"c": "1",
 						"ab": "1",
-						"bc": "1",
 						"ac": "1",
+						"bc": "1",
 						"abc": "0"
 					},
 					"names": {
@@ -207,59 +315,129 @@
 						"b": "Football",
 						"c": "Chess"
 					}
+				},
+				{
+					"id": "c6-b2",
+					"type": "equation",
+					"latex": "12 - 2 - 2 - 2 = 6",
+					"alt": "12 minus 2 minus 2 minus 2 equals 6",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mrow><mn>12</mn><mo>−</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>6</mn></mrow></math>"
 				}
 			],
 			"phrases": [
 				{
-					"id": "p15",
-					"spoken": "அதனால, ரெண்டு ரெண்டா common-ஆ இருக்கிறதை கழிப்போம்.",
-					"read": "So we take away each pair overlap.",
-					"pause": "long",
-					"audio": "audio/p15-952ef1ad.m4a"
-				},
-				{
-					"id": "p16",
-					"spoken": "இப்ப ரெண்டு விளையாடுறவங்க ஒரு தடவை ஆயிட்டாங்க. சரி.",
-					"read": "Those with two games are now counted once. Good.",
-					"pause": "long",
-					"audio": "audio/p16-6d33a617.m4a"
-				},
-				{
 					"id": "p17",
-					"spoken": "ஆனா shade பண்ணியிருக்கிற நடுப் பகுதியைப் பாருங்க. Zero!",
-					"read": "But look at the shaded middle. It is zero!",
+					"spoken": "Cricket, football ரெண்டுலயும் ரெண்டு பேர்: Bala, Chitra.",
+					"read": "Cricket and football share two: Bala and Chitra.",
 					"pause": "long",
-					"audio": "audio/p17-b288866a.m4a"
+					"audio": "audio/p17-217d781d.m4a"
 				},
 				{
 					"id": "p18",
-					"spoken": "ஏன்னா, அவங்களை மூணு தடவை எண்ணினோம், மூணு pair-லயும் கழிச்சிட்டோம்.",
-					"read": "They were counted 3 times, and removed with all 3 pairs.",
+					"spoken": "Football, chess ரெண்டுலயும் ரெண்டு பேர்: Chitra, Deepa.",
+					"read": "Football and chess share two: Chitra and Deepa.",
 					"pause": "long",
-					"audio": "audio/p18-d7497ebf.m4a"
+					"audio": "audio/p18-23e6faff.m4a"
+				},
+				{
+					"id": "p19",
+					"spoken": "Cricket, chess ரெண்டுலயும் ரெண்டு பேர்: Chitra, Esha.",
+					"read": "Cricket and chess share two: Chitra and Esha.",
+					"pause": "long",
+					"audio": "audio/p19-b3f42ae8.m4a"
+				},
+				{
+					"id": "p20",
+					"spoken": "Shade பண்ணியிருக்கிற பகுதிகளை கழிப்போம்: பன்னிரண்டு minus ரெண்டு, minus ரெண்டு, minus ரெண்டு, ஆறு.",
+					"read": "Take away the shaded overlaps: twelve minus two, two and two is six.",
+					"pause": "long",
+					"audio": "audio/p20-cc4c063a.m4a"
 				}
 			]
 		},
 		{
-			"id": "c5",
-			"title": "Add the middle back",
+			"id": "c7",
+			"title": "Someone is missing",
 			"blocks": [
 				{
-					"id": "c5-b1",
+					"id": "c7-b1",
 					"type": "venn",
 					"sets": 3,
 					"shade": [
 						"abc"
 					],
-					"alt": "Every region now shows 1",
+					"alt": "The middle is shaded and now shows 1",
 					"values": {
 						"a": "1",
 						"b": "1",
 						"c": "1",
 						"ab": "1",
-						"bc": "1",
 						"ac": "1",
+						"bc": "1",
 						"abc": "1"
+					},
+					"names": {
+						"a": "Cricket",
+						"b": "Football",
+						"c": "Chess"
+					}
+				},
+				{
+					"id": "c7-b2",
+					"type": "equation",
+					"latex": "6 + 1 = 7",
+					"alt": "6 plus 1 equals 7",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mrow><mn>6</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>7</mn></mrow></math>"
+				}
+			],
+			"phrases": [
+				{
+					"id": "p21",
+					"spoken": "Bala, Deepa, Esha இப்ப ஒரு தடவை. சரி.",
+					"read": "Bala, Deepa and Esha are now counted once. Good.",
+					"pause": "long",
+					"audio": "audio/p21-6c568d5a.m4a"
+				},
+				{
+					"id": "p22",
+					"spoken": "ஆனா Chitra-வை மூணு தடவை எண்ணி, மூணு தடவை கழிச்சிட்டோம். Chitra-க்கு medal-ஏ இல்ல!",
+					"read": "But Chitra was counted three times and taken away three times, so Chitra gets no medal!",
+					"pause": "long",
+					"audio": "audio/p22-ce6dfb32.m4a"
+				},
+				{
+					"id": "p23",
+					"spoken": "Shade பண்ணியிருக்கிற நடுப் பகுதியைப் பாருங்க. Chitra-வை திரும்ப சேருங்க: ஆறும் ஒண்ணும், ஏழு.",
+					"read": "Look at the shaded middle. Add Chitra back: six plus one is seven.",
+					"pause": "long",
+					"audio": "audio/p23-695c3054.m4a"
+				}
+			]
+		},
+		{
+			"id": "c8",
+			"title": "The rule for three sets",
+			"blocks": [
+				{
+					"id": "c8-b1",
+					"type": "equation",
+					"latex": "\\begin{gathered} n(A \\cup B \\cup C) \\\\[8pt] = n(A) + n(B) + n(C) \\\\ (4 + 3 + 5) \\\\[8pt] - n(A \\cap B) - n(B \\cap C) - n(A \\cap C) \\\\ (-\\,2 - 2 - 2) \\\\[8pt] + n(A \\cap B \\cap C) \\\\ (+\\,1) \\\\[8pt] = 7 \\end{gathered}",
+					"alt": "n of A union B union C equals the three games 4, 3 and 5, minus the three pairs 2, 2 and 2, plus all three 1, which is 7.",
+					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mtable displaystyle=\"true\" class=\"tml-jot\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo>∪</mo><mi>C</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mo>=</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>+</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>B</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>+</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>C</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mn>4</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>5</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mo form=\"prefix\" stretchy=\"false\">−</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>−</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>B</mi><mo>∩</mo><mi>C</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>−</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>∩</mo><mi>C</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mo form=\"prefix\" stretchy=\"false\">−</mo><mspace width=\"0.1667em\"></mspace><mn>2</mn><mo>−</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mo form=\"prefix\" stretchy=\"false\">+</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>∩</mo><mi>C</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mo form=\"prefix\" stretchy=\"false\">+</mo><mspace width=\"0.1667em\"></mspace><mn>1</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mo>=</mo><mn>7</mn></mrow></mtd></mtr></mtable></math>"
+				},
+				{
+					"id": "c8-b2",
+					"type": "venn",
+					"sets": 3,
+					"shade": [],
+					"alt": "Each student written once in their region",
+					"values": {
+						"a": "Anu",
+						"ab": "Bala",
+						"abc": "Chitra",
+						"bc": "Deepa",
+						"ac": "Esha",
+						"c": "Farid\nGita"
 					},
 					"names": {
 						"a": "Cricket",
@@ -270,116 +448,39 @@
 			],
 			"phrases": [
 				{
-					"id": "p19",
-					"spoken": "காணாம போனவங்களை ஒரு தடவை திரும்ப சேர்க்கணும்.",
-					"read": "Add the missing ones back once.",
-					"pause": "long",
-					"audio": "audio/p19-b322454d.m4a"
-				},
-				{
-					"id": "p20",
-					"spoken": "இப்ப எல்லா பகுதிலயும் ஒண்ணு. எல்லாரையும் ஒரு தடவை எண்ணியாச்சு.",
-					"read": "Now every region says 1. Everyone is counted once.",
-					"pause": "long",
-					"audio": "audio/p20-641bf324.m4a"
-				}
-			]
-		},
-		{
-			"id": "c6",
-			"title": "Try it with small numbers",
-			"blocks": [
-				{
-					"id": "c6-b1",
-					"type": "text",
-					"text": "Cricket 5, Football 5, Chess 5\nEach pair 2\nAll three 1"
-				},
-				{
-					"id": "c6-b2",
-					"type": "equation",
-					"latex": "\\begin{gathered} 5 + 5 + 5 = 15 \\\\ 15 - 2 - 2 - 2 = 9 \\\\ 9 + 1 = 10 \\end{gathered}",
-					"alt": "5 plus 5 plus 5 is 15. 15 minus 2, 2 and 2 is 9. 9 plus 1 is 10.",
-					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mtable displaystyle=\"true\" class=\"tml-jot\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mn>5</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>15</mn></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mn>15</mn><mo>−</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>9</mn></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mn>9</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>10</mn></mrow></mtd></mtr></mtable></math>"
-				}
-			],
-			"phrases": [
-				{
-					"id": "p21",
-					"spoken": "ஒவ்வொரு விளையாட்டுலயும் அஞ்சு பேர். எந்த ரெண்டு விளையாட்டை எடுத்தாலும் ரெண்டு பேர் common. மூணும் விளையாடுறவங்க ஒருத்தர்.",
-					"read": "Each game has 5. Any two games share 2. One student plays all three.",
-					"pause": "long",
-					"audio": "audio/p21-dc83c4e3.m4a"
-				},
-				{
-					"id": "p22",
-					"spoken": "முதல்ல கூட்டுங்க: அஞ்சு, அஞ்சு, அஞ்சு, பதினஞ்சு.",
-					"read": "First add: 5, 5, 5 makes 15.",
-					"pause": "long",
-					"audio": "audio/p22-54b8fc98.m4a"
-				},
-				{
-					"id": "p23",
-					"spoken": "அப்புறம் pairs-ஐ கழிங்க: பதிமூணு, பதினொண்ணு, ஒம்போது.",
-					"read": "Then take away the pairs: 13, 11, 9.",
-					"pause": "long",
-					"audio": "audio/p23-eaf51178.m4a"
-				},
-				{
 					"id": "p24",
-					"spoken": "கடைசியா நடுவுல இருக்கிறவரை சேருங்க: பத்து பேர்.",
-					"read": "Last, add the one in the middle: 10 students.",
+					"spoken": "பேர்களை எண்ணிப் பாருங்க: Anu, Bala, Chitra, Deepa, Esha, Farid, Gita. ஏழு.",
+					"read": "Count the names: Anu, Bala, Chitra, Deepa, Esha, Farid, Gita. Seven.",
 					"pause": "long",
-					"audio": "audio/p24-7ecd2830.m4a"
-				}
-			]
-		},
-		{
-			"id": "c7",
-			"title": "The rule for three sets",
-			"blocks": [
-				{
-					"id": "c7-b1",
-					"type": "equation",
-					"latex": "\\begin{gathered} n(A \\cup B \\cup C) = \\\\ n(A) + n(B) + n(C) \\\\ - n(A \\cap B) \\\\ - n(B \\cap C) \\\\ - n(A \\cap C) \\\\ + n(A \\cap B \\cap C) \\end{gathered}",
-					"alt": "n of A union B union C equals the three counts, minus each pair, plus all three.",
-					"mathml": "<math display=\"block\" class=\"tml-display\" style=\"display:block math;\"><mtable displaystyle=\"true\" class=\"tml-jot\"><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo>∪</mo><mi>C</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>=</mo></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>+</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>B</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>+</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>C</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mo form=\"prefix\" stretchy=\"false\">−</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mo form=\"prefix\" stretchy=\"false\">−</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>B</mi><mo>∩</mo><mi>C</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mo form=\"prefix\" stretchy=\"false\">−</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>∩</mo><mi>C</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd></mtr><mtr><mtd style=\"padding-left:0em;padding-right:0em;\"><mrow><mo form=\"prefix\" stretchy=\"false\">+</mo><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>∩</mo><mi>C</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mtd></mtr></mtable></math>"
-				}
-			],
-			"phrases": [
+					"audio": "audio/p24-1e6c3f4c.m4a"
+				},
 				{
 					"id": "p25",
-					"spoken": "இப்ப நீங்க செஞ்சதையே formula-ஆ பார்க்கலாம்.",
-					"read": "Here is what you just did, written as a formula.",
+					"spoken": "A cricket, B football, C chess. முதல்ல: n of A, plus n of B, plus n of C. நாலு, மூணு, அஞ்சு.",
+					"read": "A is cricket, B football, C chess. First add the three games: 4, 3, 5.",
 					"pause": "long",
-					"audio": "audio/p25-bd617f71.m4a"
+					"audio": "audio/p25-fe0aedc6.m4a"
 				},
 				{
 					"id": "p26",
-					"spoken": "n of A union B union C, equal to, n of A, plus n of B, plus n of C.",
-					"read": "n(A union B union C) = n(A) + n(B) + n(C).",
+					"spoken": "அப்புறம்: minus n of A intersection B, minus n of B intersection C, minus n of A intersection C. ரெண்டு, ரெண்டு, ரெண்டு.",
+					"read": "Then take away each pair: 2, 2, 2.",
 					"pause": "long",
-					"audio": "audio/p26-48208028.m4a"
+					"audio": "audio/p26-bb43213c.m4a"
 				},
 				{
 					"id": "p27",
-					"spoken": "Minus n of A intersection B, minus n of B intersection C, minus n of A intersection C.",
-					"read": "Minus each of the three pair overlaps.",
+					"spoken": "கடைசியா: plus n of A intersection B intersection C. ஒண்ணு. Answer ஏழு.",
+					"read": "Last, add back those in all three: 1. The answer is 7.",
 					"pause": "long",
-					"audio": "audio/p27-12fe6cd2.m4a"
+					"audio": "audio/p27-a0c7e305.m4a"
 				},
 				{
 					"id": "p28",
-					"spoken": "Plus n of A intersection B intersection C.",
-					"read": "Plus the part in all three.",
+					"spoken": "ரெண்டு sets-க்கு செஞ்சதே தான், ஒரு step அதிகம்.",
+					"read": "It is the same idea as for two sets, with one more step.",
 					"pause": "long",
-					"audio": "audio/p28-a9439eb8.m4a"
-				},
-				{
-					"id": "p29",
-					"spoken": "மனப்பாடம் பண்ண வேண்டாம். கூட்டுங்க, pairs-ஐ கழிங்க, நடுவை திரும்ப சேருங்க.",
-					"read": "No need to memorise: add, take away the pairs, put the middle back.",
-					"pause": "long",
-					"audio": "audio/p29-5f9907e8.m4a"
+					"audio": "audio/p28-27f84e50.m4a"
 				}
 			]
 		}

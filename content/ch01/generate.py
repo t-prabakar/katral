@@ -207,60 +207,62 @@ lesson('ch01-08-demorgan', "1.8 De Morgan's laws",
     ('Difference-க்கும் De Morgan laws இருக்கு.', "De Morgan's laws also work for set difference.", 'long'),
     ('Bracket-ஐ பிரிக்கும்போது, union intersection-ஆ மாறும். Intersection union-ஆ மாறும்.', 'When the bracket is opened, union becomes intersection and intersection becomes union.', 'long')))
 
-# who plays what: two games first, then three
-cricket, football = {'Anu', 'Bala', 'Chitra'}, {'Chitra', 'David'}
-assert len(cricket) == 3 and len(football) == 2 and len(cricket | football) == 4 == 3 + 2 - len(cricket & football)
-# one, two or three games: how many students in each region
-parts = {'a': 2, 'b': 2, 'c': 2, 'ab': 1, 'bc': 1, 'ac': 1, 'abc': 1}
-size = lambda keys: sum(v for k, v in parts.items() if all(x in k for x in keys))
-assert [size('a'), size('b'), size('c')] == [5, 5, 5] and [size('ab'), size('bc'), size('ac')] == [2, 2, 2]
-assert size('abc') == 1 and sum(parts.values()) == 10 == 5 + 5 + 5 - 2 - 2 - 2 + 1
-# how many times each region has been counted at each step
-first = {k: len(k) for k in parts}
-after_pairs = {k: first[k] - sum(set(pair) <= set(k) for pair in ('ab', 'bc', 'ac')) for k in parts}
-assert after_pairs == {**{k: 1 for k in parts}, 'abc': 0}
+# 1.9, the story Prabu approved on 2026-12-30: medals, one game, then two, then three
+cricket = {'Anu', 'Bala', 'Chitra', 'Esha'}
+football = {'Bala', 'Chitra', 'Deepa'}
+chess = {'Chitra', 'Deepa', 'Esha', 'Farid', 'Gita'}
+everyone = cricket | football | chess
+assert [len(cricket), len(football), len(chess), len(everyone)] == [4, 3, 5, 7]
+assert cricket | football == {'Anu', 'Bala', 'Chitra', 'Esha', 'Deepa'} and cricket & football == {'Bala', 'Chitra'}
+assert football & chess == {'Chitra', 'Deepa'} and cricket & chess == {'Chitra', 'Esha'} and cricket & football & chess == {'Chitra'}
+assert 4 + 3 + 5 == 12 and 12 - 2 - 2 - 2 == 6 and 6 + 1 == len(everyone)
 GAMES = {'a': 'Cricket', 'b': 'Football', 'c': 'Chess'}
-def counted(alt, values, shade): return V(alt, sets=3, shade=shade, names=GAMES, values={k: str(v) for k, v in values.items()})
+times = {s: sum(s in g for g in (cricket, football, chess)) for s in everyone}
+assert [sorted(s for s in everyone if times[s] == n) for n in (1, 2, 3)] == [['Anu', 'Farid', 'Gita'], ['Bala', 'Deepa', 'Esha'], ['Chitra']]
+def games(alt, values, shade=()): return V(alt, sets=3, shade=shade, names=GAMES, values=values)
+def nums(middle): return {**{k: '1' for k in ('a', 'b', 'c', 'ab', 'ac', 'bc')}, 'abc': middle}
+two = {'a': 'Anu\nEsha', 'ab': 'Bala\nChitra', 'b': 'Deepa'}
+NAMES3 = {'a': 'Anu', 'ab': 'Bala', 'abc': 'Chitra', 'bc': 'Deepa', 'ac': 'Esha', 'c': 'Farid\nGita'}
 
 lesson('ch01-09-cardinality', '1.9 Counting with sets',
-  C('Who is counted twice?', [V('Anu and Bala play only cricket, Chitra plays both, David plays only football', shade=['ab'], names={'a': 'Cricket', 'b': 'Football'}, values={'a': 'Anu, Bala', 'ab': 'Chitra', 'b': 'David'})],
-    ('Cricket விளையாடுறவங்க மூணு பேர்: Anu, Bala, Chitra.', 'Three play cricket: Anu, Bala, Chitra.'),
-    ('Football விளையாடுறவங்க ரெண்டு பேர்: Chitra, David.', 'Two play football: Chitra, David.'),
-    ('மூணும் ரெண்டும் கூட்டினா அஞ்சு. ஆனா பேர்களை எண்ணிப் பாருங்க, நாலு பேர் தான்.', '3 and 2 make 5. But count the names: only 4 people.'),
-    ('ஏன்? Shade பண்ணியிருக்கிற பகுதியைப் பாருங்க. Chitra ரெண்டு விளையாட்டும் விளையாடுறாங்க.', 'Why? Look at the shaded part. Chitra plays both games.'),
-    ('அதனால Chitra-வை ரெண்டு தடவை எண்ணிட்டோம். ஒரு தடவை கழிச்சா சரியாயிடும்.', 'So we counted Chitra twice. Take one away and it is right.'),
-    ('அஞ்சுல ஒண்ணு போனா, நாலு.', '5 take away 1 is 4.')),
-  C('The rule for two sets', [E(r'\begin{aligned} n(A \cup B) &= n(A) + n(B) \\ &\quad - n(A \cap B) \end{aligned}', 'n of A union B equals n of A plus n of B minus n of A intersection B.')],
-    ('இதையே set மொழில எழுதலாம். n of A அப்படின்னா, A-ல எத்தனை பேர்.', 'We can write this with sets. n(A) means how many are in A.'),
-    ('Screen-ல பாருங்க: n of A union B, equal to, n of A, plus n of B, minus n of A intersection B.', 'n(A union B) = n(A) + n(B) minus n(A intersection B).'),
-    ('கூட்டுங்க, அப்புறம் ரெண்டு தடவை எண்ணினவங்களை ஒரு தடவை கழிங்க. அவ்வளவு தான்.', 'Add, then take away once those counted twice. That is all.')),
-  C('Three games: add everyone', [counted('Each region shows how many times its students were counted: 1, 2 or 3', first, ['ab', 'bc', 'ac', 'abc'])],
-    ('இப்ப மூணாவதா chess சேர்ப்போம். Diagram-ல இருக்கிற number, அந்த பகுதில இருக்கிறவங்களை எத்தனை தடவை எண்ணினோம்னு சொல்லுது.', 'Now add chess. Each number shows how many times that region has been counted.'),
-    ('மூணு விளையாட்டோட எண்ணிக்கையையும் கூட்டினா, ஒரே ஒரு விளையாட்டு விளையாடுறவங்க, ஒரு தடவை.', 'When we add all three games, those with one game are counted once.'),
-    ('ரெண்டு விளையாடுறவங்க, ரெண்டு தடவை.', 'Those with two games are counted twice.'),
-    ('நடுவுல, மூணும் விளையாடுறவங்க, மூணு தடவை.', 'In the middle, those with all three are counted three times.'),
-    ('நமக்கு வேண்டியது, எல்லாரையும் ஒரே ஒரு தடவை.', 'We want everyone counted exactly once.')),
-  C('Take away each pair', [counted('After taking away the three pairs every region shows 1, except the middle which shows 0', after_pairs, ['abc'])],
-    ('அதனால, ரெண்டு ரெண்டா common-ஆ இருக்கிறதை கழிப்போம்.', 'So we take away each pair overlap.'),
-    ('இப்ப ரெண்டு விளையாடுறவங்க ஒரு தடவை ஆயிட்டாங்க. சரி.', 'Those with two games are now counted once. Good.'),
-    ('ஆனா shade பண்ணியிருக்கிற நடுப் பகுதியைப் பாருங்க. Zero!', 'But look at the shaded middle. It is zero!'),
-    ('ஏன்னா, அவங்களை மூணு தடவை எண்ணினோம், மூணு pair-லயும் கழிச்சிட்டோம்.', 'They were counted 3 times, and removed with all 3 pairs.')),
-  C('Add the middle back', [counted('Every region now shows 1', {k: 1 for k in parts}, ['abc'])],
-    ('காணாம போனவங்களை ஒரு தடவை திரும்ப சேர்க்கணும்.', 'Add the missing ones back once.'),
-    ('இப்ப எல்லா பகுதிலயும் ஒண்ணு. எல்லாரையும் ஒரு தடவை எண்ணியாச்சு.', 'Now every region says 1. Everyone is counted once.')),
-  C('Try it with small numbers', [T('Cricket 5, Football 5, Chess 5\nEach pair 2\nAll three 1'), E(r'\begin{gathered} 5 + 5 + 5 = 15 \\ 15 - 2 - 2 - 2 = 9 \\ 9 + 1 = 10 \end{gathered}', '5 plus 5 plus 5 is 15. 15 minus 2, 2 and 2 is 9. 9 plus 1 is 10.')],
-    ('ஒவ்வொரு விளையாட்டுலயும் அஞ்சு பேர். எந்த ரெண்டு விளையாட்டை எடுத்தாலும் ரெண்டு பேர் common. மூணும் விளையாடுறவங்க ஒருத்தர்.', 'Each game has 5. Any two games share 2. One student plays all three.'),
-    ('முதல்ல கூட்டுங்க: அஞ்சு, அஞ்சு, அஞ்சு, பதினஞ்சு.', 'First add: 5, 5, 5 makes 15.'),
-    ('அப்புறம் pairs-ஐ கழிங்க: பதிமூணு, பதினொண்ணு, ஒம்போது.', 'Then take away the pairs: 13, 11, 9.'),
-    ('கடைசியா நடுவுல இருக்கிறவரை சேருங்க: பத்து பேர்.', 'Last, add the one in the middle: 10 students.')),
-  C('The rule for three sets', [E(r'\begin{gathered} n(A \cup B \cup C) = \\ n(A) + n(B) + n(C) \\ - n(A \cap B) \\ - n(B \cap C) \\ - n(A \cap C) \\ + n(A \cap B \cap C) \end{gathered}', 'n of A union B union C equals the three counts, minus each pair, plus all three.')],
-    ('இப்ப நீங்க செஞ்சதையே formula-ஆ பார்க்கலாம்.', 'Here is what you just did, written as a formula.'),
-    ('n of A union B union C, equal to, n of A, plus n of B, plus n of C.', 'n(A union B union C) = n(A) + n(B) + n(C).'),
-    ('Minus n of A intersection B, minus n of B intersection C, minus n of A intersection C.', 'Minus each of the three pair overlaps.'),
-    ('Plus n of A intersection B intersection C.', 'Plus the part in all three.'),
-    ('மனப்பாடம் பண்ண வேண்டாம். கூட்டுங்க, pairs-ஐ கழிங்க, நடுவை திரும்ப சேருங்க.', 'No need to memorise: add, take away the pairs, put the middle back.')))
+  C('One game', [V('One set, Cricket, with Anu, Bala, Chitra and Esha', sets=1, names={'a': 'Cricket'}, values={'a': 'Anu, Bala\nChitra, Esha'}), E(r'n(\text{Cricket}) = 4', 'n of Cricket equals 4')],
+    ('School-ல, விளையாடுற ஒவ்வொரு student-க்கும் ஒரு medal குடுக்கப் போறாங்க. எத்தனை medals வேணும்?', 'The school is giving one medal to every student who plays a game. How many medals do we need?'),
+    ('Cricket ஒரு set. அதுல நாலு students: Anu, Bala, Chitra, Esha. அதனால நாலு medals.', 'Cricket is a set with four students: Anu, Bala, Chitra, Esha. So we need four medals.'),
+    ('இதை n of Cricket equal to four-ன்னு எழுதுவோம்.', 'We write this as n of Cricket equals 4.')),
+  C('Two games', [V('Cricket and Football. Anu and Esha only cricket, Bala and Chitra in both, Deepa only football', names={'a': 'Cricket', 'b': 'Football'}, values=two), E(r'4 + 3 = 7 \;?', '4 plus 3 equals 7?')],
+    ('இப்ப football-ஐயும் சேர்ப்போம். அதுல மூணு students.', 'Now add football, with three students.'),
+    ('நாலும் மூணும் ஏழு. ஆனா பேர்களைப் பாருங்க: Anu, Bala, Chitra, Esha, Deepa. அஞ்சு students தான்.', 'Four plus three is seven. But look at the names: only five students.')),
+  C('Intersection', [V('The shared part is shaded: Bala and Chitra', shade=['ab'], names={'a': 'Cricket', 'b': 'Football'}, values=two), E(r'7 - 2 = 5', '7 minus 2 equals 5')],
+    ('ஏன்? Shade பண்ணியிருக்கிற பகுதியைப் பாருங்க. Bala-வும் Chitra-வும் ரெண்டு list-லயும் இருக்காங்க.', 'Why? Look at the shaded part. Bala and Chitra are on both lists.'),
+    ('ரெண்டு list-லயும் இருக்கிற students தான் intersection.', 'Students who are on both lists are called the intersection.'),
+    ('அவங்களை ரெண்டு தடவை எண்ணிட்டோம். ஆனா ஒவ்வொருத்தருக்கும் ஒரே ஒரு medal.', 'We counted these two twice, but each gets only one medal.'),
+    ('அதனால ரெண்டை கழிங்க: ஏழு minus ரெண்டு, அஞ்சு.', 'So take away two: seven minus two is five.')),
+  C('The rule for two sets', [V('The same two sets', shade=['ab'], names={'a': 'Cricket', 'b': 'Football'}, values=two), T('Add the two games, then take away those counted twice.'), E(r'\begin{aligned} n(A \cup B) &= n(A) + n(B) \\ &\quad - n(A \cap B) \end{aligned}', 'n of A union B equals n of A plus n of B minus n of A intersection B.')],
+    ('ரெண்டு games-ஐயும் கூட்டுங்க, அப்புறம் ரெண்டு தடவை எண்ணினவங்களை கழிங்க.', 'Add the two games, then take away the students counted twice.'),
+    ('A cricket, B football. Screen-ல: n of A union B, equal to, n of A, plus n of B, minus n of A intersection B.', 'A is cricket, B is football: n(A union B) = n(A) + n(B) minus n(A intersection B).')),
+  C('Three games', [games('Numbers show how many times each region is counted', {'a': '1', 'b': '1', 'c': '1', 'ab': '2', 'ac': '2', 'bc': '2', 'abc': '3'}), E(r'4 + 3 + 5 = 12', '4 plus 3 plus 5 equals 12')],
+    ('இப்ப chess-ஐயும் சேர்ப்போம், அஞ்சு students. நாலு, மூணு, அஞ்சு கூட்டினா பன்னிரண்டு.', 'Now add chess, with five students. Four plus three plus five is twelve.'),
+    ('இது ரொம்ப அதிகம். யாரை எத்தனை தடவை எண்ணினோம்னு பார்ப்போம். Diagram-ல இருக்கிற number அதைத் தான் சொல்லுது.', "That is too many, so let's see who we repeated. The numbers in the diagram show how many times."),
+    ('Anu, Farid, Gita: ஒரு game தான். ஒரு தடவை எண்ணினோம். சரி.', 'Anu, Farid, Gita: one game, counted once. Correct.'),
+    ('Bala, Deepa, Esha: ரெண்டு games. ரெண்டு தடவை எண்ணினோம்.', 'Bala, Deepa, Esha: two games, counted twice.'),
+    ('Chitra: மூணு games-லயும் இருக்காங்க. மூணு தடவை எண்ணினோம்.', 'Chitra: all three games, counted three times.')),
+  C('Take away the shared students', [games('The shared parts are shaded. Every region shows 1 except the middle, which shows 0', nums('0'), ['ab', 'ac', 'bc', 'abc']), E(r'12 - 2 - 2 - 2 = 6', '12 minus 2 minus 2 minus 2 equals 6')],
+    ('Cricket, football ரெண்டுலயும் ரெண்டு பேர்: Bala, Chitra.', 'Cricket and football share two: Bala and Chitra.'),
+    ('Football, chess ரெண்டுலயும் ரெண்டு பேர்: Chitra, Deepa.', 'Football and chess share two: Chitra and Deepa.'),
+    ('Cricket, chess ரெண்டுலயும் ரெண்டு பேர்: Chitra, Esha.', 'Cricket and chess share two: Chitra and Esha.'),
+    ('Shade பண்ணியிருக்கிற பகுதிகளை கழிப்போம்: பன்னிரண்டு minus ரெண்டு, minus ரெண்டு, minus ரெண்டு, ஆறு.', 'Take away the shaded overlaps: twelve minus two, two and two is six.')),
+  C('Someone is missing', [games('The middle is shaded and now shows 1', nums('1'), ['abc']), E(r'6 + 1 = 7', '6 plus 1 equals 7')],
+    ('Bala, Deepa, Esha இப்ப ஒரு தடவை. சரி.', 'Bala, Deepa and Esha are now counted once. Good.'),
+    ('ஆனா Chitra-வை மூணு தடவை எண்ணி, மூணு தடவை கழிச்சிட்டோம். Chitra-க்கு medal-ஏ இல்ல!', 'But Chitra was counted three times and taken away three times, so Chitra gets no medal!'),
+    ('Shade பண்ணியிருக்கிற நடுப் பகுதியைப் பாருங்க. Chitra-வை திரும்ப சேருங்க: ஆறும் ஒண்ணும், ஏழு.', 'Look at the shaded middle. Add Chitra back: six plus one is seven.')),
+  C('The rule for three sets', [E(r'\begin{gathered} n(A \cup B \cup C) \\[8pt] = n(A) + n(B) + n(C) \\ (4 + 3 + 5) \\[8pt] - n(A \cap B) - n(B \cap C) - n(A \cap C) \\ (-\,2 - 2 - 2) \\[8pt] + n(A \cap B \cap C) \\ (+\,1) \\[8pt] = 7 \end{gathered}', 'n of A union B union C equals the three games 4, 3 and 5, minus the three pairs 2, 2 and 2, plus all three 1, which is 7.'), games('Each student written once in their region', NAMES3)],
+    ('பேர்களை எண்ணிப் பாருங்க: Anu, Bala, Chitra, Deepa, Esha, Farid, Gita. ஏழு.', 'Count the names: Anu, Bala, Chitra, Deepa, Esha, Farid, Gita. Seven.'),
+    ('A cricket, B football, C chess. முதல்ல: n of A, plus n of B, plus n of C. நாலு, மூணு, அஞ்சு.', 'A is cricket, B football, C chess. First add the three games: 4, 3, 5.'),
+    ('அப்புறம்: minus n of A intersection B, minus n of B intersection C, minus n of A intersection C. ரெண்டு, ரெண்டு, ரெண்டு.', 'Then take away each pair: 2, 2, 2.'),
+    ('கடைசியா: plus n of A intersection B intersection C. ஒண்ணு. Answer ஏழு.', 'Last, add back those in all three: 1. The answer is 7.'),
+    ('ரெண்டு sets-க்கு செஞ்சதே தான், ஒரு step அதிகம்.', 'It is the same idea as for two sets, with one more step.')))
 
-
+# the script, for reading and approving before any voice audio is made
 READ = {
  ('ch01-01-sets','Elements'): [(1, 'Screen-ல பாருங்க: set A-ல two, three, five, seven. Three belongs to A. Six does not belong to A.', 'A = {2, 3, 5, 7}. 3 belongs to A. 6 does not belong to A.')],
  ('ch01-01-sets','Three ways to write a set'): [(4, 'Screen-ல: set of x, such that x ஒரு even natural number, பத்தை விட சின்னது. Roster form-ல: two, four, six, eight.', 'x such that x is an even natural number below 10. Roster form: {2, 4, 6, 8}.')],
@@ -325,3 +327,7 @@ for lid, title, cards, variant_of in LESSONS:
     (root / lid).mkdir(exist_ok=True)
     (root / lid / 'lesson.source.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n')
 print(len(LESSONS), 'lessons,', sum(len(c) for _, _, c, _ in LESSONS), 'cards,', sum(len(p[0]) for _, _, c, _ in LESSONS for _, _, ps, why in c for p in [*ps, *why]), 'spoken characters')
+
+nine = next(c for i, _, c, _ in LESSONS if i == 'ch01-09-cardinality')
+(pathlib.Path(__file__).parent / '1.9-script.md').write_text('# 1.9 spoken script\n' + ''.join(
+    f'\n## {n}. {title}\n\n' + ''.join(f'- {p[0]}\n  - {p[1]}\n' for p in phrases) for n, (title, _, phrases, _) in enumerate(nine, 1)))
