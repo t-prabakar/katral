@@ -11,6 +11,11 @@ const block = z
 		const need = b.type === 'equation' ? ['latex', 'alt'] : b.type === 'text' ? ['text'] : b.type === 'venn' ? ['alt'] : [];
 		for (const k of need)
 			if (typeof b[k] !== 'string' || !b[k].trim()) ctx.addIssue({ code: 'custom', message: `block ${b.id}: missing ${k}` });
+		if (b.type === 'table') {
+			const all = [b.head, ...((b.rows as unknown[]) ?? [])] as string[][];
+			if (all.length < 2 || !all.every((r) => Array.isArray(r) && r.length === all[0]?.length))
+				ctx.addIssue({ code: 'custom', message: `block ${b.id}: a table needs a head and rows of equal length` });
+		}
 		if (b.type === 'venn') {
 			const regions = b.sets === 3 ? ['a', 'b', 'c', 'ab', 'ac', 'bc', 'abc', 'u'] : b.sets === 1 ? ['a', 'u'] : ['a', 'b', 'ab', 'u'];
 			const used = [...((b.shade as string[]) ?? []), ...Object.keys((b.values as object) ?? {})];

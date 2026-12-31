@@ -6,6 +6,8 @@ export type Block = {
 	mathml?: string;
 	alt?: string;
 	text?: string;
+	head?: string[];
+	rows?: string[][];
 	sets?: 1 | 2 | 3;
 	shade?: string[];
 	names?: Record<string, string>;
