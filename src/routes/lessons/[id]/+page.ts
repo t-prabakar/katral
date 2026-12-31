@@ -12,6 +12,6 @@ export const load = async ({ params, fetch }) => {
 	const chapter = (id: string) => id.split('-')[0];
 	const main = index.filter((l) => !l.variantOf && chapter(l.id) === chapter(entry.id));
 	const next = main[main.findIndex((l) => l.id === (entry.variantOf ?? entry.id)) + 1];
-	const siblings = index.filter((l) => chapter(l.id) === chapter(entry.id));
+	const siblings = index.filter((l) => chapter(l.id) === chapter(entry.id) && !l.sample);
 	return { lesson, base, next, siblings };
 };

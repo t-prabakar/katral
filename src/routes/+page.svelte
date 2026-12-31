@@ -7,7 +7,7 @@
 
 <h1>Katral</h1>
 <ul>
-	{#each data.lessons as l (l.id)}
+	{#each data.lessons.filter((l) => !l.sample) as l (l.id)}
 		<li><a href={resolve('/lessons/[id]', { id: l.id })}>{l.title}</a></li>
 	{/each}
 </ul>

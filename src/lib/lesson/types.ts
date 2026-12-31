@@ -13,4 +13,4 @@ export type Block = {
 };
 export type Card = { id: string; title: string; blocks: Block[]; phrases: Phrase[] };
 export type Lesson = { id: string; version: number; title: string; cards: Card[] };
-export type LessonIndex = { id: string; title: string; version: number; variantOf?: string }[];
+export type LessonIndex = { id: string; title: string; version: number; variantOf?: string; sample?: boolean }[];

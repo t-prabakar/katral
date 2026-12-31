@@ -1,15 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
-type Entry = { id: string; version: number; title: string; variantOf?: string };
+type Entry = { id: string; version: number; title: string; variantOf?: string; sample?: boolean };
 const index = JSON.parse(readFileSync('static/lessons/index.json', 'utf8')) as Entry[];
 
 test('the lesson list shows on a wide window only', async ({ page }) => {
-	await page.goto(`/lessons/${index[0].id}`);
+	await const first = index.find((l) => !l.sample);
+	test.skip(!first, 'only sample lessons');
+	await page.goto(`/lessons/${first!.id}`);
 	const list = page.getByRole('navigation', { name: 'Lessons in this chapter' });
 	await expect(list).toBeHidden();
 	await page.setViewportSize({ width: 1440, height: 900 });
-	await expect(list.locator('[aria-current="page"]')).toHaveText(index[0].title);
+	await expect(list.locator('[aria-current="page"]')).toHaveText(first!.title);
 });
 
 test('on the last card, Next becomes the next lesson', async ({ page }) => {
