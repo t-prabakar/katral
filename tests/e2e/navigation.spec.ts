@@ -5,7 +5,7 @@ type Entry = { id: string; version: number; title: string; variantOf?: string; s
 const index = JSON.parse(readFileSync('static/lessons/index.json', 'utf8')) as Entry[];
 
 test('the lesson list shows on a wide window only', async ({ page }) => {
-	await const first = index.find((l) => !l.sample);
+	const first = index.find((l) => !l.sample);
 	test.skip(!first, 'only sample lessons');
 	await page.goto(`/lessons/${first!.id}`);
 	const list = page.getByRole('navigation', { name: 'Lessons in this chapter' });
