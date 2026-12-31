@@ -39,17 +39,31 @@
 			"phrases": [
 				{
 					"id": "p1",
-					"spoken": "A-ல இருக்கு, ஆனா B-ல இல்ல. அது A difference B.",
-					"read": "In A but not in B: this is A minus B.",
+					"spoken": "ஞாபகம் வெச்சுக்கோங்க: A-ல one, two, three, four. B-ல three, four, five.",
+					"read": "Remember: A = {1, 2, 3, 4} and B = {3, 4, 5}.",
 					"pause": "long",
-					"audio": "audio/p1-25c40f0b.m4a"
+					"audio": "audio/p1-29d5f0f5.m4a"
 				},
 				{
 					"id": "p2",
+					"spoken": "A-ல இருக்கு, ஆனா B-ல இல்ல. அது A difference B.",
+					"read": "In A but not in B: this is A minus B.",
+					"pause": "long",
+					"audio": "audio/p2-25c40f0b.m4a"
+				},
+				{
+					"id": "p3",
 					"spoken": "இங்க one, two.",
 					"read": "Here it is 1 and 2.",
 					"pause": "long",
-					"audio": "audio/p2-514f7fd7.m4a"
+					"audio": "audio/p3-514f7fd7.m4a"
+				},
+				{
+					"id": "p4",
+					"spoken": "Shade பண்ணியிருக்கிற பகுதி, B-ஐ தொடாத A.",
+					"read": "The shaded part is the part of A outside B.",
+					"pause": "long",
+					"audio": "audio/p4-dc4c97fe.m4a"
 				}
 			]
 		},
@@ -76,18 +90,25 @@
 			],
 			"phrases": [
 				{
-					"id": "p3",
+					"id": "p5",
 					"spoken": "B-ல இருக்கு, ஆனா A-ல இல்ல. அது B difference A. இங்க five.",
 					"read": "In B but not in A: B minus A, which is 5.",
 					"pause": "long",
-					"audio": "audio/p3-71da4557.m4a"
+					"audio": "audio/p5-71da4557.m4a"
 				},
 				{
-					"id": "p4",
+					"id": "p6",
+					"spoken": "Shade பண்ணியிருக்கிற பகுதியைப் பாருங்க. A-ஐ தொடாத B.",
+					"read": "Look at the shaded part: B outside A.",
+					"pause": "long",
+					"audio": "audio/p6-d4a5caf5.m4a"
+				},
+				{
+					"id": "p7",
 					"spoken": "A difference B-யும் B difference A-யும் ஒண்ணு இல்ல.",
 					"read": "A minus B and B minus A are not the same.",
 					"pause": "long",
-					"audio": "audio/p4-fa826b0c.m4a"
+					"audio": "audio/p7-fa826b0c.m4a"
 				}
 			]
 		},
@@ -115,18 +136,32 @@
 			],
 			"phrases": [
 				{
-					"id": "p5",
+					"id": "p8",
 					"spoken": "A difference B-யும், B difference A-யும் சேர்த்தா, symmetric difference.",
 					"read": "Joining both differences gives the symmetric difference.",
 					"pause": "long",
-					"audio": "audio/p5-d462ab45.m4a"
+					"audio": "audio/p8-d462ab45.m4a"
 				},
 				{
-					"id": "p6",
+					"id": "p9",
+					"spoken": "Shade பண்ணியிருக்கிறதைப் பாருங்க. ரெண்டு circle-ம், ஆனா நடுப் பகுதி இல்ல.",
+					"read": "Look at the shading: both circles, but not the middle.",
+					"pause": "long",
+					"audio": "audio/p9-04fe10f9.m4a"
+				},
+				{
+					"id": "p10",
 					"spoken": "அதாவது, union-ல இருந்து common elements-ஐ எடுத்துட்டா கிடைக்கிறது.",
 					"read": "It is the union with the common elements removed.",
 					"pause": "long",
-					"audio": "audio/p6-91b9a759.m4a"
+					"audio": "audio/p10-91b9a759.m4a"
+				},
+				{
+					"id": "p11",
+					"spoken": "A symmetric difference B, equal to, one, two, five.",
+					"read": "The symmetric difference is {1, 2, 5}.",
+					"pause": "long",
+					"audio": "audio/p11-ea406c49.m4a"
 				}
 			]
 		}

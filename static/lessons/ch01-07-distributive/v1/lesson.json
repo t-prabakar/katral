@@ -47,6 +47,13 @@
 					"read": "A union (B intersection C) equals (A union B) intersection (A union C).",
 					"pause": "long",
 					"audio": "audio/p2-261bfaaf.m4a"
+				},
+				{
+					"id": "p3",
+					"spoken": "Diagram-ல shade பண்ணியிருக்கிற பகுதியைப் பாருங்க: A முழுசும், கூட B-யும் C-யும் common-ஆ இருக்கிற பகுதியும்.",
+					"read": "Look at the shaded part: all of A, plus where B and C overlap.",
+					"pause": "long",
+					"audio": "audio/p3-bf774a70.m4a"
 				}
 			]
 		},
@@ -64,18 +71,32 @@
 			],
 			"phrases": [
 				{
-					"id": "p3",
+					"id": "p4",
+					"spoken": "A-ல one, two, three. B-ல three, four. C-ல three, five.",
+					"read": "A = {1, 2, 3}, B = {3, 4}, C = {3, 5}.",
+					"pause": "long",
+					"audio": "audio/p4-27236e74.m4a"
+				},
+				{
+					"id": "p5",
 					"spoken": "B intersection C-ல three மட்டும் தான். அதை A-ஓட சேர்த்தா, one, two, three.",
 					"read": "B intersection C is just 3. Joined with A: 1, 2, 3.",
 					"pause": "long",
-					"audio": "audio/p3-27d19b81.m4a"
+					"audio": "audio/p5-27d19b81.m4a"
 				},
 				{
-					"id": "p4",
+					"id": "p6",
 					"spoken": "இன்னொரு பக்கமும் அதே answer வருது.",
 					"read": "The other side gives the same answer.",
 					"pause": "long",
-					"audio": "audio/p4-6cd7f56b.m4a"
+					"audio": "audio/p6-6cd7f56b.m4a"
+				},
+				{
+					"id": "p7",
+					"spoken": "A union B, one, two, three, four. A union C, one, two, three, five. Common, one, two, three.",
+					"read": "A union B is {1,2,3,4}; A union C is {1,2,3,5}; common: {1,2,3}.",
+					"pause": "long",
+					"audio": "audio/p7-a9e683bc.m4a"
 				}
 			]
 		},
@@ -104,18 +125,32 @@
 			],
 			"phrases": [
 				{
-					"id": "p5",
+					"id": "p8",
 					"spoken": "Intersection-ஐயும் அதே மாதிரி பிரிச்சு குடுக்கலாம்.",
 					"read": "Intersection can be shared out the same way.",
 					"pause": "long",
-					"audio": "audio/p5-ad6720e6.m4a"
+					"audio": "audio/p8-ad6720e6.m4a"
 				},
 				{
-					"id": "p6",
+					"id": "p9",
+					"spoken": "Screen-ல: A intersection, B union C, equal to, A intersection B, union, A intersection C.",
+					"read": "A intersection (B union C) = (A intersection B) union (A intersection C).",
+					"pause": "long",
+					"audio": "audio/p9-faba3102.m4a"
+				},
+				{
+					"id": "p10",
 					"spoken": "நம்ம example-ல ரெண்டு பக்கமும் three தான் வருது.",
 					"read": "In our example both sides are 3.",
 					"pause": "long",
-					"audio": "audio/p6-0bcd0b2d.m4a"
+					"audio": "audio/p10-0bcd0b2d.m4a"
+				},
+				{
+					"id": "p11",
+					"spoken": "Shade பண்ணியிருக்கிறதைப் பாருங்க: A-ல, B அல்லது C தொடுற பகுதி.",
+					"read": "Look at the shading: the parts of A that touch B or C.",
+					"pause": "long",
+					"audio": "audio/p11-77397a66.m4a"
 				}
 			]
 		}

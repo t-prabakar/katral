@@ -91,17 +91,24 @@
 				},
 				{
 					"id": "p7",
-					"spoken": "Three, A-ல இருக்கு. அதனால three belongs to A.",
-					"read": "3 is in A, so 3 belongs to A.",
+					"spoken": "Screen-ல பாருங்க: set A-ல two, three, five, seven. Three belongs to A. Six does not belong to A.",
+					"read": "A = {2, 3, 5, 7}. 3 belongs to A. 6 does not belong to A.",
 					"pause": "long",
-					"audio": "audio/p7-56208f32.m4a"
+					"audio": "audio/p7-dee39507.m4a"
 				},
 				{
 					"id": "p8",
+					"spoken": "Three, A-ல இருக்கு. அதனால three belongs to A.",
+					"read": "3 is in A, so 3 belongs to A.",
+					"pause": "long",
+					"audio": "audio/p8-56208f32.m4a"
+				},
+				{
+					"id": "p9",
 					"spoken": "Six, A-ல இல்ல. அதனால six does not belong to A.",
 					"read": "6 is not in A, so 6 does not belong to A.",
 					"pause": "long",
-					"audio": "audio/p8-22994228.m4a"
+					"audio": "audio/p9-22994228.m4a"
 				}
 			]
 		},
@@ -124,32 +131,39 @@
 			],
 			"phrases": [
 				{
-					"id": "p9",
+					"id": "p10",
 					"spoken": "ஒரு set-ஐ மூணு விதமா எழுதலாம்.",
 					"read": "A set can be written in three ways.",
 					"pause": "long",
-					"audio": "audio/p9-f2f4dd88.m4a"
-				},
-				{
-					"id": "p10",
-					"spoken": "வார்த்தைகள்ல சொன்னா, அது descriptive form.",
-					"read": "In words: descriptive form.",
-					"pause": "short",
-					"audio": "audio/p10-d2837478.m4a"
+					"audio": "audio/p10-f2f4dd88.m4a"
 				},
 				{
 					"id": "p11",
-					"spoken": "ஒரு rule வெச்சு எழுதினா, அது set builder form.",
-					"read": "With a rule: set builder form.",
+					"spoken": "வார்த்தைகள்ல சொன்னா, அது descriptive form.",
+					"read": "In words: descriptive form.",
 					"pause": "short",
-					"audio": "audio/p11-41e96bb7.m4a"
+					"audio": "audio/p11-d2837478.m4a"
 				},
 				{
 					"id": "p12",
+					"spoken": "ஒரு rule வெச்சு எழுதினா, அது set builder form.",
+					"read": "With a rule: set builder form.",
+					"pause": "short",
+					"audio": "audio/p12-41e96bb7.m4a"
+				},
+				{
+					"id": "p13",
 					"spoken": "எல்லா elements-ஐயும் list பண்ணினா, அது roster form.",
 					"read": "Listing every element: roster form.",
 					"pause": "long",
-					"audio": "audio/p12-f489cd15.m4a"
+					"audio": "audio/p13-f489cd15.m4a"
+				},
+				{
+					"id": "p14",
+					"spoken": "Screen-ல: set of x, such that x ஒரு even natural number, பத்தை விட சின்னது. Roster form-ல: two, four, six, eight.",
+					"read": "x such that x is an even natural number below 10. Roster form: {2, 4, 6, 8}.",
+					"pause": "long",
+					"audio": "audio/p14-aeeb6d9c.m4a"
 				}
 			]
 		},
@@ -167,25 +181,32 @@
 			],
 			"phrases": [
 				{
-					"id": "p13",
+					"id": "p15",
 					"spoken": "BANANA-ல இருக்கிற letters-ஐ set-ஆ எழுதலாம்.",
 					"read": "Write the letters of BANANA as a set.",
 					"pause": "short",
-					"audio": "audio/p13-0acd8f4e.m4a"
+					"audio": "audio/p15-0acd8f4e.m4a"
 				},
 				{
-					"id": "p14",
+					"id": "p16",
 					"spoken": "ஒரு element-ஐ ஒரு தடவை தான் எழுதணும். அதனால B, A, N.",
 					"read": "Each element is written once: B, A, N.",
 					"pause": "long",
-					"audio": "audio/p14-ba8b69ca.m4a"
+					"audio": "audio/p16-ba8b69ca.m4a"
 				},
 				{
-					"id": "p15",
+					"id": "p17",
+					"spoken": "Screen-ல: BANANA-ல இருந்து B, A, N அப்படிங்கிற set.",
+					"read": "From BANANA we get the set {B, A, N}.",
+					"pause": "long",
+					"audio": "audio/p17-9a1afb2c.m4a"
+				},
+				{
+					"id": "p18",
 					"spoken": "Order மாறினாலும் set மாறாது.",
 					"read": "Changing the order does not change the set.",
 					"pause": "long",
-					"audio": "audio/p15-dd380726.m4a"
+					"audio": "audio/p18-dd380726.m4a"
 				}
 			]
 		}

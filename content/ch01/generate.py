@@ -207,38 +207,120 @@ lesson('ch01-08-demorgan', "1.8 De Morgan's laws",
     ('Difference-க்கும் De Morgan laws இருக்கு.', "De Morgan's laws also work for set difference.", 'long'),
     ('Bracket-ஐ பிரிக்கும்போது, union intersection-ஆ மாறும். Intersection union-ஆ மாறும்.', 'When the bracket is opened, union becomes intersection and intersection becomes union.', 'long')))
 
+# who plays what: two games first, then three
+cricket, football = {'Anu', 'Bala', 'Chitra'}, {'Chitra', 'David'}
+assert len(cricket) == 3 and len(football) == 2 and len(cricket | football) == 4 == 3 + 2 - len(cricket & football)
+# one, two or three games: how many students in each region
+parts = {'a': 2, 'b': 2, 'c': 2, 'ab': 1, 'bc': 1, 'ac': 1, 'abc': 1}
+size = lambda keys: sum(v for k, v in parts.items() if all(x in k for x in keys))
+assert [size('a'), size('b'), size('c')] == [5, 5, 5] and [size('ab'), size('bc'), size('ac')] == [2, 2, 2]
+assert size('abc') == 1 and sum(parts.values()) == 10 == 5 + 5 + 5 - 2 - 2 - 2 + 1
+# how many times each region has been counted at each step
+first = {k: len(k) for k in parts}
+after_pairs = {k: first[k] - sum(set(pair) <= set(k) for pair in ('ab', 'bc', 'ac')) for k in parts}
+assert after_pairs == {**{k: 1 for k in parts}, 'abc': 0}
+GAMES = {'a': 'Cricket', 'b': 'Football', 'c': 'Chess'}
+def counted(alt, values, shade): return V(alt, sets=3, shade=shade, names=GAMES, values={k: str(v) for k, v in values.items()})
+
 lesson('ch01-09-cardinality', '1.9 Counting with sets',
-  C('Two sets', [E(r'\begin{aligned} n(A \cup B) &= n(A) + n(B) \\ &\quad - n(A \cap B) \end{aligned}', 'n of A union B equals n of A plus n of B minus n of A intersection B.'), V('Both circles shaded', shade=['a', 'ab', 'b'])],
-    ('A-யையும் B-யையும் எண்ணி கூட்டினா, common elements ரெண்டு தடவை வரும்.', 'Adding n(A) and n(B) counts common elements twice.', 'long'),
-    ('அதனால, intersection-ஐ ஒரு தடவை கழிக்கணும்.', 'So subtract the intersection once.', 'long')),
-  C('Hockey and cricket', [T('30 play hockey, 25 play cricket, 10 play both.\nEveryone plays at least one.'), V('20 only hockey, 10 both, 15 only cricket', values={'a': '20', 'ab': '10', 'b': '15'}, names={'a': 'Hockey', 'b': 'Cricket'})],
-    ('ஒரு வகுப்புல, முப்பது பேர் hockey, இருபத்தஞ்சு பேர் cricket, பத்து பேர் ரெண்டும் விளையாடுறாங்க.', '30 play hockey, 25 cricket, and 10 play both.', 'long'),
-    ('Hockey மட்டும், முப்பது minus பத்து, இருபது பேர்.', 'Only hockey: 30 minus 10 is 20.', 'long'),
-    ('Cricket மட்டும் பதினஞ்சு பேர்.', 'Only cricket: 15.', 'long'),
-    ('மொத்தம், இருபது, பத்து, பதினஞ்சு சேர்த்தா, நாப்பத்தஞ்சு.', 'In total, 20, 10 and 15 make 45.', 'long')),
-  C('Three sets', [E(r'\begin{gathered} n(A \cup B \cup C) = \\ n(A) + n(B) + n(C) \\ - n(A \cap B) \\ - n(B \cap C) \\ - n(A \cap C) \\ + n(A \cap B \cap C) \end{gathered}', 'n of A union B union C equals the three counts, minus each pair, plus all three.')],
-    ('மூணு sets-க்கு, முதல்ல மூணையும் கூட்டணும்.', 'For three sets, first add all three.', 'short'),
-    ('அப்புறம், ரெண்டு ரெண்டா common-ஆ இருக்கிறதை கழிக்கணும்.', 'Then subtract each pairwise overlap.', 'short'),
-    ('கடைசியா, மூணுக்கும் common-ஆ இருக்கிறதை ஒரு தடவை கூட்டணும்.', 'Finally add back what is common to all three.', 'long')),
-  C('Three sets: an example', [T('A = 20, B = 15, C = 10\nA and B = 8, B and C = 4, A and C = 5\nAll three = 2'), E(r'20 + 15 + 10 - 8 - 4 - 5 + 2 = 30', '20 plus 15 plus 10 minus 8 minus 4 minus 5 plus 2 equals 30.'), V('Counts in each of the seven regions', sets=3, values={k: str(v) for k, v in parts.items()})],
-    ('Formula-ல numbers-ஐ போட்டா, answer முப்பது.', 'Putting the numbers in the formula gives 30.', 'long'),
-    ('Diagram-ல ஏழு பகுதிகளையும் கூட்டினாலும், முப்பது தான்.', 'Adding the seven regions in the diagram also gives 30.', 'long')))
+  C('Who is counted twice?', [V('Anu and Bala play only cricket, Chitra plays both, David plays only football', shade=['ab'], names={'a': 'Cricket', 'b': 'Football'}, values={'a': 'Anu, Bala', 'ab': 'Chitra', 'b': 'David'})],
+    ('Cricket விளையாடுறவங்க மூணு பேர்: Anu, Bala, Chitra.', 'Three play cricket: Anu, Bala, Chitra.'),
+    ('Football விளையாடுறவங்க ரெண்டு பேர்: Chitra, David.', 'Two play football: Chitra, David.'),
+    ('மூணும் ரெண்டும் கூட்டினா அஞ்சு. ஆனா பேர்களை எண்ணிப் பாருங்க, நாலு பேர் தான்.', '3 and 2 make 5. But count the names: only 4 people.'),
+    ('ஏன்? Shade பண்ணியிருக்கிற பகுதியைப் பாருங்க. Chitra ரெண்டு விளையாட்டும் விளையாடுறாங்க.', 'Why? Look at the shaded part. Chitra plays both games.'),
+    ('அதனால Chitra-வை ரெண்டு தடவை எண்ணிட்டோம். ஒரு தடவை கழிச்சா சரியாயிடும்.', 'So we counted Chitra twice. Take one away and it is right.'),
+    ('அஞ்சுல ஒண்ணு போனா, நாலு.', '5 take away 1 is 4.')),
+  C('The rule for two sets', [E(r'\begin{aligned} n(A \cup B) &= n(A) + n(B) \\ &\quad - n(A \cap B) \end{aligned}', 'n of A union B equals n of A plus n of B minus n of A intersection B.')],
+    ('இதையே set மொழில எழுதலாம். n of A அப்படின்னா, A-ல எத்தனை பேர்.', 'We can write this with sets. n(A) means how many are in A.'),
+    ('Screen-ல பாருங்க: n of A union B, equal to, n of A, plus n of B, minus n of A intersection B.', 'n(A union B) = n(A) + n(B) minus n(A intersection B).'),
+    ('கூட்டுங்க, அப்புறம் ரெண்டு தடவை எண்ணினவங்களை ஒரு தடவை கழிங்க. அவ்வளவு தான்.', 'Add, then take away once those counted twice. That is all.')),
+  C('Three games: add everyone', [counted('Each region shows how many times its students were counted: 1, 2 or 3', first, ['ab', 'bc', 'ac', 'abc'])],
+    ('இப்ப மூணாவதா chess சேர்ப்போம். Diagram-ல இருக்கிற number, அந்த பகுதில இருக்கிறவங்களை எத்தனை தடவை எண்ணினோம்னு சொல்லுது.', 'Now add chess. Each number shows how many times that region has been counted.'),
+    ('மூணு விளையாட்டோட எண்ணிக்கையையும் கூட்டினா, ஒரே ஒரு விளையாட்டு விளையாடுறவங்க, ஒரு தடவை.', 'When we add all three games, those with one game are counted once.'),
+    ('ரெண்டு விளையாடுறவங்க, ரெண்டு தடவை.', 'Those with two games are counted twice.'),
+    ('நடுவுல, மூணும் விளையாடுறவங்க, மூணு தடவை.', 'In the middle, those with all three are counted three times.'),
+    ('நமக்கு வேண்டியது, எல்லாரையும் ஒரே ஒரு தடவை.', 'We want everyone counted exactly once.')),
+  C('Take away each pair', [counted('After taking away the three pairs every region shows 1, except the middle which shows 0', after_pairs, ['abc'])],
+    ('அதனால, ரெண்டு ரெண்டா common-ஆ இருக்கிறதை கழிப்போம்.', 'So we take away each pair overlap.'),
+    ('இப்ப ரெண்டு விளையாடுறவங்க ஒரு தடவை ஆயிட்டாங்க. சரி.', 'Those with two games are now counted once. Good.'),
+    ('ஆனா shade பண்ணியிருக்கிற நடுப் பகுதியைப் பாருங்க. Zero!', 'But look at the shaded middle. It is zero!'),
+    ('ஏன்னா, அவங்களை மூணு தடவை எண்ணினோம், மூணு pair-லயும் கழிச்சிட்டோம்.', 'They were counted 3 times, and removed with all 3 pairs.')),
+  C('Add the middle back', [counted('Every region now shows 1', {k: 1 for k in parts}, ['abc'])],
+    ('காணாம போனவங்களை ஒரு தடவை திரும்ப சேர்க்கணும்.', 'Add the missing ones back once.'),
+    ('இப்ப எல்லா பகுதிலயும் ஒண்ணு. எல்லாரையும் ஒரு தடவை எண்ணியாச்சு.', 'Now every region says 1. Everyone is counted once.')),
+  C('Try it with small numbers', [T('Cricket 5, Football 5, Chess 5\nEach pair 2\nAll three 1'), E(r'\begin{gathered} 5 + 5 + 5 = 15 \\ 15 - 2 - 2 - 2 = 9 \\ 9 + 1 = 10 \end{gathered}', '5 plus 5 plus 5 is 15. 15 minus 2, 2 and 2 is 9. 9 plus 1 is 10.')],
+    ('ஒவ்வொரு விளையாட்டுலயும் அஞ்சு பேர். எந்த ரெண்டு விளையாட்டை எடுத்தாலும் ரெண்டு பேர் common. மூணும் விளையாடுறவங்க ஒருத்தர்.', 'Each game has 5. Any two games share 2. One student plays all three.'),
+    ('முதல்ல கூட்டுங்க: அஞ்சு, அஞ்சு, அஞ்சு, பதினஞ்சு.', 'First add: 5, 5, 5 makes 15.'),
+    ('அப்புறம் pairs-ஐ கழிங்க: பதிமூணு, பதினொண்ணு, ஒம்போது.', 'Then take away the pairs: 13, 11, 9.'),
+    ('கடைசியா நடுவுல இருக்கிறவரை சேருங்க: பத்து பேர்.', 'Last, add the one in the middle: 10 students.')),
+  C('The rule for three sets', [E(r'\begin{gathered} n(A \cup B \cup C) = \\ n(A) + n(B) + n(C) \\ - n(A \cap B) \\ - n(B \cap C) \\ - n(A \cap C) \\ + n(A \cap B \cap C) \end{gathered}', 'n of A union B union C equals the three counts, minus each pair, plus all three.')],
+    ('இப்ப நீங்க செஞ்சதையே formula-ஆ பார்க்கலாம்.', 'Here is what you just did, written as a formula.'),
+    ('n of A union B union C, equal to, n of A, plus n of B, plus n of C.', 'n(A union B union C) = n(A) + n(B) + n(C).'),
+    ('Minus n of A intersection B, minus n of B intersection C, minus n of A intersection C.', 'Minus each of the three pair overlaps.'),
+    ('Plus n of A intersection B intersection C.', 'Plus the part in all three.'),
+    ('மனப்பாடம் பண்ண வேண்டாம். கூட்டுங்க, pairs-ஐ கழிங்க, நடுவை திரும்ப சேருங்க.', 'No need to memorise: add, take away the pairs, put the middle back.')))
+
+
+READ = {
+ ('ch01-01-sets','Elements'): [(1, 'Screen-ல பாருங்க: set A-ல two, three, five, seven. Three belongs to A. Six does not belong to A.', 'A = {2, 3, 5, 7}. 3 belongs to A. 6 does not belong to A.')],
+ ('ch01-01-sets','Three ways to write a set'): [(4, 'Screen-ல: set of x, such that x ஒரு even natural number, பத்தை விட சின்னது. Roster form-ல: two, four, six, eight.', 'x such that x is an even natural number below 10. Roster form: {2, 4, 6, 8}.')],
+ ('ch01-01-sets','Write each element once'): [(2, 'Screen-ல: BANANA-ல இருந்து B, A, N அப்படிங்கிற set.', 'From BANANA we get the set {B, A, N}.')],
+ ('ch01-02-types','Empty and singleton'): [(1, 'Screen-ல உள்ள ஒண்ணுமே இல்லாத bracket, empty set.', 'The empty brackets on the screen are the empty set.'), (3, 'கீழ பாருங்க: மூணுக்கும் அஞ்சுக்கும் நடுவுல இருக்கிற natural number, four மட்டும் தான்.', 'Below: the only natural number between 3 and 5 is 4.')],
+ ('ch01-02-types','Finite and infinite'): [(2, 'Screen-ல: one, two, three, four, finite. Five, ten, fifteen, போய்க்கிட்டே இருக்கு, infinite.', '{1, 2, 3, 4} is finite. {5, 10, 15, ...} goes on: infinite.')],
+ ('ch01-02-types','Cardinal number'): [(0, 'Screen-ல: set A-ல one, two, three, four, five.', 'Set A is {1, 2, 3, 4, 5}.')],
+ ('ch01-02-types','Equal and equivalent'): [(1, 'Screen-ல: one, two, three, equal to, three, two, one.', '{1, 2, 3} = {3, 2, 1}.'), (3, 'p, q, equivalent to, four, five. ரெண்டுலயும் ரெண்டு elements.', '{p, q} is equivalent to {4, 5}: two elements each.')],
+ ('ch01-03-subsets','Universal set and subset'): [(2, 'Screen-ல: set one, subset or equal to, set one, two, three.', '{1} is a subset of {1, 2, 3}.')],
+ ('ch01-03-subsets','Proper subset'): [(1, 'Screen-ல: set one, two, proper subset of, set one, two, three.', '{1, 2} is a proper subset of {1, 2, 3}.')],
+ ('ch01-03-subsets','Disjoint and overlapping'): [(2, 'Diagram-ல shade பண்ணியிருக்கிற பகுதியைப் பாருங்க. அது ரெண்டு set-க்கும் common.', 'Look at the shaded part of the diagram: it is common to both sets.')],
+ ('ch01-03-subsets','Power set'): [(2, 'Screen-ல: P of A-ல, empty set, set a, set b, set a b.', 'P(A) has the empty set, {a}, {b} and {a, b}.')],
+ ('ch01-03-subsets','How many subsets?'): [(2, 'Screen-ல: proper subsets எண்ணிக்கை, two to the power m, minus one.', 'Number of proper subsets: 2 to the power m, minus 1.')],
+ ('ch01-03-subsets-why','Start with a pen and a book'): [(1, 'Screen-ல பாருங்க: pen, book ரெண்டும் இருக்கிற set.', 'On the screen: the set with a pen and a book.')],
+ ('ch01-03-subsets-why','Four choices'): [(3, 'Screen-ல அந்த நாலும் இருக்கு: pen, book, ரெண்டும், empty set.', 'All four are on the screen: pen, book, both, and the empty set.')],
+ ('ch01-04-operations','Our example'): [(2, 'U-ல ஒண்ணுல இருந்து எட்டு வரை. A-ல one, two, three, four. B-ல three, four, five.', 'U is 1 to 8. A = {1, 2, 3, 4}. B = {3, 4, 5}.'), (3, 'Diagram-ல: A-ல மட்டும் one, two. நடுவுல three, four. B-ல மட்டும் five. வெளிய six, seven, eight.', 'In the diagram: only A has 1, 2; the middle has 3, 4; only B has 5; outside are 6, 7, 8.')],
+ ('ch01-04-operations','Complement'): [(2, 'Diagram-ல shade பண்ணியிருக்கிற பகுதியைப் பாருங்க. A-க்கு வெளிய இருக்கிற எல்லாம்.', 'Look at the shaded part: everything outside A.')],
+ ('ch01-04-operations','Union'): [(1, 'Shade பண்ணியிருக்கிறதைப் பாருங்க, ரெண்டு circle-ம் முழுசா.', 'Look at the shading: both circles, completely.'), (3, 'A union B, equal to, one, two, three, four, five.', 'A union B = {1, 2, 3, 4, 5}.')],
+ ('ch01-04-operations','Intersection'): [(1, 'Shade பண்ணியிருக்கிற நடுப் பகுதியைப் பாருங்க. A intersection B, equal to, three, four.', 'Look at the shaded middle. A intersection B = {3, 4}.')],
+ ('ch01-05-difference','A minus B'): [(0, 'ஞாபகம் வெச்சுக்கோங்க: A-ல one, two, three, four. B-ல three, four, five.', 'Remember: A = {1, 2, 3, 4} and B = {3, 4, 5}.'), (2, 'Shade பண்ணியிருக்கிற பகுதி, B-ஐ தொடாத A.', 'The shaded part is the part of A outside B.')],
+ ('ch01-05-difference','B minus A'): [(1, 'Shade பண்ணியிருக்கிற பகுதியைப் பாருங்க. A-ஐ தொடாத B.', 'Look at the shaded part: B outside A.')],
+ ('ch01-05-difference','Symmetric difference'): [(1, 'Shade பண்ணியிருக்கிறதைப் பாருங்க. ரெண்டு circle-ம், ஆனா நடுப் பகுதி இல்ல.', 'Look at the shading: both circles, but not the middle.'), (3, 'A symmetric difference B, equal to, one, two, five.', 'The symmetric difference is {1, 2, 5}.')],
+ ('ch01-06-commutative','Commutative'): [(1, 'Screen-ல: A union B, equal to, B union A. A intersection B, equal to, B intersection A.', 'A union B = B union A. A intersection B = B intersection A.')],
+ ('ch01-06-commutative','Difference is not'): [(1, 'Set one, two-ல இருந்து set two, three-ஐ எடுத்தா, one. மாத்தி எடுத்தா, three.', '{1, 2} - {2, 3} = {1}. The other way round gives {3}.')],
+ ('ch01-06-commutative','Associative: union'): [(0, 'P-ல one, two. Q-ல two, three. R-ல three, four.', 'P = {1, 2}, Q = {2, 3}, R = {3, 4}.'), (2, 'P union Q முதல்ல செஞ்சாலும், Q union R முதல்ல செஞ்சாலும், one, two, three, four.', 'Joining P and Q first, or Q and R first, gives {1, 2, 3, 4}.')],
+ ('ch01-06-commutative','Associative: intersection'): [(1, 'P intersection Q, அப்புறம் intersection R. அது P intersection, Q intersection R-க்கு சமம்.', '(P intersection Q) intersection R = P intersection (Q intersection R).')],
+ ('ch01-07-distributive','Union over intersection'): [(2, 'Diagram-ல shade பண்ணியிருக்கிற பகுதியைப் பாருங்க: A முழுசும், கூட B-யும் C-யும் common-ஆ இருக்கிற பகுதியும்.', 'Look at the shaded part: all of A, plus where B and C overlap.')],
+ ('ch01-07-distributive','Check with numbers'): [(0, 'A-ல one, two, three. B-ல three, four. C-ல three, five.', 'A = {1, 2, 3}, B = {3, 4}, C = {3, 5}.'), (3, 'A union B, one, two, three, four. A union C, one, two, three, five. Common, one, two, three.', 'A union B is {1,2,3,4}; A union C is {1,2,3,5}; common: {1,2,3}.')],
+ ('ch01-07-distributive','Intersection over union'): [(1, 'Screen-ல: A intersection, B union C, equal to, A intersection B, union, A intersection C.', 'A intersection (B union C) = (A intersection B) union (A intersection C).'), (2, 'Shade பண்ணியிருக்கிறதைப் பாருங்க: A-ல, B அல்லது C தொடுற பகுதி.', 'Look at the shading: the parts of A that touch B or C.')],
+ ('ch01-08-demorgan','Complement of a union'): [(1, 'Screen-ல: A union B, முழுசுக்கும் complement, equal to, A complement intersection B complement.', '(A union B) complement = A complement intersection B complement.'), (3, 'Diagram-ல shade பண்ணியிருக்கிறது, ரெண்டு circle-க்கும் வெளிய இருக்கிற பகுதி.', 'The shaded part is outside both circles.')],
+ ('ch01-08-demorgan','Complement of an intersection'): [(1, 'Screen-ல: A intersection B-ஓட complement, equal to, A complement union B complement.', '(A intersection B) complement = A complement union B complement.'), (3, 'Shade பண்ணியிருக்கிறதைப் பாருங்க: நடுப் பகுதி மட்டும் வெள்ளையா இருக்கு.', 'Look at the shading: only the middle is left blank.')],
+ ('ch01-08-demorgan','Check with numbers'): [(0, 'U-ல ஒண்ணுல இருந்து எட்டு வரை. A-ல one, two, three, four. B-ல three, four, five.', 'U is 1 to 8. A = {1, 2, 3, 4}. B = {3, 4, 5}.'), (2, 'A complement, five, six, seven, eight. B complement, one, two, six, seven, eight.', "A' = {5,6,7,8}. B' = {1,2,6,7,8}.")],
+ ('ch01-08-demorgan','For set difference'): [(1, 'Screen-ல முதல் line: A minus, B union C, equal to, A minus B, intersection, A minus C.', 'A - (B union C) = (A - B) intersection (A - C).'), (2, 'ரெண்டாவது line: A minus, B intersection C, equal to, A minus B, union, A minus C.', 'A - (B intersection C) = (A - B) union (A - C).'), (3, 'Shade பண்ணியிருக்கிற பகுதி, முதல் line-க்கு: B-யும் C-யும் தொடாத A.', 'The shading shows the first line: A outside both B and C.')],
+}
+# a card that shows maths or shading has to be heard too (1.9 reads its own)
+for lid, _, cards, _ in LESSONS:
+    for card in cards:
+        key = ('ch01-03-subsets' if lid == 'ch01-03-subsets-why' and ('ch01-03-subsets', card[0]) in READ else lid, card[0])
+        if lid != 'ch01-09-cardinality' and any(b['type'] == 'equation' or b.get('shade') for b in card[1]):
+            assert key in READ, key
+
+def heard(lid, title, phrases):
+    out = list(phrases)
+    key = (lid, title) if (lid, title) in READ else ('ch01-03-subsets', title) if lid == 'ch01-03-subsets-why' else None
+    for after, spoken, read in sorted(READ.get(key, []), key=lambda r: -r[0]):
+        out.insert(after, (spoken, read))
+    return out
 
 root = pathlib.Path(__file__).resolve().parents[1]
 for lid, title, cards, variant_of in LESSONS:
     out = {'id': lid, 'version': 1, 'title': title, 'voice': {'provider': 'sarvam', 'speaker': 'default', 'pace': 0.9}, 'cards': []}
     if variant_of: out['variantOf'] = variant_of
-    n = w = 0
+    n = 0
     for ci, (ctitle, blocks, phrases, why) in enumerate(cards, 1):
         card = {'id': f'c{ci}', 'title': ctitle, 'blocks': [], 'phrases': []}
         for bi, b in enumerate(blocks, 1):
             card['blocks'].append({'id': f'c{ci}-b{bi}', **b})
-        for p in phrases:
+        for p in heard(lid, ctitle, [*phrases, *why]):
             n += 1
             card['phrases'].append({'id': f'p{n}', 'spoken': p[0], 'read': p[1], 'pause': p[2] if len(p) > 2 else 'long'})
-        for p in why:
-            w += 1
-            card['phrases'].append({'id': f'w{w}', 'spoken': p[0], 'read': p[1], 'pause': p[2] if len(p) > 2 else 'long'})
         out['cards'].append(card)
     (root / lid).mkdir(exist_ok=True)
     (root / lid / 'lesson.source.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n')

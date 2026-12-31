@@ -30,10 +30,24 @@
 				},
 				{
 					"id": "p2",
+					"spoken": "Screen-ல உள்ள ஒண்ணுமே இல்லாத bracket, empty set.",
+					"read": "The empty brackets on the screen are the empty set.",
+					"pause": "long",
+					"audio": "audio/p2-c9ee1555.m4a"
+				},
+				{
+					"id": "p3",
 					"spoken": "ஒரே ஒரு element மட்டும் இருந்தா, அது singleton set.",
 					"read": "A set with exactly one element is a singleton set.",
 					"pause": "long",
-					"audio": "audio/p2-b5661d25.m4a"
+					"audio": "audio/p3-b5661d25.m4a"
+				},
+				{
+					"id": "p4",
+					"spoken": "கீழ பாருங்க: மூணுக்கும் அஞ்சுக்கும் நடுவுல இருக்கிற natural number, four மட்டும் தான்.",
+					"read": "Below: the only natural number between 3 and 5 is 4.",
+					"pause": "long",
+					"audio": "audio/p4-9c68712e.m4a"
 				}
 			]
 		},
@@ -51,18 +65,25 @@
 			],
 			"phrases": [
 				{
-					"id": "p3",
+					"id": "p5",
 					"spoken": "Elements-ஐ எண்ணி முடிக்க முடிஞ்சா, அது finite set.",
 					"read": "If we can finish counting the elements, the set is finite.",
 					"pause": "long",
-					"audio": "audio/p3-43d12da8.m4a"
+					"audio": "audio/p5-43d12da8.m4a"
 				},
 				{
-					"id": "p4",
+					"id": "p6",
 					"spoken": "எண்ணி முடிக்கவே முடியலன்னா, அது infinite set.",
 					"read": "If the counting never ends, it is infinite.",
 					"pause": "long",
-					"audio": "audio/p4-ee47c7a9.m4a"
+					"audio": "audio/p6-ee47c7a9.m4a"
+				},
+				{
+					"id": "p7",
+					"spoken": "Screen-ல: one, two, three, four, finite. Five, ten, fifteen, போய்க்கிட்டே இருக்கு, infinite.",
+					"read": "{1, 2, 3, 4} is finite. {5, 10, 15, ...} goes on: infinite.",
+					"pause": "long",
+					"audio": "audio/p7-c03affe9.m4a"
 				}
 			]
 		},
@@ -80,18 +101,25 @@
 			],
 			"phrases": [
 				{
-					"id": "p5",
+					"id": "p8",
+					"spoken": "Screen-ல: set A-ல one, two, three, four, five.",
+					"read": "Set A is {1, 2, 3, 4, 5}.",
+					"pause": "long",
+					"audio": "audio/p8-5df2e3f1.m4a"
+				},
+				{
+					"id": "p9",
 					"spoken": "ஒரு finite set-ல எத்தனை elements இருக்கோ, அது தான் அதோட cardinal number.",
 					"read": "The number of elements in a finite set is its cardinal number.",
 					"pause": "long",
-					"audio": "audio/p5-242c331a.m4a"
+					"audio": "audio/p9-242c331a.m4a"
 				},
 				{
-					"id": "p6",
+					"id": "p10",
 					"spoken": "அதை n of A-ன்னு எழுதுவோம். இங்க n of A, five.",
 					"read": "We write it n(A). Here n(A) is 5.",
 					"pause": "long",
-					"audio": "audio/p6-7a463978.m4a"
+					"audio": "audio/p10-7a463978.m4a"
 				}
 			]
 		},
@@ -109,25 +137,39 @@
 			],
 			"phrases": [
 				{
-					"id": "p7",
+					"id": "p11",
 					"spoken": "ரெண்டு set-லயும் அதே elements இருந்தா, அவை equal sets.",
 					"read": "Sets with exactly the same elements are equal.",
 					"pause": "long",
-					"audio": "audio/p7-ec9595be.m4a"
+					"audio": "audio/p11-ec9595be.m4a"
 				},
 				{
-					"id": "p8",
+					"id": "p12",
+					"spoken": "Screen-ல: one, two, three, equal to, three, two, one.",
+					"read": "{1, 2, 3} = {3, 2, 1}.",
+					"pause": "long",
+					"audio": "audio/p12-01aa38b4.m4a"
+				},
+				{
+					"id": "p13",
 					"spoken": "Elements-ஓட எண்ணிக்கை மட்டும் சமமா இருந்தா, அவை equivalent sets.",
 					"read": "Sets with the same number of elements are equivalent.",
 					"pause": "long",
-					"audio": "audio/p8-ee67fe9d.m4a"
+					"audio": "audio/p13-ee67fe9d.m4a"
 				},
 				{
-					"id": "p9",
+					"id": "p14",
 					"spoken": "Equal sets எல்லாம் equivalent தான். ஆனா equivalent sets equal-ஆ இருக்கணும்னு அவசியம் இல்ல.",
 					"read": "Equal sets are equivalent, but equivalent sets need not be equal.",
 					"pause": "long",
-					"audio": "audio/p9-10b37d09.m4a"
+					"audio": "audio/p14-10b37d09.m4a"
+				},
+				{
+					"id": "p15",
+					"spoken": "p, q, equivalent to, four, five. ரெண்டுலயும் ரெண்டு elements.",
+					"read": "{p, q} is equivalent to {4, 5}: two elements each.",
+					"pause": "long",
+					"audio": "audio/p15-4c753a26.m4a"
 				}
 			]
 		}

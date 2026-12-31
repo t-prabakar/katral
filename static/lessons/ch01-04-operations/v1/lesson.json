@@ -47,6 +47,20 @@
 					"read": "We will use this example for the set operations.",
 					"pause": "long",
 					"audio": "audio/p2-43e3c4b5.m4a"
+				},
+				{
+					"id": "p3",
+					"spoken": "U-ல ஒண்ணுல இருந்து எட்டு வரை. A-ல one, two, three, four. B-ல three, four, five.",
+					"read": "U is 1 to 8. A = {1, 2, 3, 4}. B = {3, 4, 5}.",
+					"pause": "long",
+					"audio": "audio/p3-8eca3122.m4a"
+				},
+				{
+					"id": "p4",
+					"spoken": "Diagram-ல: A-ல மட்டும் one, two. நடுவுல three, four. B-ல மட்டும் five. வெளிய six, seven, eight.",
+					"read": "In the diagram: only A has 1, 2; the middle has 3, 4; only B has 5; outside are 6, 7, 8.",
+					"pause": "long",
+					"audio": "audio/p4-299b42d6.m4a"
 				}
 			]
 		},
@@ -74,18 +88,25 @@
 			],
 			"phrases": [
 				{
-					"id": "p3",
+					"id": "p5",
 					"spoken": "U-ல இருக்கு, ஆனா A-ல இல்ல. அந்த elements எல்லாம் A complement.",
 					"read": "Elements of U that are not in A form the complement of A.",
 					"pause": "long",
-					"audio": "audio/p3-41c6779c.m4a"
+					"audio": "audio/p5-41c6779c.m4a"
 				},
 				{
-					"id": "p4",
+					"id": "p6",
 					"spoken": "இங்க A complement, five, six, seven, eight.",
 					"read": "Here A' is 5, 6, 7, 8.",
 					"pause": "long",
-					"audio": "audio/p4-52b9c902.m4a"
+					"audio": "audio/p6-52b9c902.m4a"
+				},
+				{
+					"id": "p7",
+					"spoken": "Diagram-ல shade பண்ணியிருக்கிற பகுதியைப் பாருங்க. A-க்கு வெளிய இருக்கிற எல்லாம்.",
+					"read": "Look at the shaded part: everything outside A.",
+					"pause": "long",
+					"audio": "audio/p7-9dee6f1a.m4a"
 				}
 			]
 		},
@@ -114,18 +135,32 @@
 			],
 			"phrases": [
 				{
-					"id": "p5",
+					"id": "p8",
 					"spoken": "A-ல, அல்லது B-ல, அல்லது ரெண்டுலயும் இருக்கிற எல்லா elements-ம் A union B.",
 					"read": "Everything in A, or in B, or in both, is A union B.",
 					"pause": "long",
-					"audio": "audio/p5-e61965fe.m4a"
+					"audio": "audio/p8-e61965fe.m4a"
 				},
 				{
-					"id": "p6",
+					"id": "p9",
+					"spoken": "Shade பண்ணியிருக்கிறதைப் பாருங்க, ரெண்டு circle-ம் முழுசா.",
+					"read": "Look at the shading: both circles, completely.",
+					"pause": "long",
+					"audio": "audio/p9-375e1cd0.m4a"
+				},
+				{
+					"id": "p10",
 					"spoken": "Three-யும் four-உம் ரெண்டுலயும் இருக்கு. ஆனா ஒரு தடவை தான் எழுதணும்.",
 					"read": "3 and 4 are in both, but are written once.",
 					"pause": "long",
-					"audio": "audio/p6-d4ea997a.m4a"
+					"audio": "audio/p10-d4ea997a.m4a"
+				},
+				{
+					"id": "p11",
+					"spoken": "A union B, equal to, one, two, three, four, five.",
+					"read": "A union B = {1, 2, 3, 4, 5}.",
+					"pause": "long",
+					"audio": "audio/p11-59e4f857.m4a"
 				}
 			]
 		},
@@ -152,18 +187,25 @@
 			],
 			"phrases": [
 				{
-					"id": "p7",
+					"id": "p12",
 					"spoken": "ரெண்டு set-லயும் common-ஆ இருக்கிற elements தான் A intersection B.",
 					"read": "The common elements form A intersection B.",
 					"pause": "long",
-					"audio": "audio/p7-20bd414b.m4a"
+					"audio": "audio/p12-20bd414b.m4a"
 				},
 				{
-					"id": "p8",
+					"id": "p13",
+					"spoken": "Shade பண்ணியிருக்கிற நடுப் பகுதியைப் பாருங்க. A intersection B, equal to, three, four.",
+					"read": "Look at the shaded middle. A intersection B = {3, 4}.",
+					"pause": "long",
+					"audio": "audio/p13-390d7174.m4a"
+				},
+				{
+					"id": "p14",
 					"spoken": "Union-க்கு, அல்லது. Intersection-க்கு, ரெண்டுலயும்.",
 					"read": "Union means \"or\". Intersection means \"in both\".",
 					"pause": "long",
-					"audio": "audio/p8-3e9225cf.m4a"
+					"audio": "audio/p14-3e9225cf.m4a"
 				}
 			]
 		}

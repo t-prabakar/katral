@@ -28,24 +28,30 @@
     },
     {
      "id": "p2",
+     "spoken": "Screen-ல பாருங்க: pen, book ரெண்டும் இருக்கிற set.",
+     "read": "On the screen: the set with a pen and a book.",
+     "pause": "long"
+    },
+    {
+     "id": "p3",
      "spoken": "இதுல இருந்து சிலதை எடுத்து ஒரு புது set பண்ணலாம்.",
      "read": "You can pick some of them to make a new set.",
      "pause": "short"
     },
     {
-     "id": "p3",
+     "id": "p4",
      "spoken": "அந்த புது set-க்கு பேரு தான் subset.",
      "read": "That new set is called a subset.",
      "pause": "long"
     },
     {
-     "id": "w1",
+     "id": "p5",
      "spoken": "Sub அப்படின்னா, உள்ள இருக்கிற ஒரு பகுதின்னு அர்த்தம்.",
      "read": "\"Sub\" means a part that sits inside something.",
      "pause": "long"
     },
     {
-     "id": "w2",
+     "id": "p6",
      "spoken": "அதனால subset-ல இருக்கிற எல்லாமே பெரிய set-ல இருந்து தான் வந்திருக்கணும்.",
      "read": "So everything in a subset must come from the bigger set.",
      "pause": "long"
@@ -65,43 +71,49 @@
    ],
    "phrases": [
     {
-     "id": "p4",
+     "id": "p7",
      "spoken": "Pen மட்டும் எடுக்கலாம். Book மட்டும் எடுக்கலாம்.",
      "read": "Take only the pen, or only the book.",
      "pause": "long"
     },
     {
-     "id": "p5",
+     "id": "p8",
      "spoken": "ரெண்டையும் எடுக்கலாம். எதுவுமே எடுக்காமலும் இருக்கலாம்.",
      "read": "Take both, or take nothing.",
      "pause": "long"
     },
     {
-     "id": "p6",
+     "id": "p9",
      "spoken": "ஆக மொத்தம் நாலு subsets.",
      "read": "That gives four subsets.",
      "pause": "long"
     },
     {
-     "id": "w3",
+     "id": "p10",
+     "spoken": "Screen-ல அந்த நாலும் இருக்கு: pen, book, ரெண்டும், empty set.",
+     "read": "All four are on the screen: pen, book, both, and the empty set.",
+     "pause": "long"
+    },
+    {
+     "id": "p11",
      "spoken": "ஏன் ரெண்டையும் எடுத்தா அதுவும் subset? அதுல இருக்கிற எல்லாமே நம்ம set-ல இருக்கு.",
      "read": "Why is taking both a subset? Everything in it is in our set.",
      "pause": "long"
     },
     {
-     "id": "w4",
+     "id": "p12",
      "spoken": "அதனால, ஒவ்வொரு set-ம் தனக்கே subset.",
      "read": "So every set is a subset of itself.",
      "pause": "long"
     },
     {
-     "id": "w5",
+     "id": "p13",
      "spoken": "ஏன் எதுவுமே எடுக்காததும் subset? எடுத்ததுல, set-ல இல்லாத பொருள் ஒண்ணு கூட இல்ல.",
      "read": "Why is taking nothing a subset? Nothing you took is from outside the set.",
      "pause": "long"
     },
     {
-     "id": "w6",
+     "id": "p14",
      "spoken": "அதனால, empty set எல்லா set-க்கும் subset.",
      "read": "So the empty set is a subset of every set.",
      "pause": "long"
@@ -121,25 +133,31 @@
    ],
    "phrases": [
     {
-     "id": "p7",
+     "id": "p15",
      "spoken": "நாம பேசுற எல்லா elements-ம் இருக்கிற பெரிய set, universal set. அதை U-ன்னு எழுதுவோம்.",
      "read": "The universal set U holds every element we are discussing.",
      "pause": "long"
     },
     {
-     "id": "p8",
+     "id": "p16",
      "spoken": "A-ல இருக்கிற ஒவ்வொரு element-ம் B-லயும் இருந்தா, A is a subset of B.",
      "read": "If every element of A is also in B, A is a subset of B.",
      "pause": "long"
     },
     {
-     "id": "w7",
+     "id": "p17",
+     "spoken": "Screen-ல: set one, subset or equal to, set one, two, three.",
+     "read": "{1} is a subset of {1, 2, 3}.",
+     "pause": "long"
+    },
+    {
+     "id": "p18",
      "spoken": "Universal அப்படின்னா, எல்லாத்தையும் உள்ளடக்கியதுன்னு அர்த்தம். ஆனா நாம பேசுற விஷயத்துக்குள்ள மட்டும் தான்.",
      "read": "\"Universal\" means it includes everything, but only for the topic we are discussing.",
      "pause": "long"
     },
     {
-     "id": "w8",
+     "id": "p19",
      "spoken": "வகுப்பு பத்தி பேசினா, வகுப்புல இருக்கிற எல்லாரும் U.",
      "read": "If we are talking about your class, U is everyone in the class.",
      "pause": "long"
@@ -159,25 +177,31 @@
    ],
    "phrases": [
     {
-     "id": "p9",
+     "id": "p20",
      "spoken": "A, B-யோட subset. ஆனா A-வும் B-யும் equal இல்லன்னா, A is a proper subset of B.",
      "read": "A subset that is not equal to B is a proper subset.",
      "pause": "long"
     },
     {
-     "id": "p10",
+     "id": "p21",
+     "spoken": "Screen-ல: set one, two, proper subset of, set one, two, three.",
+     "read": "{1, 2} is a proper subset of {1, 2, 3}.",
+     "pause": "long"
+    },
+    {
+     "id": "p22",
      "spoken": "ஒவ்வொரு set-ம் தனக்கே subset. Empty set எல்லா set-க்கும் subset.",
      "read": "Every set is a subset of itself. The empty set is a subset of every set.",
      "pause": "long"
     },
     {
-     "id": "w9",
+     "id": "p23",
      "spoken": "Proper subset-ல, பெரிய set-ல இருக்கிற ஒரு element-ஆவது விட்டுப் போயிருக்கும்.",
      "read": "A proper subset leaves out at least one element of the bigger set.",
      "pause": "long"
     },
     {
-     "id": "w10",
+     "id": "p24",
      "spoken": "Pen, book example-ல, ரெண்டையும் எடுத்த set மட்டும் proper subset இல்ல.",
      "read": "With the pen and book, only the set with both is not proper.",
      "pause": "long"
@@ -200,25 +224,31 @@
    ],
    "phrases": [
     {
-     "id": "p11",
+     "id": "p25",
      "spoken": "ரெண்டு set-க்கும் common element எதுவும் இல்லன்னா, அவை disjoint sets.",
      "read": "With no common element, two sets are disjoint.",
      "pause": "long"
     },
     {
-     "id": "p12",
+     "id": "p26",
      "spoken": "ஒண்ணாவது common-ஆ இருந்தா, அவை overlapping sets.",
      "read": "With at least one common element, they are overlapping.",
      "pause": "long"
     },
     {
-     "id": "w11",
+     "id": "p27",
+     "spoken": "Diagram-ல shade பண்ணியிருக்கிற பகுதியைப் பாருங்க. அது ரெண்டு set-க்கும் common.",
+     "read": "Look at the shaded part of the diagram: it is common to both sets.",
+     "pause": "long"
+    },
+    {
+     "id": "p28",
      "spoken": "Disjoint அப்படின்னா, ஒண்ணோட ஒண்ணு சேராம தனியா இருக்கிறது.",
      "read": "\"Disjoint\" means not joined: the two stand apart.",
      "pause": "long"
     },
     {
-     "id": "w12",
+     "id": "p29",
      "spoken": "Overlap அப்படின்னா, ஒண்ணு மேல ஒண்ணு வர்றது. அந்த பகுதில common elements இருக்கும்.",
      "read": "\"Overlap\" means one lies over the other; the common elements sit there.",
      "pause": "long"
@@ -238,25 +268,31 @@
    ],
    "phrases": [
     {
-     "id": "p13",
+     "id": "p30",
      "spoken": "ஒரு set-ஓட எல்லா subsets-ஐயும் சேர்த்து வெச்சா, அது power set.",
      "read": "The set of all subsets of A is its power set.",
      "pause": "long"
     },
     {
-     "id": "p14",
+     "id": "p31",
      "spoken": "A-ல ரெண்டு elements. Subsets நாலு.",
      "read": "A has 2 elements and 4 subsets.",
      "pause": "long"
     },
     {
-     "id": "w13",
+     "id": "p32",
+     "spoken": "Screen-ல: P of A-ல, empty set, set a, set b, set a b.",
+     "read": "P(A) has the empty set, {a}, {b} and {a, b}.",
+     "pause": "long"
+    },
+    {
+     "id": "p33",
      "spoken": "Power set-ங்கிறது, subsets எல்லாத்தையும் வெச்சிருக்கிற ஒரு set.",
      "read": "A power set is a set whose elements are themselves sets.",
      "pause": "long"
     },
     {
-     "id": "w14",
+     "id": "p34",
      "spoken": "Pen, book-க்கு நாம பார்த்த நாலு subsets தான் அதோட power set.",
      "read": "For the pen and book, it holds the four subsets we found.",
      "pause": "long"
@@ -276,37 +312,43 @@
    ],
    "phrases": [
     {
-     "id": "p15",
+     "id": "p35",
      "spoken": "A-ல m elements இருந்தா, subsets எண்ணிக்கை two to the power m.",
      "read": "With m elements there are 2 to the power m subsets.",
      "pause": "long"
     },
     {
-     "id": "p16",
+     "id": "p36",
      "spoken": "அதுல அந்த set-ஐயே விட்டுட்டா, proper subsets கிடைக்கும்.",
      "read": "Leave out the set itself to count proper subsets.",
      "pause": "long"
     },
     {
-     "id": "p17",
+     "id": "p37",
+     "spoken": "Screen-ல: proper subsets எண்ணிக்கை, two to the power m, minus one.",
+     "read": "Number of proper subsets: 2 to the power m, minus 1.",
+     "pause": "long"
+    },
+    {
+     "id": "p38",
      "spoken": "மூணு elements இருந்தா, எட்டு subsets, ஏழு proper subsets.",
      "read": "For 3 elements: 8 subsets, 7 proper subsets.",
      "pause": "long"
     },
     {
-     "id": "w15",
+     "id": "p39",
      "spoken": "ஒவ்வொரு element-க்கும் ரெண்டு choice இருக்கு. எடுக்கலாம், இல்ல விடலாம்.",
      "read": "Each element gives two choices: take it or leave it.",
      "pause": "long"
     },
     {
-     "id": "w16",
+     "id": "p40",
      "spoken": "ரெண்டு elements-க்கு, two into two, நாலு. மூணு elements-க்கு, two into two into two, எட்டு.",
      "read": "For 2 elements: 2 times 2 is 4. For 3: 2 times 2 times 2 is 8.",
      "pause": "long"
     },
     {
-     "id": "w17",
+     "id": "p41",
      "spoken": "அதனால தான் two to the power m.",
      "read": "That is why the count is 2 to the power m.",
      "pause": "long"

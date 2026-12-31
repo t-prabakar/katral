@@ -31,6 +31,12 @@
      "spoken": "A-ல இருக்கிற ஒவ்வொரு element-ம் B-லயும் இருந்தா, A is a subset of B.",
      "read": "If every element of A is also in B, A is a subset of B.",
      "pause": "long"
+    },
+    {
+     "id": "p3",
+     "spoken": "Screen-ல: set one, subset or equal to, set one, two, three.",
+     "read": "{1} is a subset of {1, 2, 3}.",
+     "pause": "long"
     }
    ]
   },
@@ -47,13 +53,19 @@
    ],
    "phrases": [
     {
-     "id": "p3",
+     "id": "p4",
      "spoken": "A, B-யோட subset. ஆனா A-வும் B-யும் equal இல்லன்னா, A is a proper subset of B.",
      "read": "A subset that is not equal to B is a proper subset.",
      "pause": "long"
     },
     {
-     "id": "p4",
+     "id": "p5",
+     "spoken": "Screen-ல: set one, two, proper subset of, set one, two, three.",
+     "read": "{1, 2} is a proper subset of {1, 2, 3}.",
+     "pause": "long"
+    },
+    {
+     "id": "p6",
      "spoken": "ஒவ்வொரு set-ம் தனக்கே subset. Empty set எல்லா set-க்கும் subset.",
      "read": "Every set is a subset of itself. The empty set is a subset of every set.",
      "pause": "long"
@@ -76,15 +88,21 @@
    ],
    "phrases": [
     {
-     "id": "p5",
+     "id": "p7",
      "spoken": "ரெண்டு set-க்கும் common element எதுவும் இல்லன்னா, அவை disjoint sets.",
      "read": "With no common element, two sets are disjoint.",
      "pause": "long"
     },
     {
-     "id": "p6",
+     "id": "p8",
      "spoken": "ஒண்ணாவது common-ஆ இருந்தா, அவை overlapping sets.",
      "read": "With at least one common element, they are overlapping.",
+     "pause": "long"
+    },
+    {
+     "id": "p9",
+     "spoken": "Diagram-ல shade பண்ணியிருக்கிற பகுதியைப் பாருங்க. அது ரெண்டு set-க்கும் common.",
+     "read": "Look at the shaded part of the diagram: it is common to both sets.",
      "pause": "long"
     }
    ]
@@ -102,15 +120,21 @@
    ],
    "phrases": [
     {
-     "id": "p7",
+     "id": "p10",
      "spoken": "ஒரு set-ஓட எல்லா subsets-ஐயும் சேர்த்து வெச்சா, அது power set.",
      "read": "The set of all subsets of A is its power set.",
      "pause": "long"
     },
     {
-     "id": "p8",
+     "id": "p11",
      "spoken": "A-ல ரெண்டு elements. Subsets நாலு.",
      "read": "A has 2 elements and 4 subsets.",
+     "pause": "long"
+    },
+    {
+     "id": "p12",
+     "spoken": "Screen-ல: P of A-ல, empty set, set a, set b, set a b.",
+     "read": "P(A) has the empty set, {a}, {b} and {a, b}.",
      "pause": "long"
     }
    ]
@@ -128,19 +152,25 @@
    ],
    "phrases": [
     {
-     "id": "p9",
+     "id": "p13",
      "spoken": "A-ல m elements இருந்தா, subsets எண்ணிக்கை two to the power m.",
      "read": "With m elements there are 2 to the power m subsets.",
      "pause": "long"
     },
     {
-     "id": "p10",
+     "id": "p14",
      "spoken": "அதுல அந்த set-ஐயே விட்டுட்டா, proper subsets கிடைக்கும்.",
      "read": "Leave out the set itself to count proper subsets.",
      "pause": "long"
     },
     {
-     "id": "p11",
+     "id": "p15",
+     "spoken": "Screen-ல: proper subsets எண்ணிக்கை, two to the power m, minus one.",
+     "read": "Number of proper subsets: 2 to the power m, minus 1.",
+     "pause": "long"
+    },
+    {
+     "id": "p16",
      "spoken": "மூணு elements இருந்தா, எட்டு subsets, ஏழு proper subsets.",
      "read": "For 3 elements: 8 subsets, 7 proper subsets.",
      "pause": "long"

@@ -30,10 +30,17 @@
 				},
 				{
 					"id": "p2",
+					"spoken": "Screen-ல: A union B, equal to, B union A. A intersection B, equal to, B intersection A.",
+					"read": "A union B = B union A. A intersection B = B intersection A.",
+					"pause": "long",
+					"audio": "audio/p2-f3c760bc.m4a"
+				},
+				{
+					"id": "p3",
 					"spoken": "Union-உம் intersection-உம் commutative.",
 					"read": "Union and intersection are both commutative.",
 					"pause": "long",
-					"audio": "audio/p2-786a2b38.m4a"
+					"audio": "audio/p3-786a2b38.m4a"
 				}
 			]
 		},
@@ -51,18 +58,25 @@
 			],
 			"phrases": [
 				{
-					"id": "p3",
+					"id": "p4",
 					"spoken": "ஆனா difference commutative இல்ல.",
 					"read": "But difference is not commutative.",
 					"pause": "short",
-					"audio": "audio/p3-baca2d30.m4a"
+					"audio": "audio/p4-baca2d30.m4a"
 				},
 				{
-					"id": "p4",
+					"id": "p5",
+					"spoken": "Set one, two-ல இருந்து set two, three-ஐ எடுத்தா, one. மாத்தி எடுத்தா, three.",
+					"read": "{1, 2} - {2, 3} = {1}. The other way round gives {3}.",
+					"pause": "long",
+					"audio": "audio/p5-96a72f4b.m4a"
+				},
+				{
+					"id": "p6",
 					"spoken": "Order மாத்தினா, one கிடைச்ச இடத்துல three கிடைக்குது.",
 					"read": "Swapping the order gives 3 instead of 1.",
 					"pause": "long",
-					"audio": "audio/p4-c1e50a3f.m4a"
+					"audio": "audio/p6-c1e50a3f.m4a"
 				}
 			]
 		},
@@ -80,18 +94,32 @@
 			],
 			"phrases": [
 				{
-					"id": "p5",
+					"id": "p7",
+					"spoken": "P-ல one, two. Q-ல two, three. R-ல three, four.",
+					"read": "P = {1, 2}, Q = {2, 3}, R = {3, 4}.",
+					"pause": "long",
+					"audio": "audio/p7-47ba3135.m4a"
+				},
+				{
+					"id": "p8",
 					"spoken": "மூணு sets இருக்கும்போது, எந்த ரெண்டை முதல்ல சேர்த்தாலும் answer ஒண்ணு தான்.",
 					"read": "With three sets, it does not matter which pair we join first.",
 					"pause": "long",
-					"audio": "audio/p5-12ef5912.m4a"
+					"audio": "audio/p8-12ef5912.m4a"
 				},
 				{
-					"id": "p6",
+					"id": "p9",
 					"spoken": "இது தான் associative property.",
 					"read": "This is the associative property.",
 					"pause": "long",
-					"audio": "audio/p6-28e83faf.m4a"
+					"audio": "audio/p9-28e83faf.m4a"
+				},
+				{
+					"id": "p10",
+					"spoken": "P union Q முதல்ல செஞ்சாலும், Q union R முதல்ல செஞ்சாலும், one, two, three, four.",
+					"read": "Joining P and Q first, or Q and R first, gives {1, 2, 3, 4}.",
+					"pause": "long",
+					"audio": "audio/p10-ccc32a06.m4a"
 				}
 			]
 		},
@@ -109,18 +137,25 @@
 			],
 			"phrases": [
 				{
-					"id": "p7",
+					"id": "p11",
 					"spoken": "Intersection-க்கும் இதே property உண்டு.",
 					"read": "Intersection is associative too.",
 					"pause": "long",
-					"audio": "audio/p7-e03cb8e3.m4a"
+					"audio": "audio/p11-e03cb8e3.m4a"
 				},
 				{
-					"id": "p8",
+					"id": "p12",
+					"spoken": "P intersection Q, அப்புறம் intersection R. அது P intersection, Q intersection R-க்கு சமம்.",
+					"read": "(P intersection Q) intersection R = P intersection (Q intersection R).",
+					"pause": "long",
+					"audio": "audio/p12-a2d29568.m4a"
+				},
+				{
+					"id": "p13",
 					"spoken": "இந்த மூணு set-க்கும் common element இல்ல. அதனால empty set.",
 					"read": "These three share no element, so we get the empty set.",
 					"pause": "long",
-					"audio": "audio/p8-94cf4654.m4a"
+					"audio": "audio/p13-94cf4654.m4a"
 				}
 			]
 		}

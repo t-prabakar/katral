@@ -37,14 +37,26 @@
    "phrases": [
     {
      "id": "p1",
+     "spoken": "ஞாபகம் வெச்சுக்கோங்க: A-ல one, two, three, four. B-ல three, four, five.",
+     "read": "Remember: A = {1, 2, 3, 4} and B = {3, 4, 5}.",
+     "pause": "long"
+    },
+    {
+     "id": "p2",
      "spoken": "A-ல இருக்கு, ஆனா B-ல இல்ல. அது A difference B.",
      "read": "In A but not in B: this is A minus B.",
      "pause": "long"
     },
     {
-     "id": "p2",
+     "id": "p3",
      "spoken": "இங்க one, two.",
      "read": "Here it is 1 and 2.",
+     "pause": "long"
+    },
+    {
+     "id": "p4",
+     "spoken": "Shade பண்ணியிருக்கிற பகுதி, B-ஐ தொடாத A.",
+     "read": "The shaded part is the part of A outside B.",
      "pause": "long"
     }
    ]
@@ -71,13 +83,19 @@
    ],
    "phrases": [
     {
-     "id": "p3",
+     "id": "p5",
      "spoken": "B-ல இருக்கு, ஆனா A-ல இல்ல. அது B difference A. இங்க five.",
      "read": "In B but not in A: B minus A, which is 5.",
      "pause": "long"
     },
     {
-     "id": "p4",
+     "id": "p6",
+     "spoken": "Shade பண்ணியிருக்கிற பகுதியைப் பாருங்க. A-ஐ தொடாத B.",
+     "read": "Look at the shaded part: B outside A.",
+     "pause": "long"
+    },
+    {
+     "id": "p7",
      "spoken": "A difference B-யும் B difference A-யும் ஒண்ணு இல்ல.",
      "read": "A minus B and B minus A are not the same.",
      "pause": "long"
@@ -107,15 +125,27 @@
    ],
    "phrases": [
     {
-     "id": "p5",
+     "id": "p8",
      "spoken": "A difference B-யும், B difference A-யும் சேர்த்தா, symmetric difference.",
      "read": "Joining both differences gives the symmetric difference.",
      "pause": "long"
     },
     {
-     "id": "p6",
+     "id": "p9",
+     "spoken": "Shade பண்ணியிருக்கிறதைப் பாருங்க. ரெண்டு circle-ம், ஆனா நடுப் பகுதி இல்ல.",
+     "read": "Look at the shading: both circles, but not the middle.",
+     "pause": "long"
+    },
+    {
+     "id": "p10",
      "spoken": "அதாவது, union-ல இருந்து common elements-ஐ எடுத்துட்டா கிடைக்கிறது.",
      "read": "It is the union with the common elements removed.",
+     "pause": "long"
+    },
+    {
+     "id": "p11",
+     "spoken": "A symmetric difference B, equal to, one, two, five.",
+     "read": "The symmetric difference is {1, 2, 5}.",
      "pause": "long"
     }
    ]

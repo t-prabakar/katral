@@ -84,12 +84,18 @@
     },
     {
      "id": "p7",
+     "spoken": "Screen-ல பாருங்க: set A-ல two, three, five, seven. Three belongs to A. Six does not belong to A.",
+     "read": "A = {2, 3, 5, 7}. 3 belongs to A. 6 does not belong to A.",
+     "pause": "long"
+    },
+    {
+     "id": "p8",
      "spoken": "Three, A-ல இருக்கு. அதனால three belongs to A.",
      "read": "3 is in A, so 3 belongs to A.",
      "pause": "long"
     },
     {
-     "id": "p8",
+     "id": "p9",
      "spoken": "Six, A-ல இல்ல. அதனால six does not belong to A.",
      "read": "6 is not in A, so 6 does not belong to A.",
      "pause": "long"
@@ -114,27 +120,33 @@
    ],
    "phrases": [
     {
-     "id": "p9",
+     "id": "p10",
      "spoken": "ஒரு set-ஐ மூணு விதமா எழுதலாம்.",
      "read": "A set can be written in three ways.",
      "pause": "long"
     },
     {
-     "id": "p10",
+     "id": "p11",
      "spoken": "வார்த்தைகள்ல சொன்னா, அது descriptive form.",
      "read": "In words: descriptive form.",
      "pause": "short"
     },
     {
-     "id": "p11",
+     "id": "p12",
      "spoken": "ஒரு rule வெச்சு எழுதினா, அது set builder form.",
      "read": "With a rule: set builder form.",
      "pause": "short"
     },
     {
-     "id": "p12",
+     "id": "p13",
      "spoken": "எல்லா elements-ஐயும் list பண்ணினா, அது roster form.",
      "read": "Listing every element: roster form.",
+     "pause": "long"
+    },
+    {
+     "id": "p14",
+     "spoken": "Screen-ல: set of x, such that x ஒரு even natural number, பத்தை விட சின்னது. Roster form-ல: two, four, six, eight.",
+     "read": "x such that x is an even natural number below 10. Roster form: {2, 4, 6, 8}.",
      "pause": "long"
     }
    ]
@@ -152,19 +164,25 @@
    ],
    "phrases": [
     {
-     "id": "p13",
+     "id": "p15",
      "spoken": "BANANA-ல இருக்கிற letters-ஐ set-ஆ எழுதலாம்.",
      "read": "Write the letters of BANANA as a set.",
      "pause": "short"
     },
     {
-     "id": "p14",
+     "id": "p16",
      "spoken": "ஒரு element-ஐ ஒரு தடவை தான் எழுதணும். அதனால B, A, N.",
      "read": "Each element is written once: B, A, N.",
      "pause": "long"
     },
     {
-     "id": "p15",
+     "id": "p17",
+     "spoken": "Screen-ல: BANANA-ல இருந்து B, A, N அப்படிங்கிற set.",
+     "read": "From BANANA we get the set {B, A, N}.",
+     "pause": "long"
+    },
+    {
+     "id": "p18",
      "spoken": "Order மாறினாலும் set மாறாது.",
      "read": "Changing the order does not change the set.",
      "pause": "long"
