@@ -10,3 +10,7 @@ The student is meeting the idea for the first time and may only be listening.
 7. **Examples are computed and checked by the script**, not by eye.
 
 Check by listening with the screen covered, then by asking a student to explain it back.
+
+**Order of work:** example and narrative first, Prabu approves, only then generate voice audio (use `--fake` until then).
+
+**Teaching order (1.9 review):** state the goal, then one set, then two, then three. Define a word like "intersection" with the example before using it.
